@@ -282,3 +282,44 @@ WHAT IS NOT DONE / CAVEATS
   NOT PUSHED: this session has no GitHub credentials (git push --dry-run: "could not read Username").
   Not in the commit: ckpt/, live/, runs/, root0, root1, certs/ and results/ (to add when the fleet is done),
   ref/finals*.txt, compiled binaries, the agents' sp_* and rn_* files (to add when they have finished).
+
+## AGENTS' RESULTS (2026-12-19 16:33 UTC; both agents finished, sessions TA and TB stopped)
+- Speed agent: SPEED.md.  New proved machine c_run7 (src/sp_tame7.sx, proof/sp_layb18.ml: STEP7_INV, RUN7_INV,
+  COVER_PARTIAL7, COVER_FROM_RUN7; stack entries (graph,(table,facesum)), the last two are unproved advice).  Complete
+  p = 0 run 67.7 s against 371.4 s of c_run2 (5.5x), 322,945 pops instead of 488,424; p = 1,2,3 prefixes 0.08-0.13 ms
+  per reference pop.  Estimate for all p: 105-110 CPU-hours (p = 1: 8.6, p = 3: 24-31, p = 2: 71), an extrapolation
+  from prefixes of 0.04-0.7% of the trees.  Final checkpoint tspeed7; load order in SPEED.md section 6.
+  Traps it found: a run that returns a stack of several thousand graphs kills the 4 GB session (use c_runcnt7 or cut
+  where the stack is small); proof/hints1.ml with 20 graphs per statement loads too slowly (one statement per graph:
+  ref/sp_mkhints_reduced.py); proof/final2.ml's GSYM sizes_th rewrite mangles the archive for p = 0 (sp_final.ml is
+  the corrected driver).
+- Run agent: RUNS.md.  Chunked runs with resume (bin/rn_drive.py, proof/rn_driver.ml, rn_lemmas.ml, rn_sub.ml): a chunk
+  gets only the top stack segment and only the archive graphs its hints use; "time slices" = parallel pieces whose
+  start stacks come from the C reference as untrusted data.  p = 0 theorem rebuilt from chunks; p = 1: 109 chunks of
+  2^16 pops (6,287,681 of 238,745,781) equal to the reference, partial theorem rn_thm_p1run in checkpoint
+  trun_p1run_end109.  Only c_run2 was exercised (the run function is the parameter rn_runfn).
+  Hints and archives ready: proof/rn_hints2.ml, rn_hints3.ml, rn_arch2s.ml, rn_arch3s.ml (string format).
+  p = 2 reference pops: 2,612,584,165.
+- NOT YET DONE: the driver of RUNS.md with the machine of SPEED.md (c_run7 has another stack format); no complete
+  kernel run for p >= 1.
+- Git: commit c7b1f53 on claude/nl-v4-fleet-and-tame (local; without the large generated files proof/rn_hints2.ml,
+  rn_hints3.ml, rn_arch2s.ml, runs/rn/*_start.txt and the compiled reference programs).
+
+## FAST MACHINE + CHUNKED DRIVER JOINED; p = 1 RUN STARTED (2026-12-19 16:49 UTC)
+- proof/rn7_lemmas.ml (rn_eng7, cvall7, RN7_CHUNK_GEN: the chunk lemma of rn_lemmas.ml for entries of type xgt7 and
+  inv7) and proof/rn7_driver.ml (rn_driver.ml renamed rn_ -> rn7_, entries (graph,(table,facesum)); plus rn7_start,
+  rn7_step, rn7_state, rn7_finish).  Both loaded without error at the first attempt (runs/rn7_load.log).
+- bin/rn7_run.py: driver WITHOUT a reference table.  Every chunk gets more hints than it can use; the unused ones
+  come back (the chunk theorem holds for any hint list), consumed = given - left, kept in the session (rn7_hpos).
+  A chunk that stops with ok = 0 and no hint left is repeated with four times as many hints.
+- Base checkpoint trun7_base = trun_base3 + the 15 files of SPEED.md section 6 up to sp_final7.ml + rn7_lemmas.ml +
+  rn7_driver.ml.
+- Tests (runs/rn7/p0test, p0cut): complete p = 0 in 20 chunks of 2^14 pops, and in 21 chunks of 2^15 with cuts
+  (limit 32, top 16): both end with
+    RN7RESULT hyps=0 axioms=3 hpos=501 pops=322945 |- covered (garch tri_archive) 0 (Seed 0)
+  (322,945 = the C reference's count for this machine; 501 of 501 hints).  Per-call overhead about 2 s.
+- p = 1 RUN: bin/rn7_run.py p1 --p 1 --hints proof/hints1.ml --arch-enc '!rn_arch_enc_p1' --d 18 --limit 1024
+  --m 512 --give 512 --ckpt-seconds 1800   (session TC, log runs/rn7/p1/nohup.out and drive.log, progress.tsv;
+  checkpoints ckpt/trun7_p1_<k>).  Expected at the end: pops 135,774,924, hints 29,318, about 8-9 hours.
+  THE SAME COMMAND RESUMES the run (it restores the last checkpoint when the session is gone).
+  Guard: bin/sessguard.sh TC 21 (stops the session below 21 GB available; the driver itself pauses below 22).

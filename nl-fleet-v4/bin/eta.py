@@ -20,7 +20,7 @@ for g, src, idx in params:
     r = done.get(g)
     if r is not None and r.get('status') == 'proved':
         f['dn'] += 1
-        if r.get('leaves'):
+        if r.get('leaves') and (r.get('route') or '') == 'v4':   # timings of the current checker only
             f['dt'] += t; f['dl'] += r['leaves']; f['ds'] += r.get('prove_seconds', 0) + r.get('search_seconds', 0)
     elif r is None:
         f['rn'] += 1; f['rt'] += t

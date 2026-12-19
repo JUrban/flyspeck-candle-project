@@ -237,3 +237,18 @@ Fallbacks: (a) equational patches of stock; (b) legacy Solovyev verifier in Cand
   and the two ends meet.  Guard: bin/memguard.sh V5 20 6600.
 - 8293089898 from record 16608 with v4: 540 s for 27,545 archive terminals -> remaining 2.76e6 terminals = about 15
   worker-hours if the ratio holds (eta.py's 62.7 uses the v3 result file of that record).
+- 2026-12-19 16:10 UTC  CLOSING PLAN (when no record is missing):
+  1. python3 -I bin/final.py --write        -> reports/final.tsv (global, source, index, status, route, leaves, digest)
+  2. second, independent run of a random sample (repeat evidence; digests must equal the first run's, also for records
+     first proved by checker versions v1-v3):
+       python3 -I bin/mkreplayq.py 400 20261219 > data/queue_replay.jsonl
+       python3 -I bin/nlreplay.py Rk nlbase5 data/queue_replay.jsonl --threads 3 --search-bin nlsearch4 \
+           --chunk-tokens 2000 --results results-replay --locks locks-replay     (k = 1..5)
+     bin/nlreplay.py = bin/nlfleet.py with the certificate directory certs-<results name> (does not touch certs/).
+  3. sums so far (22,052 records): kernel proving 54.5 h, search 10.2 h; the archive's native HOL Light time for the
+     same records is 7,783 h (all 23,235 archive records: 9,275 h).
+  4. copy reports/, results/ and a certificate manifest into the git worktree, commit.
+- Git: 17ebfc0 was pushed from the host (origin/claude/nl-v4-fleet-and-tame exists); the worktree's .git file now
+  points at the host path, so inside the sandbox use
+  git --git-dir=/project/flyspeck-candle-project/.git/worktrees/flyspeck-candle-claude-nl-tame --work-tree=. ...
+  Second commit 2ed468f (local).
