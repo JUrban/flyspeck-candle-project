@@ -344,3 +344,42 @@ WHAT IS NOT DONE / CAVEATS
   given (before: 90-95 s).  The driver sends it at every start: option --load proof/rn7_fast.ml.
   The supervisor did its job at 18:13:36 UTC (shed at 20 GB, restarted 18:17:56 from trun7_p1_25).
   Supervisor restarted with --load at 2026-12-19 18:20 UTC (same command + --load proof/rn7_fast.ml).
+
+## p = 3 TEST, BIG-SESSION TEST, 16 GB REBUILD (2026-12-19 20:44 UTC)
+- p = 3 prefix through bin/rn7_run.py (runs/rn7/p3test, session TD from trun7_base, d = 17): chunk 1 = 131,072 pops,
+  20 hints (= the C reference's count), stack 1,143; chunk 2 KILLED THE SESSION inside compute after 40 s
+  ("Program exited with nonzero exit code" between RNT a and RNT b): the top segment of 512 entries grows to
+  thousands of entries within one chunk and the result term does not fit the 4 GB heap (SPEED.md saw the same).
+  So p = 3 (max stack 7,313) and p = 2 (2,747) need a bigger heap; p = 1 (651) is fine in 4 GB.
+- Tried: is Kernel.compute faster in the big NL-lineage session (nlbase5, 16 GB heap, full Flyspeck loaded)?
+  NO: complete p = 0 run of c_run7 there 91.1 s (small session 67.7 s).  The 20x of the NL notes was arithmetic.
+  For that test the generated files needed one change: the pattern variables tgt / tgh / tgk (tgt is a real
+  constant of Flyspeck: 1.541) renamed to tgxt / tgxh / tgxk (copies in runs/big/); with that enc.ml and all
+  *_gen.ml files load in the full Flyspeck session without error (runs/big_load.log).  To do in src/gen2.py when
+  the development is moved to Flyspeck's own constants.
+- Running: runs/rebuild16.sh = cold core tcore16g (16 GB heap, fast runtime binary, root1) + every file of the
+  development in order (defs .. layb12, final2, rn_*, the 15 files of SPEED.md, rn7_*) -> checkpoint trun7_base16.
+  First replay of the whole development from a cold start in one go.  Log runs/rebuild16.log.
+- ONE CLOSED THEOREM needs all four runs in the SAME session (a theorem cannot move between sessions): p = 1 now
+  runs in TC (4 GB lineage); a later p = 3 / p = 2 run in a 16 GB session is another session.  Either accept one
+  theorem per session (as for NL), or run p = 0, 1, 3, 2 one after the other in the 16 GB session (about 1 min +
+  9 h + 36 h + 86 h at the measured 0.23 ms per pop) and then apply CLASSIFICATION (needs the small lemma: covered
+  is monotone in the archive, or one archive constant for all p).
+- 2026-12-19 21:05 UTC  REBUILD FROM A COLD CORE DONE (runs/rebuild16.log): tcore16g + 51 files, about 5 minutes of loading, every file
+  ends with its marker, no exception, REBUILD16 axioms=3; checkpoint trun7_base16 (3.0 GB file, session RSS 17 GB).
+  Two old driver files end with lines that need the result of an earlier run of the old machine (final0.ml: a
+  diagnostic with string_of_bool; final2.ml: cover_p0 from !tg_last2): the rebuild uses runs/rebuild/final0.ml and
+  final2.ml = those files without these lines.  runs/rebuild16.sh (START_AT=<file> resumes in the live session).
+- proof/rn7_arch.ml loaded there at the first attempt: GARCH_MONO, COVERED_ARCH_MONO,
+    CLASSIFICATION4 |- (!y. MEM y a0 ==> MEM y arch) /\ .. /\ (!y. MEM y a3 ==> MEM y arch) /\
+                       covered (garch a0) 0 (Seed 0) /\ .. /\ covered (garch a3) 3 (Seed 3)
+                       ==> !g. g IN PlaneGraphs /\ tame g ==> ?y. MEM y arch /\ iso_fgraph (fgraph g) y
+  (four runs, each with the archive of its own p, give the classification for any archive containing the four).
+- Complete p = 0 in the 16 GB session (runs/rn7/p0b16): same RN7RESULT line (322,945 pops, 501 hints), but
+  0.31 ms per pop against 0.21 in the 4 GB sessions: A BIG HEAP IS SLOWER (the 91 s of the nlbase5 test was the
+  heap, not Flyspeck).  So p = 3 / p = 2 in 16 GB sessions cost about 48 h / 116 h in one session each.
+  IDEA NOT DONE (would keep p = 3 / p = 2 in 4 GB sessions at full speed): a run function that stops stepping when
+  the stack segment is longer than a limit (checked once per block of 2^7 steps), so that a chunk never returns
+  thousands of entries; needs 3 small DSL functions, RUN7C_INV by INV7_TRANS, and the chunk lemma with two more
+  arguments.
+- Running: runs/rn7/p3test16 = 8 chunks of p = 3 in the 16 GB session (the 4 GB session died in chunk 2).

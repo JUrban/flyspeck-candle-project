@@ -1,0 +1,147 @@
+=== core 20:44:14
+total 2835680
+drwxrwxr-x 1 mptp mptp        242 Dec 19 20:50 .
+drwxrwxr-x 1 mptp mptp         78 Dec 19 20:44 ..
+-rw------- 1 mptp mptp 2903722615 Dec 19 20:50 ckpt_cake_d26a4556-40000-2d93f07d38a863.dmtcp
+-rwxrw-r-- 1 mptp mptp       6702 Dec 19 20:50 dmtcp_restart_script_d26a4556-40000-2d93f0739b1d14.sh
+lrwxrwxrwx 1 mptp mptp         53 Dec 19 20:50 dmtcp_restart_script.sh -> dmtcp_restart_script_d26a4556-40000-2d93f0739b1d14.sh
+0
+ckpt tcore16g ok
+live TF ready
+=== defs 20:51:48
+  100.326 #   DEFS_LOADED
+=== mono1 20:51:50
+  101.170 #   MONO1_LOADED
+=== mono2 20:51:50
+  101.976 #   MONO2_LOADED
+=== mono3 20:51:51
+  103.206 #   MONO3_LOADED
+=== mono4 20:51:52
+  104.582 #   MONO4_LOADED
+=== enc 20:51:54
+  105.254 #   ENC_LOADED
+  105.271 # ENC_REFS
+=== tame2a_gen 20:51:54
+  127.553 #   TAME2A_LOADED
+=== tame2b_gen 20:52:17
+  144.575 #   TAME2B_LOADED
+=== hints0 20:52:34
+  165.790 # # # # # # # # # # # # # # HINTS p0 501
+=== drv 20:52:55
+  166.210 # DRV_LOADED
+=== layb1 20:52:55
+  166.716 #   LAYB1_LOADED
+=== layb2 20:52:56
+  167.503 #   LAYB2_LOADED
+=== layb3 20:52:57
+  168.504 #   LAYB3_LOADED
+=== layb3b 20:52:58
+  168.948 #   LAYB3B_LOADED
+=== layb4 20:52:58
+  169.695 #   LAYB4_LOADED
+=== layb5 20:52:59
+  170.913 #   LAYB5_LOADED
+=== layb6 20:53:00
+  171.300 #   LAYB6_LOADED
+=== final0 20:53:01
+  171.682 # FINAL0 terms
+  171.712 # FINAL0 seed
+  172.884 # ERROR: Undefined variable: string_of_bool at line 2
+  172.884 print_endline ("FINAL0 same computed term: " ^ string_of_bool (aconv (lhs (concl tg_th2)) (lhs (concl (!tg_last)))));;
+STOP at final0
+=== defs 20:53:33
+=== mono1 20:53:33
+=== mono2 20:53:33
+=== mono3 20:53:33
+=== mono4 20:53:33
+=== enc 20:53:33
+=== tame2a_gen 20:53:33
+=== tame2b_gen 20:53:33
+=== hints0 20:53:33
+=== drv 20:53:33
+=== layb1 20:53:33
+=== layb2 20:53:33
+=== layb3 20:53:33
+=== layb3b 20:53:33
+=== layb4 20:53:33
+=== layb5 20:53:33
+=== layb6 20:53:33
+=== final0 20:53:33
+=== layb7 20:53:33
+  204.477 #   LAYB7_LOADED
+=== layb8 20:53:34
+  205.101 #   LAYB8_LOADED
+=== layb9 20:53:34
+  205.828 #   LAYB9_LOADED
+=== tame2c_gen 20:53:35
+  210.632 #   TAME2C_LOADED
+=== layb10 20:53:40
+  211.625 #                           val TABPROP_FROM_RUN = |- forall l. x_tabms l [0; 0; 0] ==> tabprop (LENGTH l + 2): thm
+  211.629 #   LAYB10_LOADED
+=== tab2 20:53:41
+  226.419 # TABPROP |- tabprop 18
+=== layb11 20:53:56
+  227.334 #   LAYB11_LOADED
+=== layb12 20:53:57
+  227.814 #   LAYB12_LOADED
+=== final2 20:53:57
+  228.386 # TGCOVER defs only
+=== rn_lemmas 20:53:58
+  228.814 #   RN_LEMMAS_LOADED axioms=3
+=== rn_driver 20:53:58
+  231.150 #   RN_DRIVER_LOADED
+=== rn_frontier 20:54:00
+  231.695 # RN_FRONTIER_LOADED
+=== rn_sub 20:54:01
+  232.991 #   RN_SUB_LOADED axioms=3
+=== rn_setup_p0 20:54:02
+  233.205 # RN_SETUP_P0_LOADED
+=== rn_arch1s 20:54:02
+  255.676 # # # # # RN_ARCH_LOADED quad_archive 1253
+=== rn_arch3s 20:54:25
+  305.130 # # # # # RN_ARCH_LOADED hex_archive 2373
+=== tame2d_gen 20:55:14
+  307.610 #   TAME2D_LOADED
+=== layb13 20:55:17
+  307.979 #   LAYB13_LOADED
+=== sp_drv 20:55:17
+  308.114 # SP_DRV_LOADED
+=== sp_tame4_gen 20:55:17
+  331.678 #   SP_TAME4_LOADED
+=== sp_layb14 20:55:41
+  332.801 #   SP_LAYB14_LOADED
+=== sp_layb15 20:55:42
+  333.175 #   SP_LAYB15_LOADED axioms=3
+=== sp_final 20:55:42
+  333.894 # SP_FINAL_LOADED
+=== sp_tame5_gen 20:55:43
+  341.732 #   SP_TAME5_LOADED
+=== sp_layb16 20:55:51
+  342.383 #   SP_LAYB16_LOADED axioms=3
+=== sp_tame6_gen 20:55:52
+  355.807 #   SP_TAME6_LOADED
+=== sp_layb17 20:56:05
+  356.829 #   SP_LAYB17_LOADED axioms=3
+=== sp_final6 20:56:06
+  357.420 # SP_FINAL6_LOADED
+=== sp_tame7_gen 20:56:07
+  370.123 #   SP_TAME7_LOADED
+=== sp_layb18 20:56:19
+  371.189 #   SP_LAYB18_LOADED axioms=3
+=== sp_final7 20:56:20
+  371.785 # SP_FINAL7_LOADED
+=== rn7_lemmas 20:56:21
+  372.843 #   RN7_LEMMAS_LOADED axioms=3
+=== rn7_driver 20:56:22
+  375.447 #   RN7_DRIVER_LOADED
+=== rn7_fast 20:56:25
+  375.835 #   RN7FAST on
+  376.875 #   RN7_FAST_LOADED axioms=3
+=== axioms 20:56:26
+  377.067 # REBUILD16 axioms=3
+=== checkpoint 20:56:26
+total 2896336
+drwxrwxr-x 1 mptp mptp         90 Dec 19 20:59 .
+drwxrwxr-x 1 mptp mptp         20 Dec 19 20:59 ..
+-rw------- 1 mptp mptp 2965845653 Dec 19 20:59 ckpt_cake_d26a4556-40000-2d93f07d38a863.dmtcp
+DONE 20:59:23
