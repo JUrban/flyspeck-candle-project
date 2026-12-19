@@ -205,3 +205,35 @@ Fallbacks: (a) equational patches of stock; (b) legacy Solovyev verifier in Cand
   /project/flyspeck-candle-tame/bin/agentguard.sh stops TB below 22 GB available and TA below 21 GB;
   bin/memguard.sh V5 20 stops the fifth NL worker below 20 GB (was 24).  So the research sessions are shed before
   any NL worker.  Total of my processes: 5 x 17.6 GB + 2 x 5.3 GB, inside the 100 GB the user allowed.
+- 13:35 UTC (19 Dec) VERSION CONTROL.  Until now nothing of this directory was in git.  The user expects regular pushes.
+  Local branch claude/nl-v4-fleet-and-tame of /project/flyspeck-candle-project, in its own worktree
+  /project/worktrees/flyspeck-candle-claude-nl-tame (based on the published origin/codex/nl-bounded-group83-v1, so it
+  carries none of the previous worker's 65 unpublished commits): directories nl-fleet-v4/ and tame-candle/ are COPIES
+  of the two work areas (rsync, then `git add <the two directories>`, commit).  First commit 17ebfc0.
+  NOT PUSHED: this session has no GitHub credentials (git push --dry-run: "could not read Username").
+  Not in the commit: ckpt/, live/, runs/, root0, root1, certs/ and results/ (to add when the fleet is done),
+  ref/finals*.txt, compiled binaries, the agents' sp_* and rn_* files (to add when they have finished).
+- 14:51 UTC (19 Dec) FIFTH WORKER LOST, ETA REVISED.  14:37 UTC available memory fell to 19 GB (other users; Shmem 64 GB,
+  swap full): the research guard stopped TA and TB; both agents restarted their sessions at 14:49 and at 14:49:30
+  bin/memguard.sh stopped V5 at 19 GB (its job was unlocked, nothing lost but the record in progress).  Fleet now
+  V1-V4.  With four NL sessions and the two research sessions 25-31 GB are available; a fifth NL session would leave
+  about 18 GB even WITHOUT the research sessions, so V5 stays off unless other users free memory (rule: >= 38 GB
+  available before starting it, guard at 20).
+  The "2.8 h left" projection of bin/rate.py was WRONG: it extrapolates in archive terminals at the current rate,
+  and the families differ in certificate leaves per archive terminal.  Per family (finished records):
+    prep-7550003505      0.43 leaves/terminal, 13.5 ms/leaf, search 27% of prove; left 1,964 records, 5.87M terminals
+    prep-8293089898      only 16608 done (v3: 49,953 leaves; with v4 34,610 = 1.26 per terminal); left 332 records,
+                         2.76M terminals
+    prep-TSKAJXY-WKGUESB 1.43 leaves/terminal, 16.9 ms/leaf; left 53 records
+  => about 12 + 14 + 1 = 27 worker-hours, i.e. about 6.8 h with four workers (5.4 h with five); the 8293089898 part
+  rests on one record.  bin/eta.py prints a per-family estimate (its figure for 8293089898 is too high: it uses the
+  v3 timing of 16608 stored in results/).
+
+## FIFTH WORKER BACK, ON THE REVERSED QUEUE (2026-12-19 16:07 UTC)
+- 22,036 of 23,242 proved, 0 not proved.  Family prep-7550003505 runs faster than the 14:50 estimate (1,146 records in
+  76 minutes with four workers).
+- Available memory 60 GB, so V5 restarted, on data/queue1r.jsonl (= queue1 reversed, same jobs, same locks/results):
+  it starts with prep-8293089898, the family whose cost rests on one record, so its real cost per record is known early
+  and the two ends meet.  Guard: bin/memguard.sh V5 20 6600.
+- 8293089898 from record 16608 with v4: 540 s for 27,545 archive terminals -> remaining 2.76e6 terminals = about 15
+  worker-hours if the ratio holds (eta.py's 62.7 uses the v3 result file of that record).
