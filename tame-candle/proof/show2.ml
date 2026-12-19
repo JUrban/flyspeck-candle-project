@@ -1,0 +1,15 @@
+let tp_pr n th = print_endline ("THM " ^ n ^ "\n" ^ string_of_thm th ^ "\n");;
+tp_pr "cexp_add_def" cexp_add_def;;
+tp_pr "cexp_sub_def" cexp_sub_def;;
+tp_pr "cexp_mul_def" cexp_mul_def;;
+tp_pr "cexp_div_def" cexp_div_def;;
+tp_pr "cexp_mod_def" cexp_mod_def;;
+tp_pr "cexp_less_def" cexp_less_def;;
+tp_pr "cexp_eq_def" cexp_eq_def;;
+tp_pr "cexp_if_def" cexp_if_def;;
+tp_pr "cexp_ispair_def" cexp_ispair_def;;
+tp_pr "cexp_fst_def" cexp_fst_def;;
+tp_pr "cexp_snd_def" cexp_snd_def;;
+print_endline (string_of_thm (cases "cval"));;
+print_endline (string_of_thm (distinctness "cval"));;
+print_endline (string_of_thm (injectivity "cval"));;

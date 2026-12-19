@@ -1,0 +1,155 @@
+; Typed executable specification, part A: lists, face division, generation of the children of a graph.
+; Every function mirrors a Flyspeck definition (text_formalization/tame/tame_defs.hl, tame_defs2.hl); the comment names it.
+; gen2.py emits x_NAME (HOL), c_NAME (cval) and the refinement theorem r_NAME.
+
+(type face (P (L N) B))
+(type faces (L face))
+(type graph (P faces (P N (P (L faces) (L N)))))
+
+(poly A ((N n) (face f) (faces c) ((L N) u) (graph g) ((O N) o))
+  (rec len% ((l (L A))) N 0 (h t) (+ 1 (len% t)))                               ; LENGTH
+  (rec app% ((l (L A)) (m (L A))) (L A) m (h t) (cons h (app% t m)))            ; APPEND
+  (rec isnil% ((l (L A))) B true (h t) false))                                  ; l = []
+
+(rec memn ((l (L N)) (x N)) B false (h t) (or (= x h) (memn t x)))              ; MEM x l
+(rec nthn ((l (L N)) (i N)) N 0 (h t) (if (= i 0) h (nthn t (- i 1))))          ; EL i l (i < LENGTH l)
+(rec nthc ((l (L faces)) (i N)) faces (nil face) (h t) (if (= i 0) h (nthc t (- i 1))))
+(rec revapp ((l (L N)) (acc (L N))) (L N) acc (h t) (revapp t (cons h acc)))    ; APPEND (REVERSE l) acc
+(rec tln ((l (L N))) (L N) (nil N) (h t) t)                                     ; TL
+(rec hdor ((l (L N)) (b N)) N b (h t) h)                                        ; if l = [] then b else HD l
+(rec lastn ((l (L N))) N 0 (h t) (if (isniln t) h (lastn t)))                   ; LAST
+(rec drop ((l (L N)) (k N)) (L N) (nil N) (h t) (if (= k 0) (cons h t) (drop t (- k 1))))
+(rec iotal ((l (L N)) (m N)) (L N) (nil N) (h t) (cons m (iotal t (+ m 1))))    ; iota m (LENGTH l)
+
+; replace x ys l
+(rec replace ((l faces) (x face) (ys faces)) faces (nil face) (h t)
+  (if (= h x) (appf ys t) (cons h (replace t x ys))))
+; list_update l i (replace x ys (EL i l)) when i < LENGTH l, else l
+(rec updrep ((l (L faces)) (i N) (x face) (ys faces)) (L faces) (nil faces) (h t)
+  (if (= i 0) (cons (replace h x ys) t) (cons h (updrep t (- i 1) x ys))))
+; replacefacesAt ns x ys fls = mapAt ns (replace x ys) fls
+(rec mapat ((ns (L N)) (fls (L faces)) (x face) (ys faces)) (L faces) fls (h t)
+  (mapat t (updrep fls h x ys) x ys))
+; MAP (replace x ys) l
+(rec mapreplace ((l (L faces)) (x face) (ys faces)) (L faces) (nil faces) (h t)
+  (cons (replace h x ys) (mapreplace t x ys)))
+; REPLICATE (LENGTH l) x
+(rec mapconst ((l (L N)) (x faces)) (L faces) (nil faces) (h t) (cons x (mapconst t x)))
+
+; split_at c l = (splitpre l c, splitpost l c)
+(rec splitpre ((l (L N)) (c N)) (L N) (nil N) (h t) (if (= h c) (nil N) (cons h (splitpre t c))))
+(rec splitpost ((l (L N)) (c N)) (L N) (nil N) (h t) (if (= h c) t (splitpost t c)))
+; betwn vs r1 r2
+(def between ((vs (L N)) (r1 N) (r2 N)) (L N)
+  (let ((post1 (splitpost vs r1)))
+    (if (memn post1 r2) (splitpre post1 r2) (appn post1 (splitpre (splitpre vs r1) r2)))))
+; nextElem l b x
+(rec nextelem ((l (L N)) (b N) (x N)) N b (h t) (if (= x h) (hdor t b) (nextelem t b x)))
+; nextVertex f v (FST f nonempty)
+(def nextv ((f face) (v N)) N (nextelem (fst f) (hdor (fst f) 0) v))
+
+; heightsNewVertices h1 h2 k = MAP (\i. MIN (h1 + i + 1) (h2 + k - i)) (upt 0 k), over a list of length k
+(rec hnew ((l (L N)) (i N) (h1 N) (h2 N) (k N)) (L N) (nil N) (h t)
+  (cons (let ((a (+ h1 (+ i 1))) (b (+ h2 (- k i)))) (if (<= a b) a b)) (hnew t (+ i 1) h1 h2 k)))
+
+; splitFace g ram1 ram2 old ws = (f1, f2, g'): here (f2, g')
+(def splitface ((g graph) (ram1 N) (ram2 N) (old face) (ws (L N))) (P face graph)
+  (let ((fs (fst g)) (n (fst (snd g))) (fls (fst (snd (snd g)))) (hs (snd (snd (snd g))))
+        (vs (fst old))
+        (vs1 (between vs ram1 ram2))
+        (vs2 (between vs ram2 ram1))
+        (f1 (pair (revapp ws (cons ram1 (appn vs1 (cons ram2 (nil N))))) false))
+        (f2 (pair (cons ram2 (appn vs2 (cons ram1 ws))) false))
+        (fls1 (mapat vs1 fls old (cons f1 (nil face))))
+        (fls2 (mapat vs2 fls1 old (cons f2 (nil face))))
+        (fls3 (mapat (cons ram1 (nil N)) fls2 old (cons f2 (cons f1 (nil face)))))
+        (fls4 (mapat (cons ram2 (nil N)) fls3 old (cons f1 (cons f2 (nil face)))))
+        (fls5 (appc fls4 (mapconst ws (cons f1 (cons f2 (nil face))))))
+        (k (lenn ws)))
+    (pair f2
+          (pair (appf (replace fs old (cons f2 (nil face))) (cons f1 (nil face)))
+                (pair (+ n k) (pair fls5 (appn hs (hnew ws 0 (nthn hs ram1) (nthn hs ram2) k))))))))
+
+; makeFaceFinal f g
+(def mkfinal ((f face) (g graph)) graph
+  (let ((ff (cons (pair (fst f) true) (nil face))))
+    (pair (replace (fst g) f ff)
+          (pair (fst (snd g)) (pair (mapreplace (fst (snd (snd g))) f ff) (snd (snd (snd g))))))))
+
+(orec isnone ((o (O N))) B true (x) false)
+(orec getv ((o (O N))) N 0 (x) x)                                               ; the o
+
+; subdivFace0 g f u n vos with ws = upt (countVertices g) (countVertices g + n)
+(rec subdiv ((vos (L (O N))) (g graph) (f face) (u N) (ws (L N))) graph
+  (mkfinal f g)
+  (h t)
+  (if (isnone h)
+      (subdiv t g f u (appn ws (cons (+ (fst (snd g)) (lenn ws)) (nil N))))
+      (if (and (= (nextv f u) (getv h)) (isniln ws))
+          (subdiv t g f (getv h) (nil N))
+          (subdiv t (snd (splitface g u (getv h) f ws)) (fst (splitface g u (getv h) f ws)) (getv h) (nil N)))))
+; subdivFace g f vos
+(rec subdivface ((vos (L (O N))) (g graph) (f face)) graph g (h t) (subdiv t g f (getv h) (nil N)))
+
+; the orbit of v: MAP (\k. nextVertices f k v) (upt 0 (LENGTH l))
+(rec orbit ((l (L N)) (f face) (v N)) (L N) (nil N) (h t) (cons v (orbit t f (nextv f v))))
+(rec mapnth ((is (L N)) (orb (L N))) (L N) (nil N) (h t) (cons (nthn orb h) (mapnth t orb)))
+(rec hidedupsrec ((l (L N)) (a N)) (L (O N)) (nil (O N)) (h t)
+  (if (= a h) (cons (none N) (hidedupsrec t h)) (cons (some h) (hidedupsrec t h))))
+(rec hidedups ((l (L N))) (L (O N)) (nil (O N)) (h t) (cons (some h) (hidedupsrec t h)))
+; indexToVertexList f v is
+(def ivl ((is (L N)) (orb (L N))) (L (O N)) (hidedups (mapnth is orb)))
+
+; directedLength f a b
+(def dirlen ((f face) (a N) (b N)) N (if (= a b) 0 (+ (lenn (between (fst f) a b)) 1)))
+; MEM b (MAP (\f. nextVertex f a) fa)
+(rec isnb ((fa faces) (a N) (b N)) B false (h t) (or (= b (nextv h a)) (isnb t a b)))
+; duplicateEdge g f a b
+(def dupedge ((g graph) (f face) (a N) (b N)) B
+  (and (<= 2 (dirlen f a b)) (and (<= 2 (dirlen f b a)) (isnb (nthc (fst (snd (snd g))) a) a b))))
+; containsUnacceptableEdgeSnd N v ws,  N i j = duplicateEdge g f (orb!i) (orb!j)
+(rec cuesnd ((ws (L N)) (v N) (g graph) (f face) (orb (L N))) B false (h t)
+  (if (isniln t) false
+      (if (and (< v h) (and (< h (hdor t 0)) (dupedge g f (nthn orb h) (nthn orb (hdor t 0))))) true
+          (cuesnd t h g f orb))))
+; containsUnacceptableEdge N is
+(rec cue ((is (L N)) (g graph) (f face) (orb (L N))) B false (h t)
+  (if (isniln t) false
+      (if (and (< h (hdor t 0)) (dupedge g f (nthn orb h) (nthn orb (hdor t 0)))) true
+          (cuesnd t h g f orb))))
+
+; the enumerator: enumBase, enumAppend, the wrapping with 0 and outer - 1
+(rec singles ((l (L N))) (L (L N)) (nil (L N)) (h t) (cons (cons h (nil N)) (singles t)))
+(rec snocs ((r (L N)) (xs (L N))) (L (L N)) (nil (L N)) (h t) (cons (appn xs (cons h (nil N))) (snocs t xs)))
+(rec enumappend ((iss (L (L N))) (master (L N))) (L (L N)) (nil (L N)) (h t)
+  (appu (snocs (drop master (lastn h)) h) (enumappend t master)))
+(rec wrap ((iss (L (L N))) (lst N)) (L (L N)) (nil (L N)) (h t)
+  (cons (cons 0 (appn h (cons lst (nil N)))) (wrap t lst)))
+; enumerator inner outer for 3 <= inner <= 6, master = upt 0 (SUC (outer - 2)), lst = outer - 1
+(def enum ((inner N) (master (L N)) (lst N)) (L (L N))
+  (if (= inner 3) (wrap (singles master) lst)
+      (if (= inner 4) (wrap (enumappend (singles master) master) lst)
+          (if (= inner 5) (wrap (enumappend (enumappend (singles master) master) master) lst)
+              (wrap (enumappend (enumappend (enumappend (singles master) master) master) master) lst)))))
+
+; generatePolygon n v f g over the enumeration en
+(rec genpoly ((en (L (L N))) (g graph) (f face) (orb (L N))) (L graph) (nil graph) (h t)
+  (if (cue h g f orb) (genpoly t g f orb) (cons (subdivface (ivl h orb) g f) (genpoly t g f orb))))
+
+; nonFinals, minimalFace, minimalVertex
+(rec nonfinals ((l faces)) faces (nil face) (h t) (if (snd h) (nonfinals t) (cons h (nonfinals t))))
+(rec minface ((l faces) (d face)) face d (h t)
+  (if (isnilf t) h (if (<= (lenn (fst h)) (lenn (fst (minface t d)))) h (minface t d))))
+(rec minvert ((l (L N)) (hs (L N)) (d N)) N d (h t)
+  (if (isniln t) h (if (<= (nthn hs h) (nthn hs (minvert t hs d))) h (minvert t hs d))))
+
+; flatten (MAP (\i. generatePolygon i v f g) szs)
+(rec gensizes ((szs (L N)) (g graph) (f face) (orb (L N)) (master (L N)) (lst N)) (L graph) (nil graph) (h t)
+  (appg (genpoly (enum h master lst) g f orb) (gensizes t g f orb master lst)))
+; next_plane p g with szs = upt 3 (SUC (maxGon p))
+(def children ((g graph) (szs (L N))) (L graph)
+  (if (isnilf (nonfinals (fst g))) (nil graph)
+      (let ((f (minface (nonfinals (fst g)) (pair (nil N) false)))
+            (vs (fst f))
+            (v (minvert vs (snd (snd (snd g))) 0)))
+        (gensizes szs g f (orbit vs f v) (iotal (cons 0 (tln (tln vs))) 0) (- (lenn vs) 1)))))

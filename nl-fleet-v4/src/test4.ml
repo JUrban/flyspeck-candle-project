@@ -1,0 +1,14 @@
+let t4_src = nl_prepare_source "prep-1395142356";;
+let t4_rec = nl_record t4_src 3;;
+let t4_f = hd t4_rec.nl_functions;;
+print_endline "T4 reify-begin";;
+let t4_ins,t4_eq = nl_reify2 t4_f;;
+print_endline ("T4 reify-end " ^ string_of_int (length t4_ins));;
+let t4_items = nl_prog_terms 10 t4_ins;;
+print_endline "T4 items-end";;
+let t4_prog,t4_wf = nl_wfprog_thm t4_items;;
+print_endline ("T4 wf-end " ^ string_of_term (rator (concl t4_wf)));;
+let t4_frun = nl_frun_thm (map fst t4_items);;
+print_endline "T4 frun-end";;
+let t4_g = hd (dest_list (rand (concl t4_frun)));;
+print_endline ("T4 aconv " ^ (if aconv (snd (dest_abs t4_g)) (vsubst [fst (dest_abs t4_g),fst (dest_abs t4_f)] (rand (concl t4_eq))) then "yes" else "NO"));;

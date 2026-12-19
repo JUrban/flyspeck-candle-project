@@ -1,0 +1,13 @@
+let t5_src = nl_prepare_source "prep-1395142356";;
+let t5_rec = nl_record t5_src 3;;
+print_endline "T5 pkgs-begin";;
+let t5_pkgs = map (nl_get_pkg 10) t5_rec.nl_functions;;
+print_endline "T5 pkgs-end";;
+let t5_progs = nl_make_progs t5_pkgs;;
+print_endline "T5 progs-end";;
+let t5_cell = nl_make_cell 10 t5_rec;;
+print_endline ("T5 cell-end " ^ string_of_thm t5_cell.nl_cell_subset);;
+nl_dump_cell "r139_3" t5_cell;;
+let rec t5_dump k = function [] -> () | pkg :: tail -> nl_dump_pkg "r139_3" k pkg; t5_dump (k + 1) tail;;
+t5_dump 0 t5_pkgs;;
+print_endline "T5 dump-end";;

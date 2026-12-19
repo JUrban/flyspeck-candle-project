@@ -1,0 +1,11 @@
+nl_use_fast_eqs ();;
+print_endline ("T17 eqs " ^ string_of_int (length (nl_cert_eqs2 ())));;
+nl_job_source "prep-1395142356";;
+let t17_rec = nl_record (snd (hd !nl_cur_source)) 3;;
+let t17_pkgs,t17_progs = nl_get_progs2 t17_rec.nl_functions;;
+let t17_cell = nl_make_cell 10 t17_rec;;
+let t17_lit = rand (concl t17_progs.nl_ps_enc);;
+let t17_call = list_mk_comb (`nl_cellok2`,[t17_cell.nl_cell_term; mk_comb (`Cexp_fst`,t17_lit)]);;
+let t17_prog = nlp_program (nl_cert_eqs2 ());;
+let t17_res = nlp_run t17_prog t17_call;;
+nlp_report "v2g" 16 t17_res;;

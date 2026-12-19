@@ -1,0 +1,6 @@
+OXL_2_17_24 S=40 rule=width {'leaves': 127, 'evals': 253, 'fails': 126, 'maxdepth': 9, 'used': [127], 'nmul': 2441755} time 3.0s
+16594 S=40 rule=width {'leaves': 1445, 'evals': 5778, 'fails': 1444, 'maxdepth': 16, 'used': [0, 1445], 'nmul': 20777753} time 23.9s
+ZTG_0 S=40 rule=width {'leaves': 99, 'evals': 295, 'fails': 98, 'maxdepth': 9, 'used': [99, 0], 'nmul': 2241035} time 2.6s
+FHB_7 S=40 rule=width {'leaves': 180, 'evals': 1420, 'fails': 179, 'maxdepth': 12, 'used': [0, 0, 16, 164], 'nmul': 6483658} time 7.3s
+161160_23 S=40 rule=width {'leaves': 1095, 'evals': 3293, 'fails': 1094, 'maxdepth': 13, 'used': [1085, 10], 'nmul': 11786371} time 14.5s
+TSK_26 S=40 rule=width {'leaves': 160, 'evals': 1606, 'fails': 159, 'maxdepth': 13, 'used': [149, 10, 0, 0, 0, 1, 0, 0, 0], 'nmul': 3187542} time 3.8s

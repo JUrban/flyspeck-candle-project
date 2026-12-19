@@ -1,0 +1,14 @@
+; test of gen2.py
+(type face (P (L N) B))
+(type graph (P (L face) (P N (P (L (L face)) (L N)))))
+(rec len ((l (L N))) N 0 (h t) (+ 1 (len t)))
+(rec app ((l (L face)) (m (L face))) (L face) m (h t) (cons h (app t m)))
+(rec replace ((l (L face)) (x face) (ys (L face))) (L face)
+   (nil face) (h t) (if (= h x) (app ys t) (cons h (replace t x ys))))
+(rec nth ((l (L N)) (i N)) N 0 (h t) (if (= i 0) h (nth t (- i 1))))
+(def nv ((g graph)) N (fst (snd g)))
+(def mk ((g graph) (f face)) graph
+   (let ((fs (fst g)) (r (replace fs f (cons (pair (fst f) true) (nil face)))))
+     (pair r (pair (+ (nv g) (len (fst f))) (snd (snd g))))))
+(orec oget ((o (O N)) (d N)) N d (x) (+ x 1))
+(def tst ((a N) (b N)) B (and (<= a b) (or (< a 3) (not (= b 7)))))

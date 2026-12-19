@@ -1,0 +1,5 @@
+p=1 visited=67108864 finals=20670 frontier=476
+p=1 visited=134217728 finals=29318 frontier=32
+p=1 visited=134699467 final_visits=29318 next_tame0_children=135774923 retained_children=134699466 max_frontier=651 max_vertices=17 max_faces=26 max_face_length=16 max_degree=9
+236.12user 0.02system 3:56.16elapsed 99%CPU (0avgtext+0avgdata 2688maxresident)k
+0inputs+10456outputs (0major+1688minor)pagefaults 0swaps

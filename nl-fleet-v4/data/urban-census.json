@@ -1,0 +1,44 @@
+{
+  "global_index_max": 23241,
+  "global_index_min": 0,
+  "historical_total_second_quantiles": {
+    "max": 32676.351824,
+    "min": 0.006854,
+    "p10": 317.108965,
+    "p25": 527.259828,
+    "p50": 839.210542,
+    "p75": 1414.175939,
+    "p90": 3191.644305,
+    "p95": 5184.65785,
+    "p99": 9957.130463
+  },
+  "historical_total_seconds": 33389492.974919,
+  "mono_constructors": 0,
+  "numerical_terminal_quantiles": {
+    "max": 27545,
+    "min": 0,
+    "p10": 120,
+    "p25": 192,
+    "p50": 341,
+    "p75": 876,
+    "p90": 2772,
+    "p95": 4578,
+    "p99": 9259
+  },
+  "numerical_terminals": 23807813,
+  "records": 23237,
+  "scope_note": "Counts and times come from the archived native HOL Light verifier; they are sampling coordinates, not current Candle measurements.",
+  "source_ids": 807,
+  "topology_constructor_quantiles": {
+    "max": 55089,
+    "min": 0,
+    "p10": 239,
+    "p25": 383,
+    "p50": 681,
+    "p75": 1751,
+    "p90": 5543,
+    "p95": 9155,
+    "p99": 18517
+  },
+  "topology_constructors": 47592391
+}

@@ -1,0 +1,43 @@
+let STEP_INV = prove
+ (`!st arch. inv2 arch st (x_step st [3] arch)`,
+  REWRITE_TAC[FORALL_PAIR_THM] THEN
+  MAP_EVERY X_GEN_TAC [`stk:(graph)list`; `hs:(num#(num)list)list`; `ok:bool`; `cnt:num`; `arch:((num list)list)list`] THEN
+  REWRITE_TAC[x_step] THEN CONV_TAC(DEPTH_CONV let_CONV) THEN REWRITE_TAC[X_ISNILG] THEN
+  ASM_CASES_TAC `~ok \/ (stk:(graph)list) = []` THEN ASM_REWRITE_TAC[INV2_REFL] THEN
+  FIRST_X_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[DE_MORGAN_THM]) THEN
+  MP_TAC(ISPEC `stk:(graph)list` list_CASES) THEN ASM_REWRITE_TAC[] THEN
+  DISCH_THEN(X_CHOOSE_THEN `g:graph` (X_CHOOSE_THEN `rest:(graph)list` SUBST_ALL_TAC)) THEN
+  REWRITE_TAC[x_hdg; x_tlg; X_APPG] THEN
+  COND_CASES_TAC THENL
+   [ASM_REWRITE_TAC[inv2; ALL] THEN ASM_SIMP_TAC[X_PRUNED]; ALL_TAC] THEN
+  COND_CASES_TAC THENL
+   [COND_CASES_TAC THENL
+     [ASM_REWRITE_TAC[inv2; ALL] THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
+      MATCH_MP_TAC COV_FINAL THEN ASM_REWRITE_TAC[GSYM X_FINAL] THEN
+      FIRST_X_ASSUM(MP_TAC o MATCH_MP NOT_TAME_SMALL o check (is_disj o concl)) THEN SIMP_TAC[];
+      ALL_TAC] THEN
+    COND_CASES_TAC THENL
+     [ASM_REWRITE_TAC[inv2; ALL] THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
+      MATCH_MP_TAC COV_FINAL THEN ASM_REWRITE_TAC[GSYM X_FINAL; garch] THEN DISCH_TAC THEN
+      FIRST_X_ASSUM(MP_TAC o MATCH_MP X_FINDISO) THEN REWRITE_TAC[X_MAPFST];
+      REWRITE_TAC[inv2]];
+    ALL_TAC] THEN
+  COND_CASES_TAC THENL
+   [ASM_REWRITE_TAC[inv2; ALL; ALL_APPEND] THEN ASM_SIMP_TAC[X_CHILDREN0] THEN STRIP_TAC THEN
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC COV_STEP THEN ASM_REWRITE_TAC[GSYM X_FINAL] THEN
+    REWRITE_TAC[ALL_MEM; ETA_AX] THEN ASM_REWRITE_TAC[];
+    REWRITE_TAC[inv2]]);;
+
+let RUN_INV = prove
+ (`!fuel st arch. inv2 arch st (x_run fuel st [3] arch)`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[x_run; STEP_INV] THEN REPEAT GEN_TAC THEN
+  MATCH_MP_TAC INV2_TRANS THEN EXISTS_TAC `x_run t st [3] arch` THEN ASM_REWRITE_TAC[]);;
+
+let COVER_FROM_RUN = prove
+ (`!fuel hs arch hs' c.
+      x_run fuel ([Seed 0],hs,T,0) [3] arch = ([],hs',T,c) ==> covered (garch arch) 0 (Seed 0)`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  MP_TAC(SPECL [`fuel:num list`; `([Seed 0],(hs:(num#(num)list)list),T,0)`; `arch:((num list)list)list`] RUN_INV) THEN
+  ASM_REWRITE_TAC[inv2; ALL]);;
+
+print_endline "LAYB6FIX_LOADED";;

@@ -1,0 +1,276 @@
+# Tame-graph classification natively in Candle: research notes
+
+Started 2026-12-19T07:53Z at the user's request (side track beside the NL fleet; work area /project/flyspeck-candle-tame).
+
+## What exists (read, not re-derived)
+- Target: `|- import_tame_classification` = !g. PlaneGraphs g /\ tame g ==> ?y. y IN archive /\ iso_fgraph (fgraph g) y,
+  the one remaining premise of the final Flyspeck theorem besides the nonlinear inequalities.
+- Isabelle side: AFP Flyspeck-Tame 2014-08-28 (15,298 lines of theories; the enumeration is run by generated ML code,
+  `eval`; for p = 1,2,3 the archive comparison is even skipped by default (cond_eval)).
+  Isabelle2014 + the AFP entry are installed in /project/tools.
+- Previous worker's lane (docs/Candle_tame_graph_reflection_plan_v2_2026-10-06.md in flyspeck-candle-project): replay of
+  next_tame inside Kernel.compute + HOL reproof of the completeness theory. Nothing of the general proof was ported; the
+  reflected enumerator disagreed with Isabelle (239 visits instead of 312,763 for p = 0) and the lane was parked.
+- Scale (AFP ArchStat.thy): generated nodes 312,764 / 134,291,356 / 1,401,437,009 / 334,466,383 for p = 0..3
+  (1.87e9 in all), final visits 501 / 27,050 / 301,560 / 19,120, classes 9 / 1,105 / 15,991 / 1,657.
+
+## My reference enumerator
+- ref/tame_enum.py: direct transcription of the AFP definitions (Graph, FaceDivision, Enumerator, Plane, Plane1, Tame,
+  Generator, TameEnum). First run, p = 0: visited 312,763, final visits 501, next_tame0 children 322,944, retained
+  312,762, maximum frontier 96 = the decoded Isabelle traversal of the previous worker's audit, in 56 s of Python
+  (their Isabelle `value` run: 8 h).
+- ref/tame_enum.c: C port (faces by position; 1.8-1.9 us per node). Identical to the Python transcription on p = 0
+  (same counts, same 501 final graphs in the same order).
+- ref/iso_check.py: canonical forms of plane graphs (all start darts, both orientations). Finals against the Flyspeck
+  archive (formal_graph/archive/*.ML; 9 / 1,253 / 16,080 / 2,373 graphs = 19,715):
+    p = 0:  501 final visits ->  9 classes = the 9 Tri graphs, none missing, none unreached.
+    p = 1:  29,318 final visits -> 1,253 classes = the 1,253 Quad graphs, none missing, none unreached.
+- Counts with the final constants (the AFP ArchStat figures are from older constants):
+    p = 0: visited 312,763, finals 501.
+    p = 1: visited 134,699,467, finals 29,318, next_tame0 children 135,774,923 (C: 236 s).
+    p = 3: visited 585,521,903, finals 29,740 (C: 870 s).   p = 2: running.
+  Largest graphs seen before the notame filter: 19 vertices, 26 faces, face length 16, degree 9.
+
+## The enumeration inside Kernel.compute (08:13)
+- src/gen.py: generator from a small first-order language (s-expressions) to HOL definitions over cval: plain
+  definitions and primitive recursion over the pair structure of the first argument (define by constructor clauses; the
+  code equation f l .. = Cexp_if (Cexp_ispair l) STEP BASE is proved by cases). Fuel is a shared binary tree
+  (mkfuel of a list of length d has 2^d leaves), so there is no recursion over numbers anywhere.
+- src/tame.sx (60 functions, about 230 lines): next_tame transcribed from the AFP definitions with lists as pairs;
+  src/tame_cv.ml is generated. All definitions and code equations load without change (30 s).
+- Session: a cold start of the FAST runtime binary works with a small heap:
+    RT=/project/flyspeck-candle-runs/nonpromotable-dev-link-cc36ecadd-1109fdf-attempt-001, ROOT=nlwork/root1 (root0 with
+    that binary's config_enc_str.txt), bin/mkckpt.sh tcore4g 4096 900 src/core.ml -> ckpt/tcore4g (core HOL + compute,
+    139 s to build, 5 GB RSS). Live session T1 = live.sh start T1 tcore4g with ROOT=root1.
+- Results (src/test1..3.ml): after 256 / 4,096 / 32,768 steps the four counters equal the reference's.
+  COMPLETE p = 0: |- tg_main 0 (19 zeros) master outs = (empty stack, 312763, 501, 322944, 312762) in 129 s
+  = 0.41 ms per visited state (unoptimised, faithful list code; includes 211,525 idle fuel steps).
+  The previous lane's reflected enumerator stopped after 239 visits; its first benchmark cost ~2 ms per child.
+    p = 3:  29,740 final visits -> 2,373 classes = the 2,373 Hex graphs, none missing, none unreached.
+  (p = 2 enumeration still running in C when this was written: ref/count2.out, finals in ref/finals2.txt; then
+   python3 -I ref/iso_check.py ref/finals2.txt .../formal_graph/archive/Pent.ML.)
+
+## Assessment (first pass)
+- The in-kernel computation is feasible. Faithful list code: 0.41 ms per state; states with the final constants:
+  0.3M + 134.7M + (p = 2: roughly 2-2.5e9, pending) + 585.5M. Unoptimised that is about two weeks in ONE session
+  (one closed theorem needs one kernel); a small 5 GB session is enough for the computation itself.
+  Levers: cheaper data layout (per-vertex counts kept in the graph, squander bound not recomputed), each needing an
+  equivalence proof; a factor 3 looks reachable.
+- The general proof is the larger half: of the AFP entry's 15,298 lines about 13,000 are needed (FaceDivisionProps 4,942,
+  Invariants 2,826, ListAux 1,122, ScoreProps 725, PlaneProps 680, GeneratorProps 537, GraphProps 437, EnumeratorProps
+  429, LowerBound 297, ...); Worklist, Tries, Maps, Arch*, most of PlaneGraphIso are not (final graphs are matched to the
+  archive by checked vertex maps). Flyspeck's HOL side has the definitions (tame_defs2.hl) but proves the other
+  direction (hypermap -> PlaneGraphs); nothing of the completeness argument exists in HOL Light.
+- Glue: typed HOL specification = Flyspeck's constants (next_plane, PlaneGraphs, tame, archive, iso_fgraph), refinement
+  to the cval program (the generator can emit both sides), hint checking for the ~350,000 final visits.
+- 08:36 p = 2 finished in C (2,179 s): visited 1,401,467,106, finals 302,410, next_tame0 children 1,428,474,850,
+  maximum frontier 2,747. TOTAL with the final constants: 2,122,001,239 visited states, 361,969 final visits
+  (0.31M + 134.70M + 1,401.47M + 585.52M). At 0.41 ms per state: 10 days in one session, unoptimised.
+  Archive check of the p = 2 finals against Pent.ML started (ref/iso_check.py, result in the task output / rerun).
+- 08:40 In-kernel prefixes of p = 1, 2, 3 (2^15 states each, src/test4.ml): counters equal the C reference
+  (p=1 33318/33161, p=2 one final, 33710/33410, p=3 34668/34078); 0.31 / 0.27 / 0.25 ms per state.
+- Where the time goes (src/bench.sx, src/test5.ml; a 14-vertex graph from the p = 0 search, 4,096 repetitions):
+    squanderLowerBound 84 us, notame 38 us, makeFaceFinal 12 us, one candidate (duplicate-edge test + subdivFace)
+    133 us, all of next_tame0 372 us, with the final filter 402 us.
+  So subdivFace/splitFace dominates (sequential mapAt/replace over the per-vertex face lists, two between's), then the
+  squander bound recomputed at every state. A one-pass face-list update, notame on the changed vertices only and a
+  cheaper bound would plausibly bring a state to ~0.1-0.15 ms (3-4 days for the 2.12e9 states); each needs an
+  equivalence proof against the Flyspeck definitions, some under the distinct-vertices invariant.
+- The HOL Light definitions (tame_defs2.hl: splitFace, subdivFace0, generatePolygon, next_plane, planeGraphsP,
+  PlaneGraphs = UNIONS over ALL p) are faithful transcriptions of the AFP ones; for p >= 4 the seed's final face has
+  7 or more vertices, so no descendant is tame (tame9a) - a small lemma, no computation.
+- 08:56 p = 2 archive check (ref/iso_check.py finals2.txt Pent.ML): finals 302410  classes 16080  | archive graphs 16080  classes 16080  | finals not in the archive 0  archive classes not reached 0
+
+## Certifying enumeration: a light proof design (11:25 UTC, 19 Dec)
+Question: must the 13,000 Isabelle lines (invariants of the generation, FaceDivisionProps, ScoreProps, LowerBound) be
+ported?  Answer so far: NO.  Flyspeck's PlaneGraphs is defined with the canonical generator next_plane (minimal face,
+minimal vertex) itself, so completeness = "every pruned branch has no final tame descendant".  All pruning tests are
+justified by facts that are MONOTONE along next_plane steps for purely syntactic reasons (no invariant of the graph):
+  - FILTER SND (faces g) only gains elements (splitFace replaces a nonfinal face by nonfinal faces: the final part of
+    the list is literally unchanged; makeFaceFinal inserts one final face);
+  - the face list at a vertex whose faces are all final never changes (replace of an absent element is the identity);
+  - countVertices, the length of every per-vertex list and its final part only grow.
+Facts about the node itself that the Isabelle proof derives from invariants (faces at separated vertices are different
+faces of the graph, ...) are CHECKED on the node by the kernel computation instead (a certificate: the chosen vertex
+set, its relevant face lists pairwise different and members of the face list).
+PROVED in Candle (session T1 = ckpt tcore4g + proof/defs.ml, standalone copies of the Flyspeck definitions;
+proof/mono1.ml, mono2.ml, mono3.ml, about 330 lines, every lemma went through):
+  NEXT_PLANE_MONO  |- MEM g' (next_plane p g) ==> mono g g'
+  RTC_MONO         |- RTC (\x y. MEM y (next_plane p x)) g h ==> mono g h
+  PRUNE_THM        |- RTC (..) g h /\ tame h ==>
+                        countVertices g <= 15 /\
+                        (!v. v < countVertices g /\ v < LENGTH (faceListAt g)
+                             ==> degree g v <= (if except g v = 0 then 7 else 6)) /\
+                        (!v. .. ALL SND (facesAt g v) /\ ~(except g v = 0) /\ degree g v = 6
+                             ==> vertextype g v = (5,0,1)) /\
+                        (!vs. cert g vs ==> lbv g vs < squanderTarget)
+  (cert g vs: every v in vs is below countVertices, all its faces final, except = 0 or type (5,0,1); the relevant
+   face lists (all faces at v / its triangles) flattened are duplicate-free and members of faces g.
+   lbv g vs = sum of the vertex bounds + squanderFace over the final faces outside those lists.)
+Reference check of the run-time conditions on the whole search tree (ref/tame_enum2.c = tame_enum.c + checks; output
+ref/cert<p>.out): certificate valid, lbv = the AFP squanderLowerBound at every use, faces pairwise different, final
+face of every generated child has exactly i vertices:
+  p = 0: 0 failures in 312,763 states (126,368 states need a certificate).
+  p = 1: 0 failures in 134,699,467 states (117,276,563 need a certificate, 8.6 faces each on average; the size test
+         skips 976,681,686 index patterns and generates 268,995,109).
+  p = 2, 3: running (cert2.out, cert3.out).
+Still to do for the full theorem (all of it syntactic or computational, none of it needs the Isabelle invariants):
+  (a) the size test (skip polygon size i when bound + squanderFace i reaches the target): needs "the new final face
+      has i vertices".  Plan: the final face depends only on (face, counter, pattern) (a face-only recursion sdf),
+      a naturality lemma under an injective renaming (uniq (FST f), vertices below countVertices: checked on the node),
+      and a finite table for the canonical faces [0..m-1], m <= 16, by Kernel.compute.  Checking every skipped
+      pattern at run time instead would cost about +50% (skipped patterns are 3.6 x the generated ones for p = 1).
+  (b) coverage induction: covered p g := every final tame h reachable from g is in the archive up to iso; rules
+      prune / final / step; p >= 4 by the persistent final face of the seed (tame9a).
+  (c) refinement: the cval program computes the HOL functions (mechanical, about 60 functions).
+  (d) final graphs: checked vertex map into the archive (iso_fgraph), 361,969 final visits.
+Cost estimate of the certifying run: about 0.4 ms per state (0.31 + certificate + face checks) => about 240 CPU-hours
+for the 2.12e9 states.  The tree can be cut at a frontier and the subtrees proved in parallel sessions (5 GB each) at
+the same evidence standard as the NL records (theorems from parallel sessions); ONE closed theorem in one session
+would still take about 10 days unoptimised.
+- 11:34 UTC Coverage skeleton PROVED too (proof/mono4.ml; session checkpoint nlwork/ckpt/tproof1 = tcore4g + defs + mono1..4,
+  restart: ROOT=nlwork/root1 nlwork/bin/live.sh start T1 tproof1; 3 axioms, no hypotheses):
+    covered G p g <=> !h. RTC (\x y. MEM y (next_plane p x)) g h /\ finalGraph h /\ tame h ==> G h
+    MAIN_REDUCTION |- (!p. p <= 3 ==> covered G p (Seed p)) ==> (!g. g IN PlaneGraphs /\ tame g ==> G g)
+                      (p >= 4 by SEED_BIG: the seed's final face of p + 3 vertices persists, tame9a)
+    COV_FINAL      |- finalGraph g /\ (tame g ==> G g) ==> covered G p g
+    COV_STEP       |- ~finalGraph g /\ (!g'. MEM g' (next_plane p g) ==> covered G p g') ==> covered G p g
+    COV_PRUNE      |- (more than 15 vertices \/ a degree above the bound \/ a final exceptional vertex of degree 6
+                       and wrong type \/ ?vs. cert g vs /\ squanderTarget <= lbv g vs) ==> covered G p g
+    POLY_SKIP      |- ~SND f /\ MEM f (faces g) /\ cert g vs /\ squanderTarget <= lbv g vs + squanderFace
+                        (LENGTH (FST (sdf f (countVertices g) (the (HD vos)) 0 (TL vos))))
+                      ==> covered G p (subdivFace g f vos)      (sdf = the face-only recursion of subdivFace0)
+  So the whole mathematical content of the completeness proof is about 600 lines here.  With G h := ?y. y IN archive
+  /\ iso_fgraph (fgraph h) y, MAIN_REDUCTION's conclusion is import_tame_classification.
+  Flyspeck's definitions for the last step: iso_fgraph g1 g2 = ?phi. is_iso phi g1 g2; is_pr_Hom compares the sets
+  of rotation classes (IMAGE (__cong)) of the mapped faces; archive = set_of_list tame_archive_lists.
+  Candle note: an ML name with a capital first letter and a lower-case second one (Seed, PlaneGraphs) is read as a
+  constructor ("Undefined constructor"): bind such theorems to lower-case names.
+  A tactic that loops (MESON on a wrong subgoal) blocks the session for good: restart from the checkpoint.
+  NEXT (staged, each stage leaves files): (2) a typed first-order executable specification in HOL (x_ functions) with
+  its soundness from the COV rules; (3) generator gen2.py: typed DSL -> HOL definition + cval definition + refinement
+  theorem c_f (enc x) = enc (x_f x) by a uniform tactic (encoders pushed to the leaves); (4) iso check + archive;
+  (5) the complete p = 0 theorem as a demonstrator (312,763 states, minutes of Kernel.compute).
+- 12:02 UTC TYPED LAYER (the route to an actual theorem; the earlier untyped src/tame.sx stays as the speed reference):
+  src/gen2.py: typed first-order DSL -> x_NAME (typed HOL definition), c_NAME (cval definition + code equation) and
+  r_NAME |- c_NAME (enc x..) = enc (x_NAME x..), proved by ONE uniform tactic (proof/enc.ml: encoders en_bool, en_list,
+  en_prod, en_opt and rules that push an encoder to the leaves; PURE_REWRITE + REFL).  src/tame2a.sx (generation, 65
+  functions) and src/tame2b.sx (certificate, isomorphism test, worklist machine x_step / x_run, 56 functions): all 121
+  definitions and refinement theorems went through without a single manual proof.
+  VALIDATION (proof/drv.ml, run0b.ml): c_run for p = 0 with 2^20 steps inside Kernel.compute: 238 s, final state
+  stack empty, all 501 hints consumed (ref/mkhints.py: archive index + vertex map per final graph, checked in the
+  kernel by x_findiso), ok = 1, 488,424 graphs popped = ref/count_pops.py (independent Python count: 488,424).
+  Layer B (hand proofs, typed world, proof/layb1.ml layb2.ml layb3.ml layb3b.ml): the x_ functions are the Flyspeck
+  functions: replace, mapAt, betwn, nextElem, splitFace, makeFaceFinal, subdivFace0, subdivFace, indexToVertexList,
+  duplicateEdge, containsDuplicateEdge, enumerator 3, generatePolygon, minimalFace/Vertex and
+     X_CHILDREN0 |- x_shapeok g [3] ==> x_children g [3] = next_plane 0 g
+  (x_shapeok = run-time check that EL / HD are meaningful at this node: face nonempty, its vertices below the lengths
+  of heights and faceListAt, per-vertex face lists hold nonempty faces, index patterns below the face length).
+  Session checkpoint: nlwork/ckpt/tproof3 (= tproof2 + tame2a_gen + tame2b_gen + hints0 + drv + layb1..3b).
+  Reference: p = 3 certifying C run finished: 0 failures in 585,521,903 states; the size test skips 26.1e9 patterns
+  against 1.16e9 generated ones, so the static "new face has i vertices" lemma is needed for p >= 2 (run-time
+  checking of skipped patterns is out of the question there).
+
+## RESULT (12:10 UTC, 19 Dec): the complete p = 0 case is a theorem in Candle
+  tame_p0  |- !g. g IN planeGraphsP 0 /\ tame g ==> ?y. MEM y tri_archive /\ iso_fgraph (fgraph g) y
+  (0 hypotheses, the 3 standard axioms; session T1, checkpoint nlwork/ckpt/tproof4;
+   tri_archive = the 9 graphs of formal_graph/archive/Tri.ML.)
+How it is put together (load order: defs mono1 mono2 mono3 mono4 enc tame2a_gen tame2b_gen hints0 drv run0b layb1 layb2
+layb3 layb3b layb4 layb5 layb6 final0 final0b; all in proof/, the _gen files from src/gen2.py):
+  1. mono1..4 (720 lines): pruning soundness and the coverage rules, from monotonicity alone (see above).
+  2. gen2.py + tame2a.sx + tame2b.sx: typed program x_run and its cval twin c_run, 121 refinement theorems, automatic.
+  3. layb1..6 (955 lines): the typed functions are Flyspeck's functions; x_pruned g ==> covered G p g (X_PRUNED);
+     ISOTEST_SOUND |- x_isotest f1 f2 ph ==> iso_fgraph f1 f2 (rotation classes: ROTATE_INV, CONG_ROT; injectivity
+     from a duplicate-free map list); STEP_INV / RUN_INV: every step of the worklist machine keeps "if still ok then
+     coverage of the new stack gives coverage of the old one"; COVER_FROM_RUN; CLASSIFY0.
+  4. final0/final0b: Kernel.compute on c_run (2^20 steps, 238 s) |- c_run .. = (empty stack, no hints left, 1, 488424);
+     r_run and the encodings of the inputs (PURE_REWRITE_CONV with the push rules) turn it into
+     x_run fuel ([Seed 0], hints, T, 0) [3] tri_archive = ([], [], T, 488424); injectivity of the encoder; done.
+Hand-written in total: about 1,750 lines of proof + 290 lines of program + the 400-line generator.
+WHAT IS NOT DONE / CAVEATS
+  - The definitions are textual copies of Flyspeck's (proof/defs.ml, differences D1-D5 listed there; iso part in
+    layb5.ml) in a small core session, not Flyspeck's constants in the session that has loaded Flyspeck.  To integrate:
+    replay the scripts there (MAP/FILTER vs the ssreflect map/filter, C_EL, sumn need one bridging rewrite each) and
+    use tame_archive_lists instead of tri_archive.
+  - p = 1, 2, 3 need (a) X_ENUM for inner = 4, 5, 6 and x_children for general p (easy, POWER unfolding);
+    (b) the size test: POLY_SKIP is proved, missing is "the new final face has i vertices" without run-time work
+    (naturality of the face-only recursion sdf under an injective renaming + a table for the canonical faces
+    [0..m-1]; plan above); (c) the computation: about 0.5-0.8 ms per state with the typed program as it is, i.e.
+    300-470 CPU-hours for 2.12e9 states, or one session for 2-3 weeks; parallel 5 GB sessions give per-subtree
+    theorems (covered G p g_i) that a final session can only take as hypotheses, like the NL conjunction.
+  - Speed: the typed program is a faithful transcription (ITER-free orbit table, no other optimisation); every
+    optimisation is one more Layer B lemma.
+- 12:24 UTC Towards p = 1, 2, 3 (checkpoint nlwork/ckpt/tproof5 = tproof4 + layb7 layb8 layb9 tame2c_gen layb10 tab2):
+  layb7: X_ENUM |- 3 <= inner /\ inner <= 6 ==> x_enum inner (iota 0 (SUC (outer - 2))) (outer - 1) = enumerator inner
+         outer (POWER unfolded), X_GENSIZES (the size loop is flatten (MAP (\i. generatePolygon i v f g) szs)).
+  layb8: naturality of betwn, nextElem, nextVertices, hideDups, indexToVertexList and of the face-only subdivision
+         sdf under an injective renaming phi with phi (c0 + t) = c1 + t (NAT_SDF).
+  layb9: SDF_LENGTH |- tabprop M /\ uniq vs /\ ALL (\x. x < c) vs /\ 3 <= LENGTH vs /\ LENGTH vs <= M /\ pv < LENGTH vs
+         /\ 3 <= i /\ i <= 6 /\ MEM is (enumerator i (LENGTH vs)) ==> LENGTH (FST (sdf (vs,F) c (the (HD vos)) 0
+         (TL vos))) = i   with vos = indexToVertexList (vs,F) (EL pv vs) is   (renaming rphi vs c of [0..m-1]).
+  src/tame2c.sx (11 functions, generated like the others): x_sdf, the table check x_tabms, and the worklist step
+         with the size test (x_kept, x_step2, x_run2).
+  layb10 + tab2: the table check for faces of 3..18 vertices, every start vertex, every pattern of the sizes 3..6,
+         run by Kernel.compute in 14 s, gives   tabprop18 |- tabprop 18.
+  (For faces of 1 vertex the claim is false, hence the bound 3; x_kept only skips sizes when the face has 3..18
+   distinct vertices below countVertices and the certificate is valid, otherwise it generates every size.)
+  LEFT for p >= 1: soundness of x_step2 (POLY_SKIP + SDF_LENGTH + X_GENSIZES), then the runs.
+  Candle trap: REWRITE_TAC[GSYM (CONJUNCT1 MAP)] loops (every [] becomes MAP f []); the session must be restarted.
+
+## PROOF SIDE COMPLETE FOR ALL p (12:29 UTC, 19 Dec; checkpoint nlwork/ckpt/tproof6)
+  layb11: X_CHILDREN_GEN (x_children g ks = the size loop of next_plane, for any ks of sizes 3..6 under x_shapeok),
+          SKIP_COVER (a child of a skipped size is covered: POLY_SKIP + SDF_LENGTH + tabprop18 + X_LBVX),
+          KEPT_COVER |- p <= 3 /\ ~finalGraph g /\ x_shapeok g (x_kept g szs) /\ ALL (covered G p) (x_children g
+                        (x_kept g szs)) ==> covered G p g          (szs = upt 3 (SUC (maxGon p)))
+  layb12: STEP2_INV, RUN2_INV (inv3 = inv2 with p), and
+    COVER_FROM_RUN2 |- p <= 3 /\ x_run2 fuel ([g0],hs,T,0) (upt 3 (SUC (maxGon p))) arch = ([],hs',T,c)
+                       ==> covered (garch arch) p g0
+    COVER_PARTIAL   |- p <= 3 /\ x_run2 fuel ([g0],hs,T,0) (..) arch = (stk',hs',T,c) /\ ALL (covered (garch arch) p)
+                       stk' ==> covered (garch arch) p g0      (a run cut at a frontier = the stack)
+    CLASSIFICATION  |- (!p. p <= 3 ==> covered (garch arch) p (Seed p))
+                       ==> !g. g IN PlaneGraphs /\ tame g ==> ?y. MEM y arch /\ iso_fgraph (fgraph g) y
+  So import_tame_classification (for these copies of the definitions) is reduced to FOUR KERNEL RUNS of c_run2
+  (p = 0, 1, 2, 3) with their isomorphism hints; everything else is proved.  Small lemma still to add when the
+  runs use one archive per p: covered (garch a) p g ==> covered (garch (APPEND a b)) p g (monotone in the archive).
+  Proof sizes now: mono1-4 720, enc 146, layb1-12 about 1,900 lines; programs tame2a/b/c.sx 350 lines.
+  COST: p = 0 took 238 s for 488,424 pops (0.49 ms per pop).  Pops for p = 1, 3 are being counted by
+  ref/tame_enum3 (pops<p>.out); expect a few hundred CPU-hours for all p with the program as it is (x_pruned and
+  x_kept each recompute the vertex choice, certificate and bound; sharing them and cheaper duplicate-edge tests
+  are the obvious first optimisations, each a small change of Layer B).
+- 12:38 UTC The size-test machine is validated and bound to a theorem for p = 0:
+  c_run2, 2^20 steps: stack empty, 0 hints left, ok, 488,424 pops (376 s = 0.77 ms per pop: x_kept recomputes
+  the certificate that x_pruned already computed);  proof/final2.ml: tg_cover_thm p d hints arch known  (general:
+  seed and size-list theorems for the concrete p, encodings, r_run2, injectivity, COVER_FROM_RUN2) gives
+     cover_p0 |- covered (garch <Tri archive>) 0 (Seed 0)        (0 hypotheses).
+  Reference, certifying C run, ALL FOUR p: 0 failures (p = 2: 1,401,467,106 states, 28.4e9 skipped patterns against
+  2.88e9 generated).
+  Pops of the machine (ref/tame_enum3, = 1 + all generated children of expanded nodes): p = 0: 488,424;
+  p = 1: 238,745,781 (1.77 per visited state); p = 3: running (ref/pops3.out).
+  => cost with the program as it is: p = 1 about 32-51 CPU-hours (0.49-0.77 ms per pop), all p about 500-800
+  CPU-hours; sharing the certificate between x_pruned and x_kept and cheaper duplicate-edge tests should halve it.
+  ref/mkhints.py now writes the archive in chunks of 20 graphs (one long ML list literal compiles for many minutes);
+  proof/hints1.ml = hints for the 29,318 final visits of p = 1 against Quad.ML (1,253 graphs, all hit).
+- 13:06 UTC p = 1 first attempt (run2b.ml in T1, 4 GB heap): all 29,318 hints + 1,253 archive graphs as one input term:
+  2^12 pops took 57 s (fixed cost of the big input term), the following 2^16 call killed the session ("Program exited
+  with nonzero exit code": heap).  So the big runs need a chunk protocol with hints per chunk (and care with the
+  archive term).  Pops: p = 3: 1,061,388,896.
+  With the user's leave two Fable agents work until 17:00 UTC: (A) speed of the machine (session TA, files sp_*,
+  report SPEED.md), (B) run infrastructure: chunks, hints per chunk, resume, frontier splitting, validation on p = 0
+  and a p = 1 prefix (session TB, files rn_*, report RUNS.md).  bin/agentguard.sh stops TB below 26 GB and TA below
+  25 GB available memory (the NL guard acts at 24 GB).  My own session T1 is gone (not restarted, to save memory).
+- 13:26 UTC Fidelity of the copied definitions, checked mechanically (audit/cmpdefs.py): the 94 definitions of
+  proof/defs.ml and of the isomorphism part of proof/layb5.ml were compared with the definitions of the same constants
+  in Flyspeck's tame_defs.hl, tame_defs2.hl, import_tame_classification.hl, hypermap.hl after removing only the
+  documented differences (new_definition', map/filter -> MAP/FILTER, overloaded `vertices` -> FST, (#!# h x) ->
+  EL x h, ((~=) a b) -> ~(a = b), whitespace and parentheses): 92 identical, 0 different, 2 without a counterpart in
+  those files: sumn and flatten, which Flyspeck takes from jHOLLight/Examples/seq-compiled.hl as `sumn = foldr (+) 0`
+  and `flatten = foldr cat []` (mine are the corresponding recursion equations; one bridging lemma each).
+  ITER, RTC (HOL Light library there) are not covered by the script.  The comparison ignores parentheses, so it
+  relies on the text having been copied (it was).
+  Flyspeck's archive: tame_archive_lists is built in tame/good_list_archive.hl from Archive_all.tame_list
+  (formal_graph/archive/archive_all.ml, 19,715 entries); Tri/Quad/Pent/Hex.ML were generated from it
+  (make_archive.hl).  audit/cmparch.py compares the collections (result below when it has run).
+- 13:26 UTC audit/cmparch.py: archive_all.ml has 19,715 distinct entries and is, literally (same face lists, same
+  order), Tri.ML ++ Quad.ML ++ Pent.ML ++ Hex.ML: positions 0-8, 9-1261, 1262-17341, 17342-19714.  So
+  tame_archive_lists = APPEND tri (APPEND quad (APPEND pent hex)) for the four per-case lists, and the per-case
+  coverage theorems combine through "covered is monotone in the archive list".

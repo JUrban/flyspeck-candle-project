@@ -1,0 +1,35 @@
+; Typed executable specification, part D: the worklist step of part C with the vertex choice, certificate and bound
+; computed once per graph (x_step3 = x_step2, proved in proof/layb13.ml).
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(def kept3 ((g graph) (szs (L N)) (cb B) (lb N)) (L N)
+  (let ((fv (fst (minface (nonfinals (fst g)) (pair (nil N) false)))))
+    (if (and cb (and (uniqn fv) (and (allbelow fv (fst (snd g))) (and (<= 3 (lenn fv)) (<= (lenn fv) 18)))))
+        (keepsizes szs lb)
+        szs)))
+; the part of the step after the cheap pruning tests
+(def step3b ((g graph) (stk (L graph)) (rest (L graph)) (hs (L hint)) (cnt N) (szs (L N)) (arch (L fgr))) state
+  (let ((vs (choose g)) (cb (certb g vs)) (lb (lbvx g vs)))
+    (if (and cb (<= 15410 lb)) (pair rest (pair hs (pair true (+ cnt 1))))
+    (if (isnilf (nonfinals (fst g)))
+        (if (or (< (fst (snd g)) 13) (lowdeg (fst (snd (snd g))) 0 (fst (snd g))))
+            (pair rest (pair hs (pair true (+ cnt 1))))
+            (if (findiso arch (fst (hdh hs)) (mapfst (fst g)) (snd (hdh hs)))
+                (pair rest (pair (tlh hs) (pair true (+ cnt 1))))
+                (pair stk (pair hs (pair false cnt)))))
+        (let ((ks (kept3 g szs cb lb)))
+          (if (shapeok g ks)
+              (pair (appg (children g ks) rest) (pair hs (pair true (+ cnt 1))))
+              (pair stk (pair hs (pair false cnt)))))))))
+(def step3 ((st state) (szs (L N)) (arch (L fgr))) state
+  (let ((stk (fst st)) (hs (fst (snd st))) (ok (fst (snd (snd st)))) (cnt (snd (snd (snd st)))))
+    (if (or (not ok) (isnilg stk)) st
+      (let ((g (hdg stk (pair (nil face) (pair 0 (pair (nil faces) (nil N))))))
+            (rest (tlg stk)))
+        (if (or (< 15 (fst (snd g)))
+                (or (baddeg (fst (snd (snd g))) 0 (fst (snd g))) (bad12 (fst (snd (snd g))) 0 (fst (snd g)))))
+            (pair rest (pair hs (pair true (+ cnt 1))))
+            (step3b g stk rest hs cnt szs arch))))))
+(rec run3 ((fuel (L N)) (st state) (szs (L N)) (arch (L fgr))) state (step3 st szs arch) (h t)
+  (run3 t (run3 t st szs arch) szs arch))

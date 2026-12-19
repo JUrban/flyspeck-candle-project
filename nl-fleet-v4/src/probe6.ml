@@ -1,0 +1,15 @@
+let nl_p3 name th = print_endline ("PROBE " ^ name ^ ": " ^ string_of_thm th);;
+nl_p3 "mixed_second_partials" Multivariate_taylor.mixed_second_partials;;
+nl_p3 "taylor_error_eq_sum_partial_errors" Multivariate_taylor.taylor_error_eq_sum_partial_errors;;
+nl_p3 "m_taylor_bounds" Multivariate_taylor.m_taylor_bounds;;
+nl_p3 "m_taylor_partial_bounds" Multivariate_taylor.m_taylor_partial_bounds;;
+nl_p3 "m_taylor_interval" Multivariate_taylor.m_taylor_interval;;
+nl_p3 "second_bounded" Multivariate_taylor.second_bounded;;
+nl_p3 "m_lin_approx" Multivariate_taylor.m_lin_approx;;
+nl_p3 "m_cell_domain" Multivariate_taylor.m_cell_domain;;
+nl_p3 "all_n" Multivariate_taylor.all_n;;
+nl_p3 "diff2c_domain_alt" Multivariate_taylor.diff2c_domain_alt;;
+nl_p3 "DIMINDEX_6" DIMINDEX_6;;
+nl_p3 "VECTOR_6" VECTOR_6;;
+nl_p3 "m_cell_list_pass" M_verifier.m_cell_list_pass;;
+nl_p3 "m_bounded_on_int" Multivariate_taylor.m_bounded_on_int;;

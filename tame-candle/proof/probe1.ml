@@ -1,0 +1,13 @@
+let tp_probe s = try (ignore (parse_term s); print_endline ("OK   " ^ s)) with _ -> print_endline ("FAIL " ^ s);;
+tp_probe "ITER 2 (f:A->A) x";;
+tp_probe "RTC (R:A->A->bool) x y";;
+tp_probe "REPLICATE 2 (x:A)";;
+tp_probe "UNCURRY (f:A->B->C)";;
+tp_probe "CHOICE (UNIV:A->bool)";;
+tp_probe "MIN 1 2";;
+tp_probe "SOME (x:A)";;
+tp_probe "ALL (P:A->bool) l";;
+tp_probe "ITLIST (+) [1;2] 0";;
+tp_probe "set_of_list [1]";;
+tp_probe "PAIRWISE (R:A->A->bool) l";;
+tp_probe "nsum (0..2) (\\i. i)";;

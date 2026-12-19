@@ -1,0 +1,16 @@
+nl_job_source "prep-1395142356";;
+let t16_rec = nl_record (snd (hd !nl_cur_source)) 3;;
+let t16_pkgs,t16_progs = nl_get_progs2 t16_rec.nl_functions;;
+let t16_cell = nl_make_cell 10 t16_rec;;
+let t16_lit = rand (concl t16_progs.nl_ps_enc);;
+let t16_call = list_mk_comb (`nl_cellok2`,[t16_cell.nl_cell_term; mk_comb (`Cexp_fst`,t16_lit)]);;
+let t16_eqs = nl_cert_eqs2 ();;
+print_endline "T16 compute-begin";;
+let t16_th = compute t16_eqs t16_call;;
+print_endline "T16 compute-end";;
+print_endline ("T16 result " ^ string_of_term (rand (concl t16_th)));;
+let t16_prog = nlp_program t16_eqs;;
+print_endline "T16 prof-begin";;
+let t16_res = nlp_run t16_prog t16_call;;
+print_endline "T16 prof-end";;
+nlp_report "v2" 40 t16_res;;

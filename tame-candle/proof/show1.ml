@@ -1,0 +1,10 @@
+print_endline ("AXIOMS " ^ string_of_int (length (axioms())));;
+let tp_pr n th = print_endline ("THM " ^ n ^ "  hyps=" ^ string_of_int (length (hyp th)) ^ "\n" ^ string_of_thm th ^ "\n");;
+tp_pr "MAIN_REDUCTION" MAIN_REDUCTION;;
+tp_pr "COV_FINAL" COV_FINAL;;
+tp_pr "COV_STEP" COV_STEP;;
+tp_pr "COV_PRUNE" COV_PRUNE;;
+tp_pr "POLY_SKIP" POLY_SKIP;;
+tp_pr "covered" covered;;
+tp_pr "cert" cert;;
+tp_pr "lbv" lbv;;

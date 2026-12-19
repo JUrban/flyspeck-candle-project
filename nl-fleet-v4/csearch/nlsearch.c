@@ -1,0 +1,505 @@
+/* nlsearch.c -- exact mirror of the cval NL checker (src/nl*.ml) in C, with
+ * certificate search.  All quantities are natural numbers held in unsigned
+ * 128-bit integers with checked arithmetic; an overflow makes the evaluation
+ * count as "not passed" (never as passed), so a certificate found here is
+ * always accepted by the verified checker.
+ *
+ * Input (text):
+ *   CELL p1 n1 r1 ... p6 n6 r6        (one or more; search uses the first)
+ *   PROGS k
+ *   PROG n                            (k times)
+ *     C p n r | V k | A i j | S i j | M i j | N i | I i | Q i | T i
+ *     (register numbers absolute, 0-based; variable k = 1..6)
+ * Usage:
+ *   nlsearch [-r width|hess|best] [-d maxdepth] [-l maxleaves] [-e] < input
+ *   -e : evaluate every program on every CELL and print the value ball
+ * Output:
+ *   TOKENS t1 t2 ...   prefix order: leaf j -> j ; split on axis k -> -k
+ *   STATS rule=.. leaves=.. evals=.. maxdepth=.. used=a,b,..
+ * Exit: 0 ok, 3 search failed (depth/leaves/cannot split), 2 bad input.
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef unsigned __int128 u128;
+typedef struct { u128 p, n, r; } ball;
+
+#define NV 6
+#define NH 21
+#define SCBITS 40
+static const u128 SC = ((u128)1) << SCBITS;
+static const u128 SC2 = ((u128)1) << (2 * SCBITS);
+
+static int ovf = 0;     /* arithmetic overflow happened */
+static int failf = 0;   /* a flagged operation returned flag 0 */
+
+static inline u128 addc(u128 a, u128 b) {
+  u128 r;
+  if (__builtin_add_overflow(a, b, &r)) { ovf = 1; return 0; }
+  return r;
+}
+static inline u128 mulc(u128 a, u128 b) {
+  u128 r;
+  if (__builtin_mul_overflow(a, b, &r)) { ovf = 1; return 0; }
+  return r;
+}
+static inline u128 tsub(u128 a, u128 b) { return a > b ? a - b : 0; }
+static inline u128 cdiv(u128 a, u128 b) { return b ? a / b : 0; }
+
+static const ball ZERO = {0, 0, 0};
+static inline ball mk(u128 p, u128 n, u128 r) { ball b; b.p = p; b.n = n; b.r = r; return b; }
+static inline ball one(void) { return mk(SC, 0, 0); }
+
+/* ---- balls ------------------------------------------------------------ */
+static inline ball bmulraw(ball a, ball b) {
+  u128 pp = addc(mulc(a.p, b.p), mulc(a.n, b.n));
+  u128 nn = addc(mulc(a.p, b.n), mulc(a.n, b.p));
+  u128 big = mulc(addc(addc(a.p, a.n), a.r), addc(addc(b.p, b.n), b.r));
+  return mk(pp, nn, tsub(big, addc(pp, nn)));
+}
+static inline ball badd(ball a, ball b) { return mk(addc(a.p, b.p), addc(a.n, b.n), addc(a.r, b.r)); }
+static inline ball bneg(ball a) { return mk(a.n, a.p, a.r); }
+static inline ball bsub(ball a, ball b) { return mk(addc(a.p, b.n), addc(a.n, b.p), addc(a.r, b.r)); }
+static inline ball bround(ball a) {
+  return mk(tsub(a.p, a.n) >> SCBITS, tsub(a.n, a.p) >> SCBITS, addc(a.r >> SCBITS, 2));
+}
+static inline ball bmul(ball a, ball b) { return bround(bmulraw(a, b)); }
+static inline ball bnorm(ball a) { return mk(tsub(a.p, a.n), tsub(a.n, a.p), a.r); }
+static inline ball baddn(ball a, ball b) { return bnorm(badd(a, b)); }
+static inline ball bsubn(ball a, ball b) { return bnorm(bsub(a, b)); }
+static inline u128 up(ball a) { return addc(addc(a.p, a.n), a.r); }
+static inline ball bdouble(ball a) { return mk(addc(a.p, a.p), addc(a.n, a.n), addc(a.r, a.r)); }
+
+static void binvpos(u128 l, u128 h, u128 *m, u128 *rad) {
+  u128 a = cdiv(SC2, h);
+  u128 b = addc(cdiv(SC2, l), 1);
+  *m = addc(a, b) / 2;
+  *rad = tsub(b, *m);
+}
+static ball brecip(ball b) {
+  u128 m, rad;
+  if (addc(b.n, b.r) < b.p) {
+    binvpos(b.p - addc(b.n, b.r), tsub(addc(b.p, b.r), b.n), &m, &rad);
+    return mk(m, 0, rad);
+  }
+  if (addc(b.p, b.r) < b.n) {
+    binvpos(b.n - addc(b.p, b.r), tsub(addc(b.n, b.r), b.p), &m, &rad);
+    return mk(0, m, rad);
+  }
+  failf = 1;
+  return ZERO;
+}
+static inline u128 isqrt_step(u128 n, u128 x) { return addc(x, cdiv(n, x)) / 2; }
+static u128 isqrt(u128 n) {
+  u128 x = isqrt_step(n, SC * 1024);
+  u128 y = isqrt_step(n, x);
+  int fuel = 80;
+  while (fuel > 0) {
+    if (y < x) { x = y; y = isqrt_step(n, y); fuel--; }
+    else return x;
+  }
+  return x;
+}
+static ball bsqrt(ball b) {
+  u128 l = mulc(tsub(b.p, addc(b.n, b.r)), SC);
+  u128 h = mulc(tsub(addc(b.p, b.r), b.n), SC);
+  u128 s = isqrt(l);
+  u128 t = addc(isqrt(h), 1);
+  u128 m = addc(s, t) / 2;
+  if (!(addc(b.n, b.r) < addc(b.p, 1) && mulc(s, s) < addc(l, 1) && h < addc(mulc(t, t), 1))) {
+    failf = 1;
+    return ZERO;
+  }
+  return mk(m, 0, tsub(t, m));
+}
+static inline int bpos(ball b) { return addc(b.n, b.r) < b.p; }
+static ball bhalf(ball b) {
+  ball s = bsqrt(badd(one(), bmul(b, b)));
+  ball r = brecip(badd(s, one()));
+  return bmul(b, r);
+}
+static inline ball invk(unsigned k) { return mk(SC / k, 0, 1); }
+static ball atn_poly(ball q) {
+  static const unsigned ks[6] = {11, 9, 7, 5, 3, 1};
+  ball inner = invk(13);
+  for (int i = 0; i < 6; i++)
+    inner = bsubn(ks[i] == 1 ? one() : invk(ks[i]), bmul(q, inner));
+  return inner;
+}
+static ball batn(ball b) {
+  ball u = bhalf(bhalf(bhalf(bhalf(b))));
+  ball s = bmul(u, atn_poly(bmul(u, u)));
+  s.r = addc(s.r, 1);
+  return bdouble(bdouble(bdouble(bdouble(s))));
+}
+
+/* ---- Taylor parts and bodies ------------------------------------------------ */
+typedef struct { ball v, g[NV], h[NH]; } tay;
+typedef struct { tay t; ball V, G[NV]; } body;
+
+static inline int hpos(int i, int j) { return i >= j ? i * (i + 1) / 2 + j : j * (j + 1) / 2 + i; }
+
+static void jcomplete(const ball *cell, body *b) {
+  const tay *t = &b->t;
+  u128 W[NV], p[NV];
+  for (int j = 0; j < NV; j++) W[j] = cell[j].r;
+  for (int i = 0; i < NV; i++) {
+    u128 acc = 0;
+    for (int j = 0; j < NV; j++) acc = addc(acc, mulc(W[j], up(t->h[hpos(i, j)])));
+    p[i] = addc(acc >> SCBITS, 1);
+  }
+  u128 e1 = 0, e2 = 0;
+  for (int k = 0; k < NV; k++) {
+    e1 = addc(e1, mulc(W[k], up(t->g[k])));
+    e2 = addc(e2, mulc(W[k], p[k]));
+  }
+  u128 e = addc(addc(e1, addc(e2, 1) / 2) >> SCBITS, 1);
+  b->V = mk(t->v.p, t->v.n, addc(t->v.r, e));
+  for (int k = 0; k < NV; k++) b->G[k] = mk(t->g[k].p, t->g[k].n, addc(t->g[k].r, p[k]));
+}
+
+static void tconst(tay *t, ball c) {
+  memset(t, 0, sizeof(*t));
+  t->v = c;
+}
+static void tvar(tay *t, const ball *cell, int k) {
+  memset(t, 0, sizeof(*t));
+  t->v = mk(cell[k].p, cell[k].n, 0);
+  t->g[k] = one();
+}
+static void tadd(tay *t, const tay *a, const tay *b) {
+  t->v = baddn(a->v, b->v);
+  for (int k = 0; k < NV; k++) t->g[k] = baddn(a->g[k], b->g[k]);
+  for (int k = 0; k < NH; k++) t->h[k] = baddn(a->h[k], b->h[k]);
+}
+static void tsubt(tay *t, const tay *a, const tay *b) {
+  t->v = bsubn(a->v, b->v);
+  for (int k = 0; k < NV; k++) t->g[k] = bsubn(a->g[k], b->g[k]);
+  for (int k = 0; k < NH; k++) t->h[k] = bsubn(a->h[k], b->h[k]);
+}
+static void tneg(tay *t, const tay *a) {
+  t->v = bneg(a->v);
+  for (int k = 0; k < NV; k++) t->g[k] = bneg(a->g[k]);
+  for (int k = 0; k < NH; k++) t->h[k] = bneg(a->h[k]);
+}
+static void tmul(tay *t, const body *A, const body *B) {
+  const tay *a = &A->t, *b = &B->t;
+  t->v = bmul(a->v, b->v);
+  for (int k = 0; k < NV; k++)
+    t->g[k] = bround(badd(bmulraw(a->g[k], b->v), bmulraw(a->v, b->g[k])));
+  for (int i = 0; i < NV; i++)
+    for (int j = 0; j <= i; j++) {
+      int k = hpos(i, j);
+      t->h[k] = bround(badd(badd(bmulraw(a->h[k], B->V), bmulraw(A->G[i], B->G[j])),
+                            badd(bmulraw(A->G[j], B->G[i]), bmulraw(A->V, b->h[k]))));
+    }
+}
+static void tcomp(tay *t, ball uc, ball d1c, ball dd1, ball dd2, const body *A) {
+  const tay *a = &A->t;
+  t->v = uc;
+  for (int k = 0; k < NV; k++) t->g[k] = bmul(d1c, a->g[k]);
+  for (int i = 0; i < NV; i++)
+    for (int j = 0; j <= i; j++) {
+      int k = hpos(i, j);
+      t->h[k] = bround(badd(bmulraw(bmul(dd2, A->G[j]), A->G[i]), bmulraw(dd1, a->h[k])));
+    }
+}
+static void tinvop(tay *t, const body *A) {
+  ball va = A->t.v, dv = A->V;
+  ball r1 = brecip(va);
+  ball r2 = brecip(bmul(va, va));
+  ball d2 = bmul(dv, dv);
+  ball r3 = brecip(d2);
+  ball r4 = brecip(bmul(dv, d2));
+  (void)brecip(dv);
+  tcomp(t, r1, bneg(r2), bneg(r3), bdouble(r4), A);
+}
+static void tsqrtop(tay *t, const body *A) {
+  ball va = A->t.v, dv = A->V;
+  ball s1 = bsqrt(va);
+  ball r1 = brecip(bdouble(s1));
+  ball s2 = bsqrt(dv);
+  ball ds = bdouble(s2);
+  ball r2 = brecip(ds);
+  ball r3 = brecip(bmul(ds, bdouble(dv)));
+  if (!bpos(dv)) failf = 1;
+  tcomp(t, s1, r1, r2, bneg(r3), A);
+}
+static void tatnop(tay *t, const body *A) {
+  ball va = A->t.v, dv = A->V;
+  ball a1 = batn(va);
+  ball r1 = brecip(badd(one(), bmul(va, va)));
+  ball r2 = brecip(badd(one(), bmul(dv, dv)));
+  tcomp(t, a1, r1, r2, bmul(bneg(bdouble(dv)), bmul(r2, r2)), A);
+}
+
+/* ---- programs ------------------------------------------------------------------ */
+typedef struct { char op; int a, b; ball c; } instr;
+typedef struct { int n; instr *ins; } prog;
+
+static body *regs = NULL;
+static int regs_cap = 0;
+
+/* returns 1 if evaluated without failure/overflow; result in regs[n-1] */
+static int run(const prog *pr, const ball *cell) {
+  ovf = 0; failf = 0;
+  for (int k = 0; k < pr->n; k++) {
+    const instr *in = &pr->ins[k];
+    tay *t = &regs[k].t;
+    switch (in->op) {
+      case 'C': tconst(t, in->c); break;
+      case 'V': tvar(t, cell, in->a - 1); break;
+      case 'A': tadd(t, &regs[in->a].t, &regs[in->b].t); break;
+      case 'S': tsubt(t, &regs[in->a].t, &regs[in->b].t); break;
+      case 'M': tmul(t, &regs[in->a], &regs[in->b]); break;
+      case 'N': tneg(t, &regs[in->a].t); break;
+      case 'I': tinvop(t, &regs[in->a]); break;
+      case 'Q': tsqrtop(t, &regs[in->a]); break;
+      case 'T': tatnop(t, &regs[in->a]); break;
+      default: fprintf(stderr, "bad op %c\n", in->op); exit(2);
+    }
+    if (ovf || failf) return 0;
+    jcomplete(cell, &regs[k]);
+    if (ovf) return 0;
+  }
+  return 1;
+}
+static inline int jetok(const body *b) {
+  u128 s = addc(b->V.p, b->V.r);
+  if (ovf) return 0;
+  return s < b->V.n;
+}
+
+static inline ball eleft(ball e) {
+  u128 h = (e.r + 1) / 2;
+  return mk(tsub(e.p + h, e.n + e.r), tsub(e.n + e.r, e.p + h), h);
+}
+static inline ball eright(ball e) {
+  u128 h = (e.r + 1) / 2;
+  return mk(tsub(e.p + e.r, e.n + h), tsub(e.n + h, e.p + e.r), h);
+}
+
+/* ---- input --------------------------------------------------------------------- */
+static u128 parse_u128(const char *s) {
+  u128 v = 0;
+  if (!*s) { fprintf(stderr, "empty number\n"); exit(2); }
+  for (; *s; s++) {
+    if (*s < '0' || *s > '9') { fprintf(stderr, "bad number\n"); exit(2); }
+    v = v * 10 + (u128)(*s - '0');
+  }
+  return v;
+}
+static void print_u128(u128 v) {
+  char buf[48];
+  int i = 47;
+  buf[i] = 0;
+  if (v == 0) buf[--i] = '0';
+  while (v) { buf[--i] = (char)('0' + (int)(v % 10)); v /= 10; }
+  fputs(buf + i, stdout);
+}
+
+#define MAXCELLS 100000
+static ball (*cells)[NV] = NULL;
+static int ncells = 0;
+static prog *progs = NULL;
+static int nprogs = 0;
+
+static void read_input(FILE *f) {
+  static char line[1 << 16];
+  int cur = -1, fill = 0;
+  cells = malloc(sizeof(ball[NV]) * 16);
+  int cells_cap = 16;
+  while (fgets(line, sizeof line, f)) {
+    char *tok[64];
+    int nt = 0;
+    for (char *p = strtok(line, " \t\r\n"); p && nt < 64; p = strtok(NULL, " \t\r\n")) tok[nt++] = p;
+    if (nt == 0) continue;
+    if (!strcmp(tok[0], "CELL")) {
+      if (nt != 19) { fprintf(stderr, "bad CELL\n"); exit(2); }
+      if (ncells == cells_cap) { cells_cap *= 2; cells = realloc(cells, sizeof(ball[NV]) * cells_cap); }
+      for (int i = 0; i < NV; i++)
+        cells[ncells][i] = mk(parse_u128(tok[1 + 3 * i]), parse_u128(tok[2 + 3 * i]), parse_u128(tok[3 + 3 * i]));
+      ncells++;
+    } else if (!strcmp(tok[0], "PROGS")) {
+      nprogs = atoi(tok[1]);
+      progs = calloc(nprogs, sizeof(prog));
+    } else if (!strcmp(tok[0], "PROG")) {
+      cur++;
+      if (cur >= nprogs) { fprintf(stderr, "too many PROG\n"); exit(2); }
+      progs[cur].n = atoi(tok[1]);
+      progs[cur].ins = calloc(progs[cur].n, sizeof(instr));
+      fill = 0;
+    } else {
+      if (cur < 0 || fill >= progs[cur].n) { fprintf(stderr, "stray instruction\n"); exit(2); }
+      instr *in = &progs[cur].ins[fill];
+      in->op = tok[0][0];
+      switch (in->op) {
+        case 'C':
+          if (nt != 4) { fprintf(stderr, "bad C\n"); exit(2); }
+          in->c = mk(parse_u128(tok[1]), parse_u128(tok[2]), parse_u128(tok[3]));
+          break;
+        case 'V':
+          in->a = atoi(tok[1]);
+          if (in->a < 1 || in->a > NV) { fprintf(stderr, "bad V\n"); exit(2); }
+          break;
+        case 'A': case 'S': case 'M':
+          in->a = atoi(tok[1]); in->b = atoi(tok[2]);
+          if (in->a < 0 || in->a >= fill || in->b < 0 || in->b >= fill) { fprintf(stderr, "bad reg\n"); exit(2); }
+          break;
+        case 'N': case 'I': case 'Q': case 'T':
+          in->a = atoi(tok[1]);
+          if (in->a < 0 || in->a >= fill) { fprintf(stderr, "bad reg\n"); exit(2); }
+          break;
+        default: fprintf(stderr, "bad op\n"); exit(2);
+      }
+      fill++;
+    }
+  }
+  int mx = 0;
+  for (int k = 0; k < nprogs; k++) if (progs[k].n > mx) mx = progs[k].n;
+  regs_cap = mx + 1;
+  regs = malloc(sizeof(body) * regs_cap);
+  if (ncells < 1 || nprogs < 1) { fprintf(stderr, "no cell or no program\n"); exit(2); }
+}
+
+/* ---- search ---------------------------------------------------------------------- */
+typedef struct { ball c[NV]; int depth, hint; } frame;
+typedef struct { int *tok; long ntok, cap; long leaves, evals; int maxdepth; long *used; int ok; } result;
+
+static void push_tok(result *r, int t) {
+  if (r->ntok == r->cap) { r->cap = r->cap ? r->cap * 2 : 4096; r->tok = realloc(r->tok, sizeof(int) * r->cap); }
+  r->tok[r->ntok++] = t;
+}
+
+static inline double d128(u128 v) { return (double)v; }
+
+static int choose_axis(const ball *cell, const body *b, int rule) {
+  double W[NV], wmax = 0;
+  for (int i = 0; i < NV; i++) { W[i] = d128(cell[i].r); if (W[i] > wmax) wmax = W[i]; }
+  int best = -1;
+  if (rule == 0 || b == NULL) {
+    for (int i = 0; i < NV; i++)
+      if (cell[i].r > 1 && (best < 0 || W[i] > W[best])) best = i;
+    return best;
+  }
+  double bs = -1;
+  for (int i = 0; i < NV; i++) {
+    if (!(8 * W[i] >= wmax && cell[i].r > 1)) continue;
+    double s = 0;
+    for (int j = 0; j < NV; j++) {
+      ball h = b->t.h[hpos(i, j)];
+      s += W[j] * (d128(h.p) + d128(h.n) + d128(h.r));
+    }
+    s *= W[i];
+    if (s > bs) { bs = s; best = i; }
+  }
+  if (best >= 0 && bs == 0) {
+    best = -1;
+    for (int i = 0; i < NV; i++)
+      if (8 * W[i] >= wmax && cell[i].r > 1 && (best < 0 || W[i] > W[best])) best = i;
+  }
+  return best;
+}
+
+static void search(result *res, const ball *root, int rule, int maxdepth, long maxleaves) {
+  long cap = 1024, sp = 0;
+  frame *stack = malloc(sizeof(frame) * cap);
+  body *last = malloc(sizeof(body));
+  memset(res, 0, sizeof(*res));
+  res->used = calloc(nprogs, sizeof(long));
+  memcpy(stack[0].c, root, sizeof(ball) * NV);
+  stack[0].depth = 0; stack[0].hint = 0;
+  sp = 1;
+  res->ok = 1;
+  while (sp > 0) {
+    frame fr = stack[--sp];
+    if (fr.depth > res->maxdepth) res->maxdepth = fr.depth;
+    int found = -1, have_last = 0;
+    for (int q = 0; q < nprogs; q++) {
+      int k = q == 0 ? fr.hint : (q <= fr.hint ? q - 1 : q);
+      res->evals++;
+      if (!run(&progs[k], fr.c)) continue;
+      const body *b = &regs[progs[k].n - 1];
+      if (!have_last) { *last = *b; have_last = 1; }
+      if (jetok(b)) { found = k; break; }
+    }
+    if (found >= 0) {
+      push_tok(res, found);
+      res->leaves++;
+      res->used[found]++;
+      if (maxleaves > 0 && res->leaves > maxleaves) { res->ok = 0; break; }
+      continue;
+    }
+    if (fr.depth >= maxdepth) { res->ok = 0; break; }
+    int k = choose_axis(fr.c, have_last ? last : NULL, rule);
+    if (k < 0) { res->ok = 0; break; }
+    push_tok(res, -(k + 1));
+    if (sp + 2 > cap) { cap *= 2; stack = realloc(stack, sizeof(frame) * cap); }
+    frame l = fr, r = fr;
+    l.c[k] = eleft(fr.c[k]);
+    r.c[k] = eright(fr.c[k]);
+    l.depth = r.depth = fr.depth + 1;
+    l.hint = r.hint = fr.hint;
+    stack[sp++] = r;
+    stack[sp++] = l;
+  }
+  free(stack);
+  free(last);
+}
+
+static void report(const result *r, const char *rule) {
+  printf("TOKENS");
+  for (long i = 0; i < r->ntok; i++) printf(" %d", r->tok[i]);
+  printf("\nSTATS rule=%s leaves=%ld evals=%ld maxdepth=%d used=", rule, r->leaves, r->evals, r->maxdepth);
+  for (int k = 0; k < nprogs; k++) printf("%s%ld", k ? "," : "", r->used[k]);
+  printf("\n");
+}
+
+int main(int argc, char **argv) {
+  const char *rule = "best";
+  int maxdepth = 80, evalmode = 0;
+  long maxleaves = 0;
+  for (int i = 1; i < argc; i++) {
+    if (!strcmp(argv[i], "-r") && i + 1 < argc) rule = argv[++i];
+    else if (!strcmp(argv[i], "-d") && i + 1 < argc) maxdepth = atoi(argv[++i]);
+    else if (!strcmp(argv[i], "-l") && i + 1 < argc) maxleaves = atol(argv[++i]);
+    else if (!strcmp(argv[i], "-e")) evalmode = 1;
+    else { fprintf(stderr, "usage: nlsearch [-r width|hess|best] [-d N] [-l N] [-e]\n"); return 2; }
+  }
+  read_input(stdin);
+  if (evalmode) {
+    for (int c = 0; c < ncells; c++)
+      for (int k = 0; k < nprogs; k++) {
+        int ok = run(&progs[k], cells[c]);
+        printf("EVAL %d %d ", c, k);
+        if (!ok) { printf("fail\n"); continue; }
+        const body *b = &regs[progs[k].n - 1];
+        print_u128(b->V.p); putchar(' ');
+        print_u128(b->V.n); putchar(' ');
+        print_u128(b->V.r);
+        printf(" %s\n", jetok(b) ? "pass" : "nopass");
+      }
+    return 0;
+  }
+  result rw, rh;
+  if (!strcmp(rule, "width")) {
+    search(&rw, cells[0], 0, maxdepth, maxleaves);
+    if (!rw.ok) { printf("FAILED rule=width leaves=%ld evals=%ld maxdepth=%d\n", rw.leaves, rw.evals, rw.maxdepth); return 3; }
+    report(&rw, "width");
+  } else if (!strcmp(rule, "hess")) {
+    search(&rh, cells[0], 1, maxdepth, maxleaves);
+    if (!rh.ok) { printf("FAILED rule=hess leaves=%ld evals=%ld maxdepth=%d\n", rh.leaves, rh.evals, rh.maxdepth); return 3; }
+    report(&rh, "hess");
+  } else {
+    search(&rw, cells[0], 0, maxdepth, maxleaves);
+    long cap = rw.ok ? rw.leaves - 1 : maxleaves;
+    if (rw.ok && cap < 1) { report(&rw, "width"); return 0; }
+    search(&rh, cells[0], 1, maxdepth, cap);
+    if (rh.ok && (!rw.ok || rh.leaves < rw.leaves)) report(&rh, "hess");
+    else if (rw.ok) report(&rw, "width");
+    else { printf("FAILED rule=best leaves=%ld evals=%ld maxdepth=%d\n", rw.leaves, rw.evals, rw.maxdepth); return 3; }
+    printf("BOTH width=%ld%s hess=%ld%s\n", rw.leaves, rw.ok ? "" : "(failed)", rh.leaves, rh.ok ? "" : "(stopped)");
+  }
+  return 0;
+}

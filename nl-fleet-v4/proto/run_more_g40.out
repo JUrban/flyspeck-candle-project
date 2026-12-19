@@ -1,0 +1,6 @@
+OXL_2_17_24 S=40 rule=grad {'leaves': 125, 'evals': 249, 'fails': 124, 'maxdepth': 9, 'used': [125], 'nmul': 2403135} time 3.0s
+16594 S=40 rule=grad {'leaves': 2242, 'evals': 8965, 'fails': 2241, 'maxdepth': 15, 'used': [1, 2241], 'nmul': 31950257} time 36.8s
+ZTG_0 S=40 rule=grad {'leaves': 96, 'evals': 286, 'fails': 95, 'maxdepth': 9, 'used': [96, 0], 'nmul': 2169839} time 2.5s
+FHB_7 S=40 rule=grad {'leaves': 10, 'evals': 76, 'fails': 9, 'maxdepth': 6, 'used': [0, 0, 0, 10], 'nmul': 177950} time 0.2s
+161160_23 FAILED RuntimeError('max depth reached at [5044119543585, 5690192576667, 5690192576667, 7727175305475, 6081195975324, 5690192576066] [646073032482, 602, 602, 744836664447, 901142665705, 1292146064963]') time 0.2s
+TSK_26 FAILED RuntimeError('max depth reached at [5114088080932, 5535423024834, 4966734767705, 4966734767705, 4966734767705, 5535423024834] [711642423806, 530, 568688256601, 568688256601, 568688256601, 530]') time 0.3s

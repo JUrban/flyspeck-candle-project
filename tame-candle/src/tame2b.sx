@@ -1,0 +1,133 @@
+; Typed executable specification, part B: the pruning tests with their certificate, the isomorphism test for final
+; graphs, and the worklist machine.  (Flyspeck: import_tame_classification.hl; proof/mono3.ml for cert and lbv.)
+(use tame2a.sx)
+(type fgr (L (L N)))
+(type hint (P N (L N)))
+(type state (P (L graph) (P (L hint) (P B N))))
+
+(rec memf ((l faces) (x face)) B false (h t) (or (= x h) (memf t x)))                    ; MEM x l
+(rec cnt3 ((fa faces)) N 0 (h t) (if (and (snd h) (= (lenn (fst h)) 3)) (+ 1 (cnt3 t)) (cnt3 t)))    ; tri
+(rec cnt4 ((fa faces)) N 0 (h t) (if (and (snd h) (= (lenn (fst h)) 4)) (+ 1 (cnt4 t)) (cnt4 t)))    ; quad
+(rec cnt5 ((fa faces)) N 0 (h t) (if (and (snd h) (<= 5 (lenn (fst h)))) (+ 1 (cnt5 t)) (cnt5 t)))   ; except
+(rec allfinal ((fa faces)) B true (h t) (and (snd h) (allfinal t)))                      ; ALL SND
+; a vertex below n whose degree exceeds the bound (tame11b)
+(rec baddeg ((fls (L faces)) (v N) (n N)) B false (h t)
+  (or (and (< v n) (not (<= (lenf h) (if (= (cnt5 h) 0) 7 6)))) (baddeg t (+ v 1) n)))
+; a final exceptional vertex of degree 6 whose type is not (5,0,1) (tame12o)
+(rec bad12 ((fls (L faces)) (v N) (n N)) B false (h t)
+  (or (and (< v n) (and (allfinal h) (and (not (= (cnt5 h) 0)) (and (= (lenf h) 6)
+           (not (and (= (cnt3 h) 5) (and (= (cnt4 h) 0) (= (cnt5 h) 1))))))))
+      (bad12 t (+ v 1) n)))
+; a vertex below n of degree less than 3 (tame11a, used for final graphs)
+(rec lowdeg ((fls (L faces)) (v N) (n N)) B false (h t) (or (and (< v n) (< (lenf h) 3)) (lowdeg t (+ v 1) n)))
+
+(def sqface ((n N)) N (if (= n 3) 0 (if (= n 4) 2058 (if (= n 5) 4819 (if (= n 6) 7120 15410)))))
+(def sqvertex ((p N) (q N)) N
+  (if (and (= p 0) (= q 3)) 6177 (if (and (= p 0) (= q 4)) 9696
+  (if (and (= p 1) (= q 2)) 6557 (if (and (= p 1) (= q 3)) 6176
+  (if (and (= p 2) (= q 1)) 7967 (if (and (= p 2) (= q 2)) 4116 (if (and (= p 2) (= q 3)) 12846
+  (if (and (= p 3) (= q 1)) 3106 (if (and (= p 3) (= q 2)) 8165
+  (if (and (= p 4) (= q 0)) 3466 (if (and (= p 4) (= q 1)) 3655
+  (if (and (= p 5) (= q 0)) 395 (if (and (= p 5) (= q 1)) 11354
+  (if (and (= p 6) (= q 0)) 6854 (if (and (= p 7) (= q 0)) 14493 15410))))))))))))))))
+
+; the certificate (proof/mono3.ml: crel, cbound, cvok, cert, lbv), on the face list fa = facesAt g v
+(rec tris ((fa faces)) faces (nil face) (h t) (if (= (lenn (fst h)) 3) (cons h (tris t)) (tris t)))  ; FILTER triangle
+(def crelf ((fa faces)) faces (if (= (cnt5 fa) 0) fa (tris fa)))
+(def cboundf ((fa faces)) N (if (= (cnt5 fa) 0) (sqvertex (cnt3 fa) (cnt4 fa)) 6295))
+(def cvokf ((fa faces)) B
+  (and (allfinal fa) (or (= (cnt5 fa) 0) (and (= (cnt3 fa) 5) (and (= (cnt4 fa) 0) (= (cnt5 fa) 1))))))
+(rec relfaces ((vs (L N)) (fls (L faces))) faces (nil face) (h t) (appf (crelf (nthc fls h)) (relfaces t fls)))
+(rec allvok ((vs (L N)) (fls (L faces)) (n N)) B true (h t)
+  (and (and (< h n) (and (< h (lenc fls)) (cvokf (nthc fls h)))) (allvok t fls n)))
+(rec uniqf ((l faces)) B true (h t) (and (not (memf t h)) (uniqf t)))                    ; uniq
+(rec allmemf ((l faces) (fs faces)) B true (h t) (and (memf fs h) (allmemf t fs)))       ; ALL (\f. MEM f fs) l
+(def certb ((g graph) (vs (L N))) B
+  (and (allvok vs (fst (snd (snd g))) (fst (snd g)))
+       (and (uniqf (relfaces vs (fst (snd (snd g)))))
+            (allmemf (relfaces vs (fst (snd (snd g)))) (fst g)))))
+(rec sumbound ((vs (L N)) (fls (L faces))) N 0 (h t) (+ (cboundf (nthc fls h)) (sumbound t fls)))
+(rec restsum ((fs faces) (aa faces)) N 0 (h t)
+  (if (and (snd h) (not (memf aa h))) (+ (sqface (lenn (fst h))) (restsum t aa)) (restsum t aa)))
+(def lbvx ((g graph) (vs (L N))) N
+  (+ (sumbound vs (fst (snd (snd g)))) (restsum (fst g) (relfaces vs (fst (snd (snd g)))))))
+
+; the choice of the vertex set (the ExcessNotAt recursion with its argument set; any choice is sound)
+(def exat ((t N) (q N) (e N)) N
+  (if (= e 0) (if (< 7 (+ t q)) 15410 (- (sqvertex t q) (* q 2058)))
+      (if (and (= t 5) (and (= q 0) (= e 1))) 6295 0)))
+(def exatv ((fa faces)) N (if (allfinal fa) (exat (cnt3 fa) (cnt4 fa) (cnt5 fa)) 0))
+(rec extab ((fls (L faces)) (v N)) (L (P N N)) (nil (P N N)) (h t)
+  (if (< 0 (exatv h)) (cons (pair v (exatv h)) (extab t (+ v 1))) (extab t (+ v 1))))
+(rec around ((fa faces) (v N)) (L N) (nil N) (h t)
+  (if (= (lenn (fst h)) 4)
+      (cons (nextv h v) (cons (nextv h (nextv h v)) (around t v)))
+      (cons (nextv h v) (around t v))))
+(rec exrec ((ps (L (P N N))) (del (L N)) (fls (L faces))) (P N (L N)) (pair 0 (nil N)) (h t)
+  (if (memn del (fst h)) (exrec t del fls)
+      (let ((a (exrec t del fls))
+            (b (exrec t (appn (around (nthc fls (fst h)) (fst h)) del) fls)))
+        (if (< (fst a) (+ (snd h) (fst b))) (pair (+ (snd h) (fst b)) (cons (fst h) (snd b))) a))))
+(def choose ((g graph)) (L N) (snd (exrec (extab (fst (snd (snd g))) 0) (nil N) (fst (snd (snd g))))))
+(def lbprune ((g graph)) B (let ((vs (choose g))) (and (certb g vs) (<= 15410 (lbvx g vs)))))
+(def pruned ((g graph)) B
+  (or (< 15 (fst (snd g)))
+      (or (baddeg (fst (snd (snd g))) 0 (fst (snd g)))
+          (or (bad12 (fst (snd (snd g))) 0 (fst (snd g))) (lbprune g)))))
+
+; conditions under which children g szs is next_plane p g
+(rec allbelow ((l (L N)) (m N)) B true (h t) (and (< h m) (allbelow t m)))
+(rec nonemptyfaces ((fa faces)) B true (h t) (and (not (isniln (fst h))) (nonemptyfaces t)))
+(rec allnonempty ((fls (L faces))) B true (h t) (and (nonemptyfaces h) (allnonempty t)))
+(rec enok ((en (L (L N))) (m N)) B true (h t) (and (allbelow h m) (enok t m)))
+(rec enoks ((szs (L N)) (master (L N)) (lst N) (m N)) B true (h t)
+  (and (enok (enum h master lst) m) (enoks t master lst m)))
+(def shapeok ((g graph) (szs (L N))) B
+  (let ((vs (fst (minface (nonfinals (fst g)) (pair (nil N) false)))))
+    (and (not (isniln vs))
+    (and (allbelow vs (lenn (snd (snd (snd g)))))
+    (and (allbelow vs (lenc (fst (snd (snd g)))))
+    (and (allnonempty (fst (snd (snd g))))
+         (enoks szs (iotal (cons 0 (tln (tln vs))) 0) (- (lenn vs) 1) (lenn vs))))))))
+
+; the isomorphism test: phi v = nthn ph v
+(rec mapfst ((l faces)) fgr (nil (L N)) (h t) (cons (fst h) (mapfst t)))                 ; fgraph
+(rec mapphi ((l (L N)) (ph (L N))) (L N) (nil N) (h t) (cons (nthn ph h) (mapphi t ph)))
+(rec rot1 ((l (L N))) (L N) (nil N) (h t) (appn t (cons h (nil N))))                     ; rotate1
+(rec isrot ((cnt (L N)) (a (L N)) (b (L N))) B false (h t) (or (= a b) (isrot t (rot1 a) b)))
+(rec anyrot ((fs fgr) (a (L N))) B false (h t) (or (isrot a a h) (anyrot t a)))
+(rec allmapped ((f1 fgr) (f2 fgr) (ph (L N))) B true (h t) (and (anyrot f2 (mapphi h ph)) (allmapped t f2 ph)))
+(rec anypre ((f1 fgr) (b (L N)) (ph (L N))) B false (h t)
+  (or (isrot (mapphi h ph) (mapphi h ph) b) (anypre t b ph)))
+(rec allhit ((f2 fgr) (f1 fgr) (ph (L N))) B true (h t) (and (anypre f1 h ph) (allhit t f1 ph)))
+(rec allbelowf ((fs fgr) (m N)) B true (h t) (and (allbelow h m) (allbelowf t m)))
+(rec uniqn ((l (L N))) B true (h t) (and (not (memn t h)) (uniqn t)))
+(rec maprev ((fs fgr)) fgr (nil (L N)) (h t) (cons (revapp h (nil N)) (maprev t)))      ; MAP REVERSE
+(def isoprop ((f1 fgr) (f2 fgr) (ph (L N))) B (and (allmapped f1 f2 ph) (allhit f2 f1 ph)))
+(def isotest ((f1 fgr) (f2 fgr) (ph (L N))) B
+  (and (and (uniqn ph) (allbelowf f1 (lenn ph))) (or (isoprop f1 f2 ph) (isoprop f1 (maprev f2) ph))))
+(rec findiso ((arch (L fgr)) (k N) (f1 fgr) (ph (L N))) B false (h t)
+  (if (= k 0) (isotest f1 h ph) (findiso t (- k 1) f1 ph)))
+
+; the worklist machine: state = (stack, hints, ok, steps that visited a graph)
+(rec hdg ((l (L graph)) (d graph)) graph d (h t) h)
+(rec tlg ((l (L graph))) (L graph) (nil graph) (h t) t)
+(rec hdh ((l (L hint))) hint (pair 0 (nil N)) (h t) h)
+(rec tlh ((l (L hint))) (L hint) (nil hint) (h t) t)
+(def step ((st state) (szs (L N)) (arch (L fgr))) state
+  (let ((stk (fst st)) (hs (fst (snd st))) (ok (fst (snd (snd st)))) (cnt (snd (snd (snd st)))))
+    (if (or (not ok) (isnilg stk)) st
+      (let ((g (hdg stk (pair (nil face) (pair 0 (pair (nil faces) (nil N))))))
+            (rest (tlg stk)))
+        (if (pruned g) (pair rest (pair hs (pair true (+ cnt 1))))
+        (if (isnilf (nonfinals (fst g)))
+            (if (or (< (fst (snd g)) 13) (lowdeg (fst (snd (snd g))) 0 (fst (snd g))))
+                (pair rest (pair hs (pair true (+ cnt 1))))
+                (if (findiso arch (fst (hdh hs)) (mapfst (fst g)) (snd (hdh hs)))
+                    (pair rest (pair (tlh hs) (pair true (+ cnt 1))))
+                    (pair stk (pair hs (pair false cnt)))))
+            (if (shapeok g szs)
+                (pair (appg (children g szs) rest) (pair hs (pair true (+ cnt 1))))
+                (pair stk (pair hs (pair false cnt))))))))))
+(rec run ((fuel (L N)) (st state) (szs (L N)) (arch (L fgr))) state (step st szs arch) (h t)
+  (run t (run t st szs arch) szs arch))

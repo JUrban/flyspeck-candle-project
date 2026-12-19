@@ -1,0 +1,59 @@
+; Typed executable specification, part C: the table for "the new final face has i vertices" and the worklist
+; machine with the polygon-size test (for p >= 1).
+(use tame2a.sx)
+(use tame2b.sx)
+
+; sdf f c u n vos (proof/mono4.ml) with ws = upt c (c + n)
+(rec sdf ((vos (L (O N))) (f face) (c N) (u N) (ws (L N))) face
+  f (h t)
+  (if (isnone h)
+      (sdf t f c u (appn ws (cons (+ c (lenn ws)) (nil N))))
+      (if (and (= (nextv f u) (getv h)) (isniln ws))
+          (sdf t f c (getv h) (nil N))
+          (sdf t (pair (cons (getv h) (appn (between (fst f) (getv h) u) (cons u ws))) false)
+               (+ c (lenn ws)) (getv h) (nil N)))))
+(rec sdfface ((vos (L (O N))) (f face) (c N)) face f (h t) (sdf t f c (getv h) (nil N)))
+; every pattern of the enumeration en gives a face of i vertices
+(rec tabpat ((en (L (L N))) (f face) (c N) (orb (L N)) (i N)) B true (h t)
+  (and (= (lenn (fst (sdfface (ivl h orb) f c))) i) (tabpat t f c orb i)))
+(def tabsize ((i N) (f face) (c N) (orb (L N)) (master (L N)) (lst N)) B
+  (and (enok (enum i master lst) c) (tabpat (enum i master lst) f c orb i)))
+; the canonical face vs = [0..m-1] with start vertex v, sizes 3..6
+(def tabv ((vs (L N)) (v N)) B
+  (let ((f (pair vs false)) (c (lenn vs)) (orb (orbit vs (pair vs false) v))
+        (master (iotal (cons 0 (tln (tln vs))) 0)) (lst (- (lenn vs) 1)))
+    (and (tabsize 3 f c orb master lst)
+    (and (tabsize 4 f c orb master lst)
+    (and (tabsize 5 f c orb master lst)
+         (tabsize 6 f c orb master lst))))))
+(rec tabvs ((l (L N)) (vs (L N))) B true (h t) (and (tabv vs h) (tabvs t vs)))
+; faces of LENGTH cnt, LENGTH cnt + 1, ... (one per element of l)
+(rec tabms ((l (L N)) (cnt (L N))) B true (h t)
+  (and (tabvs (iotal cnt 0) (iotal cnt 0)) (tabms t (cons 0 cnt))))
+
+; the polygon sizes that are generated: bound + squanderFace i below the target
+(rec keepsizes ((szs (L N)) (lb N)) (L N) (nil N) (h t)
+  (if (< (+ lb (sqface h)) 15410) (cons h (keepsizes t lb)) (keepsizes t lb)))
+; the sizes kept at a node: all of them unless the certificate and the face conditions hold
+(def kept ((g graph) (szs (L N))) (L N)
+  (let ((vs (choose g)) (fv (fst (minface (nonfinals (fst g)) (pair (nil N) false)))))
+    (if (and (certb g vs) (and (uniqn fv) (and (allbelow fv (fst (snd g))) (and (<= 3 (lenn fv)) (<= (lenn fv) 18)))))
+        (keepsizes szs (lbvx g vs))
+        szs)))
+(def step2 ((st state) (szs (L N)) (arch (L fgr))) state
+  (let ((stk (fst st)) (hs (fst (snd st))) (ok (fst (snd (snd st)))) (cnt (snd (snd (snd st)))))
+    (if (or (not ok) (isnilg stk)) st
+      (let ((g (hdg stk (pair (nil face) (pair 0 (pair (nil faces) (nil N))))))
+            (rest (tlg stk)))
+        (if (pruned g) (pair rest (pair hs (pair true (+ cnt 1))))
+        (if (isnilf (nonfinals (fst g)))
+            (if (or (< (fst (snd g)) 13) (lowdeg (fst (snd (snd g))) 0 (fst (snd g))))
+                (pair rest (pair hs (pair true (+ cnt 1))))
+                (if (findiso arch (fst (hdh hs)) (mapfst (fst g)) (snd (hdh hs)))
+                    (pair rest (pair (tlh hs) (pair true (+ cnt 1))))
+                    (pair stk (pair hs (pair false cnt)))))
+            (if (shapeok g (kept g szs))
+                (pair (appg (children g (kept g szs)) rest) (pair hs (pair true (+ cnt 1))))
+                (pair stk (pair hs (pair false cnt))))))))))
+(rec run2 ((fuel (L N)) (st state) (szs (L N)) (arch (L fgr))) state (step2 st szs arch) (h t)
+  (run2 t (run2 t st szs arch) szs arch))

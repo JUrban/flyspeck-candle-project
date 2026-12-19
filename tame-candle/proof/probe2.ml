@@ -1,0 +1,10 @@
+let tp_show s = try (let t = parse_term s in print_endline ("OK   " ^ string_of_term t ^ "  FREES " ^ String.concat "," (map (fun v -> fst (dest_var v)) (frees t)))) with Failure m -> print_endline ("FAIL " ^ s ^ " : " ^ m);;
+tp_show "planeGraphsP p = { g | (Seed p,g) IN RTranCl (next_plane p)  /\\ finalGraph g}";;
+tp_show "Seed 0";;
+tp_show "RTranCl (next_plane 0)";;
+tp_show "next_plane p g";;
+tp_show "generatePolygon 3 v f g";;
+tp_show "subdivFace g f vos";;
+tp_show "splitFace g a b f ws";;
+tp_show "tame g";;
+tp_show "minimalFace fs";;

@@ -1,0 +1,11 @@
+print_endline "T8 a-begin";;
+let t8_hd = nl_frun_hd_thm (map fst t7_items);;
+print_endline "T8 b-frun-end";;
+let t8_pkg = nl_make_pkg 10 t7_f;;
+print_endline ("T8 c-pkg-end " ^ (if aconv (rand (concl t8_pkg.nl_pkg_hd)) t7_f then "hd=f" else "HD MISMATCH") ^ " hyps=" ^ string_of_int (length (hyp t8_pkg.nl_pkg_hd)));;
+let t8_cell = nl_make_cell 10 t7_rec;;
+print_endline ("T8 d-cell-end " ^ (if aconv t8_cell.nl_cell_term t7_cell.nl_cell_term && aconv (concl t8_cell.nl_cell_subset) (concl t7_cell.nl_cell_subset) then "same" else "DIFFERENT"));;
+let t8_cell2 = nl_make_cell 10 t7_rec;;
+print_endline "T8 e-cell2-end";;
+let t8_cell3 = nl_make_cell 10 t7_rec1;;
+print_endline "T8 f-cell3-end";;

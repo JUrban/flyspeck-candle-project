@@ -1,0 +1,12 @@
+print_endline "T2 trivial-begin";;
+let t2_th0 = compute t1_eqs `nl_and (Cexp_num 1) (Cexp_num 1)`;;
+print_endline "T2 trivial-end";;
+let t2_twice = list_mk_comb (`nl_and`,[t1_call;t1_call]);;
+let t2_four = list_mk_comb (`nl_and`,[t2_twice;t2_twice]);;
+let t2_16 = let e = list_mk_comb (`nl_and`,[t2_four;t2_four]) in list_mk_comb (`nl_and`,[e;e]);;
+print_endline "T2 x1-begin";;
+let t2_th1 = compute t1_eqs t1_call;;
+print_endline "T2 x1-end";;
+print_endline "T2 x16-begin";;
+let t2_th16 = compute t1_eqs t2_16;;
+print_endline "T2 x16-end";;

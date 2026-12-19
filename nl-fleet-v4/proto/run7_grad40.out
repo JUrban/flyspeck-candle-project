@@ -1,0 +1,7 @@
+139514_3 S=40 rule=grad {'leaves': 695, 'evals': 1389, 'fails': 694, 'maxdepth': 11, 'used': [695], 'nmul': 8159000} time 9.9s
+OXL_2_17_24 S=40 rule=grad {'leaves': 125, 'evals': 249, 'fails': 124, 'maxdepth': 9, 'used': [125], 'nmul': 2403135} time 3.0s
+16594 S=40 rule=grad {'leaves': 2242, 'evals': 8965, 'fails': 2241, 'maxdepth': 15, 'used': [1, 2241], 'nmul': 31950257} time 37.7s
+ZTG_0 S=40 rule=grad {'leaves': 96, 'evals': 286, 'fails': 95, 'maxdepth': 9, 'used': [96, 0], 'nmul': 2169839} time 2.5s
+FHB_7 S=40 rule=grad {'leaves': 10, 'evals': 76, 'fails': 9, 'maxdepth': 6, 'used': [0, 0, 0, 10], 'nmul': 177950} time 0.2s
+161160_23 S=40 rule=grad {'leaves': 5933, 'evals': 17917, 'fails': 5932, 'maxdepth': 15, 'used': [5813, 120], 'nmul': 57922817} time 71.0s
+TSK_26 S=40 rule=grad {'leaves': 1201, 'evals': 12734, 'fails': 1200, 'maxdepth': 17, 'used': [915, 214, 0, 0, 0, 19, 0, 0, 53], 'nmul': 23933030} time 29.3s

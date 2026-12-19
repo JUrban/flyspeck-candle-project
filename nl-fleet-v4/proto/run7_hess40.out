@@ -1,0 +1,7 @@
+139514_3 S=40 rule=hess {'leaves': 693, 'evals': 1385, 'fails': 692, 'maxdepth': 11, 'used': [693], 'nmul': 8135260} time 9.9s
+OXL_2_17_24 S=40 rule=hess {'leaves': 125, 'evals': 249, 'fails': 124, 'maxdepth': 9, 'used': [125], 'nmul': 2403135} time 3.0s
+16594 S=40 rule=hess {'leaves': 1307, 'evals': 5224, 'fails': 1306, 'maxdepth': 16, 'used': [2, 1305], 'nmul': 18742958} time 22.2s
+ZTG_0 S=40 rule=hess {'leaves': 96, 'evals': 286, 'fails': 95, 'maxdepth': 9, 'used': [96, 0], 'nmul': 2169839} time 2.8s
+FHB_7 S=40 rule=hess {'leaves': 10, 'evals': 76, 'fails': 9, 'maxdepth': 6, 'used': [0, 0, 0, 10], 'nmul': 177950} time 0.2s
+161160_23 S=40 rule=hess {'leaves': 5933, 'evals': 17917, 'fails': 5932, 'maxdepth': 15, 'used': [5813, 120], 'nmul': 57922817} time 71.0s
+TSK_26 S=40 rule=hess {'leaves': 1201, 'evals': 12734, 'fails': 1200, 'maxdepth': 17, 'used': [915, 214, 0, 0, 0, 19, 0, 0, 53], 'nmul': 23933030} time 29.8s

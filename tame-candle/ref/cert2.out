@@ -1,0 +1,2 @@
+certifying: nodes_with_certificate=1392773674 certificate_checks=1398447833 direct=71929961 faces_in_certificates=5686052385 max_faces_in_certificate=22 final_bound_failures=5674159 skipped_patterns=28389023011 generated_patterns=2877350373 | FAILURES certificate=0 bound_mismatch=0 model=0 final_face_size=0
+p=2 visited=1401467106 final_visits=302410 next_tame0_children=1428474850 retained_children=1401467105 max_frontier=2747 max_vertices=18 max_faces=26 max_face_length=16 max_degree=9

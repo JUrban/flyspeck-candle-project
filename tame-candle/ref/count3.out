@@ -1,0 +1,11 @@
+p=3 visited=67108864 finals=7768 frontier=1493
+p=3 visited=134217728 finals=15827 frontier=1125
+p=3 visited=201326592 finals=20406 frontier=1189
+p=3 visited=268435456 finals=25064 frontier=1201
+p=3 visited=335544320 finals=27587 frontier=1574
+p=3 visited=402653184 finals=27587 frontier=769
+p=3 visited=469762048 finals=28669 frontier=434
+p=3 visited=536870912 finals=29516 frontier=295
+p=3 visited=585521903 final_visits=29740 next_tame0_children=592234220 retained_children=585521902 max_frontier=7313 max_vertices=19 max_faces=25 max_face_length=16 max_degree=9
+869.54user 0.07system 14:29.64elapsed 99%CPU (0avgtext+0avgdata 20608maxresident)k
+0inputs+10352outputs (0major+13330minor)pagefaults 0swaps
