@@ -323,3 +323,24 @@ WHAT IS NOT DONE / CAVEATS
   checkpoints ckpt/trun7_p1_<k>).  Expected at the end: pops 135,774,924, hints 29,318, about 8-9 hours.
   THE SAME COMMAND RESUMES the run (it restores the last checkpoint when the session is gone).
   Guard: bin/sessguard.sh TC 21 (stops the session below 21 GB available; the driver itself pauses below 22).
+- 2026-12-19 17:05 UTC  p = 1 run STOPPED BY THE MEMORY GUARD at 17:04:52 UTC (available 20 GB; other users' load rose by about 15 GB)
+  after 11 chunks = 2,883,584 pops, 3,077 hints, all ok; no checkpoint had been made yet, so the run starts again.
+  Not restarted while five NL workers run and less than 33 GB is available.
+  Measured on those chunks (runs/rn7/p1/progress.tsv): about 58 s per 2^18 pops + 0.045 s per hint used + 0.02 s per
+  hint GIVEN (encoding by rewriting).  bin/rn7_run.py now supplies start value + twice the largest use of the last
+  three chunks (was four times the last use), and a restore from the base checkpoint starts the run again.
+- 2026-12-19 17:26 UTC  Second p = 1 attempt was shed at 17:25:10 UTC after 8 chunks, again before its first checkpoint (other users'
+  memory bursts come every 10-20 minutes while five NL workers run).  Now SUPERVISED:
+    MIN_START=30 GUARD=21 bin/rn7_supervise.sh p1 --p 1 --hints proof/hints1.ml --arch-enc '!rn_arch_enc_p1' --d 18
+        --limit 1024 --m 512 --give 384 --ckpt-seconds 900 --chunk-timeout 600
+  It starts the driver when 30 GB have been available for two minutes, stops session TC and the driver below 21 GB,
+  and starts again from the last checkpoint; it ends when the run is finished, on a real driver failure (exit 2) or
+  when runs/rn7/p1/STOP exists.  Log runs/rn7/p1/supervise.log.  Earlier attempts: progress.attempt1.tsv, .attempt2.tsv
+  (identical numbers chunk for chunk: 77, 195, 284, ... hints).
+- 2026-12-19 18:20 UTC  proof/rn7_fast.ml: fast encoding theorem for a chunk's hint list (three proved equations instantiated, a few
+  inferences per number, instead of PURE_REWRITE_CONV at 20 ms per GIVEN hint).  It re-defines rn7_chunk / rn7_step
+  only (no ref), so it may be sent to a session that holds a run; it switches itself on only if it gives the same
+  theorem as the old conversion on a test list (line RN7FAST on).  Chunks 30-32: 70, 68, 61 s with 1,002 / 682 hints
+  given (before: 90-95 s).  The driver sends it at every start: option --load proof/rn7_fast.ml.
+  The supervisor did its job at 18:13:36 UTC (shed at 20 GB, restarted 18:17:56 from trun7_p1_25).
+  Supervisor restarted with --load at 2026-12-19 18:20 UTC (same command + --load proof/rn7_fast.ml).

@@ -252,3 +252,10 @@ Fallbacks: (a) equational patches of stock; (b) legacy Solovyev verifier in Cand
   points at the host path, so inside the sandbox use
   git --git-dir=/project/flyspeck-candle-project/.git/worktrees/flyspeck-candle-claude-nl-tame --work-tree=. ...
   Second commit 2ed468f (local).
+- 2026-12-19 17:11 UTC  V5 stopped again by its guard (17:11:24 UTC, available 18 GB; runs/memguard.log): other users' load rose by
+  about 20 GB between 16:06 and 17:11.  Fleet = V1-V4, 22,837 proved, 405 left (286 of prep-8293089898), about
+  11 worker-hours = 2.8 h.  V5 is not restarted (38 GB available without it, a restart would sit at its guard).
+  New last-line guard bin/memguard.sh V4 8: stops ONE NL worker below 8 GB available, to avoid a stall like 05:10.
+- 2026-12-19 17:16 UTC  44 GB available again: V5 restarted (reversed queue, guard 20).  The tame p = 1 session TC (5 GB, guard 21)
+  also runs again; order of shedding: TC, V5, then (below 8 GB) V4.
+  bin/report.py writes reports/REPORT.md + reports/final.tsv from the rows (tested at 22,874 proved).

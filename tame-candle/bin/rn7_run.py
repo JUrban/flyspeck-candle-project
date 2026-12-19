@@ -118,6 +118,8 @@ def main():
     ap.add_argument('--max-chunks', type=int, default=0)
     ap.add_argument('--min-avail', type=float, default=22.0)
     ap.add_argument('--chunk-timeout', type=int, default=1800)
+    ap.add_argument('--load', default='', help='comma-separated ML files sent at every driver start (must be safe '
+                    'for a session that holds a run, like proof/rn7_fast.ml)')
     a = ap.parse_args()
     R = Run(a)
     hints = read_hints(a.hints)
@@ -126,6 +128,12 @@ def main():
         if avail_gb() < a.min_avail + 6:
             R.log('available memory %.1f GB: not restoring' % avail_gb()); sys.exit(4)
         R.restore()
+        if not R.state.get('ckpts'):
+            R.state['started'] = False      # restored from the base: the run starts again
+    for f in [x for x in a.load.split(',') if x]:
+        out = R.send(open(T + '/' + f if not f.startswith('/') else f).read(), 600, 'load')
+        tail = ' | '.join(l.strip() for l in out.splitlines() if re.search(r'LOADED|RN7FAST|xception|rror', l))
+        R.log('loaded %s: %s' % (f, tail[:300]))
     st = R.session_state()
     started = R.state.get('started')
     if not started:
@@ -141,7 +149,7 @@ def main():
     if prog.tell() == 0:
         prog.write('utc\tk\td\tpops\thpos\tstack\tsegs\tgiven\tseconds\n')
     give = a.give
-    last_ck = time.time(); done = 0
+    last_ck = time.time(); done = 0; recent = []
     while st['segs'] > 0:
         if a.max_chunks and done >= a.max_chunks:
             R.log('max chunks reached'); break
@@ -170,8 +178,10 @@ def main():
         prog.flush()
         R.log('chunk %d pops %d (+%d) hints %d (+%d) stack %d segs %d %.1f s' % (
             new['k'], new['pops'], new['pops'] - st['pops'], new['hpos'], used, new['stack'], new['segs'], dt))
-        # keep the supply at four times the largest use seen, at least the start value
-        give = max(a.give, 4 * used, give if used * 2 > give else a.give)
+        # supply: twice the largest use of the last three chunks plus the start value (a given hint costs about
+        # 20 ms of encoding, a chunk repeated for lack of hints a whole chunk)
+        recent = (recent + [used])[-3:]
+        give = a.give + 2 * max(recent)
         st = new; done += 1
         if time.time() - last_ck >= a.ckpt_seconds and st['segs'] > 0:
             R.checkpoint(st['k']); last_ck = time.time()
