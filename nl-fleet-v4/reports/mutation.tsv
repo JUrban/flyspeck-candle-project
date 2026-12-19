@@ -1,0 +1,37 @@
+global	source	index	leaves	variant	outcome	digest	expected
+13079	prep-TSKAJXY-IYOUOBF sym	1	327	A-truncated	refused		yes
+13079	prep-TSKAJXY-IYOUOBF sym	1	327	B-one-leaf	refused		yes
+13079	prep-TSKAJXY-IYOUOBF sym	1	327	C-stored	proved	94501766705d1b52cb0fa89c7ef83020	yes
+21332	prep-7550003505 0 2 3	113	90	A-truncated	refused		yes
+21332	prep-7550003505 0 2 3	113	90	B-one-leaf	refused		yes
+21332	prep-7550003505 0 2 3	113	90	C-stored	proved	08a6c0f98033049388dacd7828026a1f	yes
+11346	prep-GLFVCVK4 2477216213 split(32/64)	27	238	A-truncated	refused		yes
+11346	prep-GLFVCVK4 2477216213 split(32/64)	27	238	B-one-leaf	refused		yes
+11346	prep-GLFVCVK4 2477216213 split(32/64)	27	238	C-stored	proved	59fb4b85c20bacfef0f3195e5a43115a	yes
+15627	prep-QITNPEA  5400790175 b split(2/4)	42	85	A-truncated	refused		yes
+15627	prep-QITNPEA  5400790175 b split(2/4)	42	85	B-one-leaf	refused		yes
+15627	prep-QITNPEA  5400790175 b split(2/4)	42	85	C-stored	proved	9e93577d8e4d10f8002b26b18ccd305a	yes
+17794	prep-7550003505 0 1 1	222	121	A-truncated	refused		yes
+17794	prep-7550003505 0 1 1	222	121	B-one-leaf	refused		yes
+17794	prep-7550003505 0 1 1	222	121	C-stored	proved	c7274d68b548b0f44d73cad3b84affdb	yes
+4518	prep-OXLZLEZ 6346351218 2 23	53	169	A-truncated	refused		yes
+4518	prep-OXLZLEZ 6346351218 2 23	53	169	B-one-leaf	refused		yes
+4518	prep-OXLZLEZ 6346351218 2 23	53	169	C-stored	proved	d08d4535ffd3ef418cd81c5e260b9a44	yes
+36	prep-OXLZLEZ 6346351218 1 0	36	242	A-truncated	refused		yes
+36	prep-OXLZLEZ 6346351218 1 0	36	242	B-one-leaf	refused		yes
+36	prep-OXLZLEZ 6346351218 1 0	36	242	C-stored	proved	5e6d2365c325b1e08eace30bc4575ef7	yes
+22169	prep-7550003505 1 2 3	76	119	A-truncated	refused		yes
+22169	prep-7550003505 1 2 3	76	119	B-one-leaf	refused		yes
+22169	prep-7550003505 1 2 3	76	119	C-stored	proved	e803ff56e18a6d327b71482e522c335d	yes
+18681	prep-7550003505 0 3 3	45	195	A-truncated	refused		yes
+18681	prep-7550003505 0 3 3	45	195	B-one-leaf	refused		yes
+18681	prep-7550003505 0 3 3	45	195	C-stored	proved	b0ce99711f9dd89d7d0ce9b6d58a08ee	yes
+20316	prep-7550003505 3 3 3	80	283	A-truncated	refused		yes
+20316	prep-7550003505 3 3 3	80	283	B-one-leaf	refused		yes
+20316	prep-7550003505 3 3 3	80	283	C-stored	proved	d0da12cd4d9a9ff3ed5e5ef5987d539e	yes
+20899	prep-7550003505 0 1 2	184	77	A-truncated	refused		yes
+20899	prep-7550003505 0 1 2	184	77	B-one-leaf	refused		yes
+20899	prep-7550003505 0 1 2	184	77	C-stored	proved	e4115fc99f3537923b6256bd4938f615	yes
+9638	prep-7931207804	23	291	A-truncated	refused		yes
+9638	prep-7931207804	23	291	B-one-leaf	refused		yes
+9638	prep-7931207804	23	291	C-stored	proved	8c89ce4e6e894da0dace0c17a0c039b3	yes

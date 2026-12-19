@@ -259,3 +259,22 @@ Fallbacks: (a) equational patches of stock; (b) legacy Solovyev verifier in Cand
 - 2026-12-19 17:16 UTC  44 GB available again: V5 restarted (reversed queue, guard 20).  The tame p = 1 session TC (5 GB, guard 21)
   also runs again; order of shedding: TC, V5, then (below 8 GB) V4.
   bin/report.py writes reports/REPORT.md + reports/final.tsv from the rows (tested at 22,874 proved).
+
+## ALL 23,242 RECORDS PROVED (last result 2026-12-19T19:25:03Z; this note 2026-12-19 19:25 UTC)
+- bin/final.py: records 23242  proved 23242  missing 0  not proved 0.
+- The last four (13402-13405, prep-TSKAJXY-WKGUESB sym) were the rest of the job V5 held when the guard stopped it at
+  14:49; the forward workers had passed that queue position, so one more worker run on V1 took them (19:18-19:25).
+- Running now: second run of a random sample of 400 records in three FRESH sessions R1-R3 (bin/nlreplay.py,
+  results-replay/, logs runs/results-replay-R*.log) and the mutation test bin/mutate.py V1 12 20261219
+  (reports/mutation.tsv).  Then bin/report.py.
+- 2026-12-19 19:52 UTC  CLOSED.  reports/REPORT.md (written by bin/report.py from the rows):
+    records 23,242, proved 23,242, missing 0, not proved 0; first result 01:29:29Z, last 19:25:03Z (19 Dec);
+    kernel proving 68.4 h, search 13.0 h; archive (native HOL Light) time of the same records 9,274.9 h (ratio 114);
+    leaves 17,613,063 against 23,807,608 archive terminals (0.74) on the checker routes;
+    second run of 400 random records in fresh sessions R1-R3: 400 with the same digest;
+    mutation test (12 records x 3 certificates): truncated and one-leaf certificates refused, stored ones proved, 0
+    unexpected.
+  Archives: reports/results.jsonl.xz, reports/certs.tar.xz, reports/results-replay.jsonl, reports/final.tsv.
+  All NL sessions are stopped (live/old/*.done.*).  NOT DONE (see the last section of REPORT.md): one session holding
+  all theorems / the direct run's last action still imports the legacy archive; clean rebuild of the base; second
+  run of the whole corpus and of the special routes.

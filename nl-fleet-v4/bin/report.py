@@ -178,12 +178,53 @@ if rep_n:
 else:
     L.append('Not run yet.')
 L.append('')
+L.append('## Mutation test')
+L.append('')
+mp = N + '/reports/mutation.tsv'
+if os.path.exists(mp):
+    mrows = list(csv.DictReader(open(mp), delimiter='\t'))
+    mc = collections.Counter((r['variant'], r['outcome']) for r in mrows)
+    L.append('`bin/mutate.py`: %d records, each dumped again in a live session and given three certificates.' % len(set(r['global'] for r in mrows)))
+    L.append('')
+    L.append('| certificate | outcome | calls |')
+    L.append('|---|---|---|')
+    for (var, oc), n in sorted(mc.items()):
+        L.append('| %s | %s | %d |' % (var, oc, n))
+    L.append('')
+    L.append('Outcomes that differ from the expected one (A, B refused; C proved with the digest of the first run): %d.' % sum(1 for r in mrows if r['expected'] != 'yes'))
+else:
+    L.append('Not run yet.')
+L.append('')
 L.append('## Files')
 L.append('')
 L.append('- `reports/final.tsv`: one row per record (global, source, index, status, route, leaves, digest); sha256 %s.' % dig)
 L.append('- `certs/`: %d certificate files, %.1f MB; sha256 over the sorted list of "name sha256" lines: %s.' % (
     len(cert_files), cert_bytes / 1e6, h.hexdigest()))
 L.append('- `results/<global>.json`: the result of each record with the session\'s NLPROVED line (hyps, target, digest).')
+for arc, what in (('results.jsonl.xz', 'all result records, one JSON object per line, in the order of data/all_parameters.tsv'),
+                  ('certs.tar.xz', 'all certificate files'),
+                  ('results-replay.jsonl', 'the result records of the second run')):
+    ap_ = N + '/reports/' + arc
+    if os.path.exists(ap_):
+        L.append('- `reports/%s`: %s; %d bytes, sha256 %s.' % (arc, what, os.path.getsize(ap_),
+                 hashlib.sha256(open(ap_, 'rb').read()).hexdigest()))
+L.append('')
+L.append('## What this is and what it is not')
+L.append('')
+L.append('- Proved: for every record of `data/all_parameters.tsv` a Candle session derived the record\'s inequality as a '
+         'theorem without hypotheses and tested it alpha-equivalent to the target term that the Flyspeck source builds for '
+         'that record (the NLPROVED line: hyps=0 target=yes).  The numerical part is one `Kernel.compute` run of the '
+         'reflected checker on the certificate, joined to the statement by the soundness theorem NL_CERT_SOUND '
+         '(src/nl0..nl8, v2..v4); the special routes are listed under Routes.')
+L.append('- Not one session: the theorems were proved in separate worker sessions restored from the same checkpoint '
+         '(nlbase5).  What is kept per record is the certificate, the digest and the log line.  The direct Flyspeck run '
+         '(297 source actions) still imports the legacy archive in its last action; to have all inequalities as theorems '
+         'of that one session the stored certificates have to be replayed there (kernel proving time as in the Cost '
+         'table, one thread, no search).')
+L.append('- Development evidence: nlbase5 sits on the inherited development checkpoint chain and runtime binary '
+         '(NOTES.md, Work area).  No clean rebuild of the base and no second run of the whole corpus was made; the '
+         'second run above is a sample of the ordinary checker routes, the records of the special routes (legacy, '
+         'v4arc, v4sharp) were not run a second time.')
 L.append('')
 open(N + '/reports/REPORT.md', 'w').write('\n'.join(L) + '\n')
 print('records %d proved %d missing %d not proved %d; report written' % (len(rows), proved, len(missing), len(bad)))

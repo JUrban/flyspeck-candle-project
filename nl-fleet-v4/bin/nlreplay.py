@@ -262,7 +262,7 @@ def main():
     for d in (a.results, CERTS, a.locks, 'runs'):
         os.makedirs('%s/%s' % (N, d), exist_ok=True)
     queue = [json.loads(l) for l in open(a.queue) if l.strip()]
-    logf = open('%s/runs/fleet-%s.log' % (N, a.name), 'a')
+    logf = open('%s/runs/%s-%s.log' % (N, 'fleet' if a.results == 'results' else a.results, a.name), 'a')
 
     def log(msg):
         logf.write('%s %s\n' % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), msg))
