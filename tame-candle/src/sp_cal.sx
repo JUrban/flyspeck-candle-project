@@ -1,0 +1,8 @@
+; calibration of the compute engine
+(use tame2a.sx)
+(rec cal_let ((l (L N))) N 0 (h t) (let ((a (+ h 1)) (b (+ a 1)) (c (+ b 1)) (d (+ c 1))) (+ 1 (cal_let t))))
+(rec cal_mem ((l (L N)) (x N)) B false (h t) (if (= h x) true (cal_mem t x)))
+(def cal_one ((w N) (l (L N))) N
+  (if (= w 0) 0 (if (= w 1) (lenn l) (if (= w 2) (cal_let l) (if (= w 3) (if (cal_mem l 7) 1 0)
+  (if (= w 4) (lenn (appn l (nil N))) (if (= w 5) (lenn (between l 3 500)) (lenn (splitpost l 500)))))))))
+(rec cal ((k (L N)) (w N) (l (L N))) N 0 (h t) (+ (cal_one w l) (cal t w l)))

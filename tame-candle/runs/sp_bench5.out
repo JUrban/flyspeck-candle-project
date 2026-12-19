@@ -1,0 +1,25 @@
+ 1422.310 # SPB start base
+ 1422.626 SPB end base reps 128 = numc 0
+ 1422.637 SPB start cheapbad
+ 1423.182 SPB end cheapbad reps 128 = numc 1536
+ 1423.193 SPB start extab4
+ 1424.175 SPB end extab4 reps 128 = numc 68480
+ 1424.187 SPB start choose4
+ 1425.336 SPB end choose4 reps 128 = numc 30720
+ 1425.346 SPB start certlb4+choose4
+ 1427.663 SPB end certlb4+choose4 reps 128 = numc 297728128
+ 1427.674 SPB start choose(old)
+ 1430.012 SPB end choose(old) reps 128 = numc 30720
+ 1430.022 SPB start children4
+ 1435.036 SPB end children4 reps 128 = numc 73984
+ 1435.048 SPB start children(old)
+ 1443.336 SPB end children(old) reps 128 = numc 75648
+ 1443.653 SPB start step4
+ 1450.161 SPB end step4 reps 128 = numc 22912
+ 1450.172 SPB start step3
+ 1460.466 SPB end step3 reps 128 = numc 22912
+ 1460.476 SPB start shapeok4
+ 1461.123 SPB end shapeok4 reps 128 = numc 22528
+ 1461.134 SPB start kept4
+ 1461.745 SPB end kept4 reps 128 = numc 22912
+ 1461.749 # SPB done

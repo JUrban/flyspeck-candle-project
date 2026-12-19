@@ -1,0 +1,86 @@
+; Typed executable specification, part H (speed work, 19 Dec): x_step7 / x_run7.
+; Stack entries are (graph, (table, facesum)): besides the table of sp_tame6.sx the sum of the weights of the final
+; faces, updated when a child is generated.  Both are advice (never trusted):
+;   - est = (the excess found by the vertex-set search) + facesum equals the bound x_lbvx whenever the certificate
+;     is valid.  When est + (weight of the largest polygon size) is below the target, the reference machine neither
+;     prunes nor skips a size, so no certificate is computed and every size is generated (sound without any
+;     certificate: ALLSIZES_COVER).
+;   - otherwise the certificate is computed as before, the bound first: when the vertex bounds alone reach the
+;     target the rest sum is not computed (PRUNE_SB), and the validity check (uniq / membership of the relevant
+;     faces) is evaluated only where it decides something (certok7 inside kept7).
+;   - the table of a child is extended at the vertices of its pattern only (the vertices of the new final face).
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(use sp_tame4.sx)
+(use sp_tame5.sx)
+(use sp_tame6.sx)
+(type gt7 (P graph (P tab N)))
+(type state7 (P (L gt7) (P (L hint) (P B N))))
+(rec appy ((l (L gt7)) (m (L gt7))) (L gt7) m (h t) (cons h (appy t m)))
+(rec isnily ((l (L gt7))) B true (h t) false)
+(rec hdy ((l (L gt7)) (d gt7)) gt7 d (h t) h)
+(rec tly ((l (L gt7))) (L gt7) (nil gt7) (h t) t)
+
+; the vertices of a pattern: its old vertices and the new ones c, c+1, ..
+(rec patvs ((vos (L (O N))) (c N)) (L N) (nil N) (h t)
+  (if (isnone h) (cons c (patvs t (+ c 1))) (cons (getv h) (patvs t c))))
+
+(rec genpoly7 ((en (L (L N))) (g graph) (f face) (orb (L N)) (tb tab) (fsum N)) (L gt7) (nil gt7) (h t)
+  (let ((vos (ivl h orb)))
+    (if (or (< 15 (cntvf vos (fst (snd g)))) (cue h g f orb)) (genpoly7 t g f orb tb fsum)
+        (let ((c (subdivface4 vos g f)))
+          (if (cheapat vos (fst (snd (snd c))) (fst (snd c))) (genpoly7 t g f orb tb fsum)
+              (cons (pair c (pair (tabadd (patvs vos (fst (snd g))) (fst (snd (snd c))) tb) fsum))
+                    (genpoly7 t g f orb tb fsum)))))))
+(rec gensizes7 ((szs (L N)) (g graph) (f face) (orb (L N)) (master (L N)) (lst N) (tb tab) (fsum N)) (L gt7) (nil gt7)
+  (h t)
+  (appy (genpoly7 (enum h master lst) g f orb tb (+ fsum (sqface h))) (gensizes7 t g f orb master lst tb fsum)))
+(def children7 ((g graph) (szs (L N)) (f face) (tb tab) (fsum N)) (L gt7)
+  (let ((vs (fst f))
+        (v (minvert4 vs (snd (snd (snd g))) 0)))
+    (gensizes7 szs g f (orbit vs f v) (iotal (cons 0 (tln (tln vs))) 0) (- (lenn vs) 1) tb fsum)))
+
+; validity of the certificate from the result of certpass
+(def certok7 ((cp (P B (P faces N))) (g graph)) B
+  (and (fst cp) (and (uniqf (fst (snd cp))) (allmemf (fst (snd cp)) (fst g)))))
+(def kept7 ((fv (L N)) (n N) (szs (L N)) (cp (P B (P faces N))) (g graph) (lb N)) (L N)
+  (let ((ks (keepsizes szs lb)))
+    (if (= ks szs) szs
+        (if (and (certok7 cp g) (and (uniqn fv) (and (allbelow fv n) (and (<= 3 (lenn fv)) (<= (lenn fv) 18))))) ks szs))))
+
+; the step for a graph that is not pruned, with the sizes ks to generate
+(def step7c ((g graph) (stk (L gt7)) (rest (L gt7)) (hs (L hint)) (cnt N) (arch (L fgr)) (nf faces) (ks (L N))
+             (tb tab) (fsum N)) state7
+  (if (isnilf nf)
+      (if (or (< (fst (snd g)) 13) (lowdeg (fst (snd (snd g))) 0 (fst (snd g))))
+          (pair rest (pair hs (pair true (+ cnt 1))))
+          (if (findiso arch (fst (hdh hs)) (mapfst (fst g)) (snd (hdh hs)))
+              (pair rest (pair (tlh hs) (pair true (+ cnt 1))))
+              (pair stk (pair hs (pair false cnt)))))
+      (let ((f (minface4 nf (pair (nil N) false))))
+        (if (shapeok4 g ks (fst f))
+            (pair (appy (children7 g ks f tb fsum) rest) (pair hs (pair true (+ cnt 1))))
+            (pair stk (pair hs (pair false cnt)))))))
+; the step with a computed certificate
+(def step7b ((g graph) (stk (L gt7)) (rest (L gt7)) (hs (L hint)) (cnt N) (szs (L N)) (arch (L fgr)) (nf faces)
+             (tb tab) (fsum N) (vs (L N))) state7
+  (let ((fls (fst (snd (snd g)))) (cp (certpass vs fls (fst (snd g)) (lenc fls))))
+    (if (and (<= 15410 (snd (snd cp))) (certok7 cp g)) (pair rest (pair hs (pair true (+ cnt 1))))
+        (let ((lb (+ (snd (snd cp)) (restsum5 (fst g) (fst (snd cp))))))
+          (if (and (<= 15410 lb) (certok7 cp g)) (pair rest (pair hs (pair true (+ cnt 1))))
+              (step7c g stk rest hs cnt arch nf
+                      (kept7 (fst (minface4 nf (pair (nil N) false))) (fst (snd g)) szs cp g lb) tb fsum))))))
+(def step7 ((st state7) (szs (L N)) (arch (L fgr))) state7
+  (let ((stk (fst st)) (hs (fst (snd st))) (ok (fst (snd (snd st)))) (cnt (snd (snd (snd st)))))
+    (if (or (not ok) (isnily stk)) st
+      (let ((e (hdy stk (pair (pair (nil face) (pair 0 (pair (nil faces) (nil N)))) (pair (nil (P N (P N (L N)))) 0))))
+            (rest (tly stk))
+            (g (fst e)) (tb (fst (snd e))) (fsum (snd (snd e)))
+            (ex (exr tb tb)) (nf (nonfinals (fst g))))
+        (if (< (+ (+ (fst ex) fsum) (sqface (lastn szs))) 15410)
+            (step7c g stk rest hs cnt arch nf szs tb fsum)
+            (step7b g stk rest hs cnt szs arch nf tb fsum (snd ex)))))))
+(rec run7 ((fuel (L N)) (st state7) (szs (L N)) (arch (L fgr))) state7 (step7 st szs arch) (h t)
+  (run7 t (run7 t st szs arch) szs arch))

@@ -1,0 +1,30 @@
+ 2438.667 # SPSAMPLE deep 288
+ 2438.682 # SPB start big
+ 2439.402 SPB end big reps 96 = numc 0
+ 2439.412 SPB start nonfinals
+ 2439.761 SPB end nonfinals reps 96 = numc 53184
+ 2439.770 SPB start minface
+ 2440.659 SPB end minface reps 96 = numc 106080
+ 2440.669 SPB start minvert
+ 2441.206 SPB end minvert reps 96 = numc 169152
+ 2441.216 SPB start mkfinal
+ 2442.293 SPB end mkfinal reps 96 = numc 355008
+ 2442.303 SPB start shapeok
+ 2443.082 SPB end shapeok reps 96 = numc 27648
+ 2443.092 SPB start cue(all patterns)
+ 2444.598 SPB end cue(all patterns) reps 96 = numc 77184
+ 2444.611 # SPB start base(minface)
+ 2445.389 SPB end base(minface) reps 96 = numc 670368
+ 2445.397 SPB start between x2
+ 2445.861 SPB end between x2 reps 96 = numc 50784
+ 2445.869 SPB start mapat 2 vertices
+ 2446.765 SPB end mapat 2 vertices reps 96 = numc 355008
+ 2446.773 SPB start splitface no new vertex
+ 2447.785 SPB end splitface no new vertex reps 96 = numc 355008
+ 2447.793 SPB start splitface 1 new vertex
+ 2449.182 SPB end splitface 1 new vertex reps 96 = numc 382656
+ 2449.190 SPB start orbit
+ 2450.034 SPB end orbit reps 96 = numc 106080
+ 2450.043 SPB start enum 3
+ 2450.526 SPB end enum 3 reps 96 = numc 78432
+ 2450.528 # SPB done

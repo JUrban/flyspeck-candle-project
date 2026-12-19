@@ -1,0 +1,9 @@
+slice 0: start after 0 pops (0 hints, stack 1), 1835 chunks, 132783418 pops, 7768 hints, end stack 1519
+slice 1: start after 132783418 pops (7768 hints, stack 1519), 1718 chunks, 132689429 pops, 8269 hints, end stack 2226
+slice 2: start after 265472847 pops (16037 hints, stack 2226), 1568 chunks, 132779555 pops, 5433 hints, end stack 1535
+slice 3: start after 398252402 pops (21470 hints, stack 1535), 1417 chunks, 132634266 pops, 4132 hints, end stack 750
+slice 4: start after 530886668 pops (25602 hints, stack 750), 1358 chunks, 132672454 pops, 1985 hints, end stack 688
+slice 5: start after 663559122 pops (27587 hints, stack 688), 1385 chunks, 132694533 pops, 0 hints, end stack 262
+slice 6: start after 796253655 pops (27587 hints, stack 262), 1331 chunks, 132679082 pops, 1904 hints, end stack 528
+slice 7: start after 928932737 pops (29491 hints, stack 528), 1252 chunks, 132456159 pops, 249 hints, end stack 0
+END pops=1061388896 hints=29740 max_stack=10807

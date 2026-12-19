@@ -1,0 +1,6 @@
+  413.121 # SPMARK run5 2^20 start
+  524.273 # TGRUN run5 p=0 d=20 stack=0 hints_left=0 ok=1 visited=406245
+  524.278 # SPMARK run5 2^20 end
+  524.951 # SPCOVER p=0 graphs popped 406245
+  524.965 # SPCOVER5 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  524.967 # SPMARK cover5 end

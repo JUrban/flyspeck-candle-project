@@ -1,0 +1,35 @@
+; micro-benchmarks of the pieces of x_step7 on stack entries (graph, (table, facesum)) of a run of c_run7
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(use sp_tame4.sx)
+(use sp_tame5.sx)
+(use sp_tame6.sx)
+(use sp_tame7.sx)
+(rec leny ((l (L gt7))) N 0 (h t) (+ 1 (leny t)))
+; the pattern loop of a graph with the vertex-count and duplicate-edge tests only
+(rec cnt7 ((en (L (L N))) (g graph) (f face) (orb (L N))) N 0 (h t)
+  (+ (if (or (< 15 (cntvf (ivl h orb) (fst (snd g)))) (cue h g f orb)) 0 1) (cnt7 t g f orb)))
+; the same with the subdivision (x_subdivface4), nothing else
+(rec sub7 ((en (L (L N))) (g graph) (f face) (orb (L N))) N 0 (h t)
+  (+ (if (or (< 15 (cntvf (ivl h orb) (fst (snd g)))) (cue h g f orb)) 0
+         (fst (snd (subdivface4 (ivl h orb) g f))))
+     (sub7 t g f orb)))
+(def b7one ((w N) (e gt7) (szs (L N))) N
+  (let ((g (fst e)) (tb (fst (snd e))) (fsum (snd (snd e))) (nf (nonfinals (fst g)))
+        (f (minface4 nf (pair (nil N) false))) (vs (fst f)))
+    (if (= w 0) 0
+    (if (= w 1) (fst (exr tb tb))
+    (if (= w 2) (if (isnilf nf) 0 (leny (children7 g szs f tb fsum)))
+    (if (= w 3) (if (isnilf nf) 0
+                    (cnt7 (enum 3 (iotal (cons 0 (tln (tln vs))) 0) (- (lenn vs) 1)) g f
+                          (orbit vs f (minvert4 vs (snd (snd (snd g))) 0))))
+    (if (= w 4) (if (isnilf nf) 0
+                    (sub7 (enum 3 (iotal (cons 0 (tln (tln vs))) 0) (- (lenn vs) 1)) g f
+                          (orbit vs f (minvert4 vs (snd (snd (snd g))) 0))))
+    (if (= w 5) (snd (snd (snd (step7 (pair (cons e (nil gt7)) (pair (nil hint) (pair true 0))) szs (nil fgr)))))
+    (if (= w 6) (if (isnilf nf) 0 (if (shapeok4 g szs vs) 1 0))
+        (snd (certlb5 g (snd (exr tb tb)))))))))))))
+(rec b7 ((l (L gt7)) (w N) (szs (L N))) N 0 (h t) (+ (b7one w h szs) (b7 t w szs)))
+(rec b7rep ((k (L N)) (w N) (l (L gt7)) (szs (L N))) N 0 (h t) (+ (b7 l w szs) (b7rep t w l szs)))

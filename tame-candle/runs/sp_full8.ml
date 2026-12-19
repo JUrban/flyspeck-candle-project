@@ -1,0 +1,12 @@
+print_endline "SPMARK run8 2^20 start";;
+sp_go8 0 20 (!tg_hints_p0) tg_arch_p0;;
+print_endline "SPMARK run8 2^20 end";;
+let sp_cover8_p0 = PURE_REWRITE_RULE [GSYM tri_archive] (sp_cover_thm8 0 20 (!tg_hints_p0) tg_arch_p0 (!sp_last));;
+print_endline ("SPCOVER8 THEOREM " ^ string_of_thm sp_cover8_p0 ^ "  hyps=" ^ string_of_int (length (hyp sp_cover8_p0)) ^ " axioms=" ^ string_of_int (length (axioms())));;
+print_endline "SPMARK cover8 end";;
+print_endline "SPMARK run7 2^20 start";;
+sp_go7 0 20 (!tg_hints_p0) tg_arch_p0;;
+print_endline "SPMARK run7 2^20 end";;
+print_endline "SPMARK p1 run8 2^18 start";;
+sp_go8 1 18 (!sp_hints_ref_p1) (!sp_arch_ref_p1);;
+print_endline "SPMARK p1 run8 2^18 end";;

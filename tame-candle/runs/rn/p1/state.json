@@ -1,0 +1,10 @@
+{
+ "chunk": 5,
+ "pops": 240268,
+ "hints": 15,
+ "ckpt": "trun_p1_5",
+ "ckpt_chunk": 5,
+ "ckpts": [
+  "trun_p1_5"
+ ]
+}

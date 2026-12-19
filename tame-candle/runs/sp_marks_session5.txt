@@ -1,0 +1,75 @@
+   29.339 MARK live-ready-TA
+   29.345 # MARK live-ready-TA
+   29.349 # MARK live-ready-TA
+   29.352 # MARK live-ready-TA
+   29.356 # MARK live-ready-TA
+   29.358 # MARK live-ready-TA
+   29.361 # MARK live-ready-TA
+   29.364 # MARK live-ready-TA
+   29.366 # MARK live-ready-TA
+   29.368 # MARK live-ready-TA
+   29.370 # MARK live-ready-TA
+   29.372 # MARK live-ready-TA
+   29.374 # MARK live-ready-TA
+   29.376 # MARK live-ready-TA
+   29.379 # MARK live-ready-TA
+   29.381 # MARK live-ready-TA
+   29.383 # MARK live-ready-TA
+   29.385 # MARK live-ready-TA
+   29.387 # MARK live-ready-TA
+   29.390 # MARK live-ready-TA
+   29.392 # MARK live-ready-TA
+   29.394 # MARK live-ready-TA
+   29.396 # MARK live-ready-TA
+   29.399 # MARK live-ready-TA
+   29.401 # MARK live-ready-TA
+   29.403 # MARK live-ready-TA
+   29.405 # MARK live-ready-TA
+   29.407 # MARK live-ready-TA
+   29.410 # MARK live-ready-TA
+   29.412 # MARK live-ready-TA
+   31.934 #   TAME2D_LOADED
+   32.657 #   LAYB13_LOADED
+   32.885 # SP_DRV_LOADED
+   47.061 #   SP_TAME4_LOADED
+   48.318 #   SP_LAYB14_LOADED
+   48.654 #   SP_LAYB15_LOADED axioms=3
+   49.358 # SP_FINAL_LOADED
+   54.939 #   SP_TAME5_LOADED
+   55.392 #   SP_LAYB16_LOADED axioms=3
+   61.972 #   SP_TAME6_LOADED
+   62.753 #   SP_LAYB17_LOADED axioms=3
+   63.160 # SP_FINAL6_LOADED
+   70.502 #   SP_TAME7_LOADED
+   71.450 #   SP_LAYB18_LOADED axioms=3
+   72.211 # SP_FINAL7_LOADED
+   82.182 #   SP_TAME8_LOADED
+   83.066 #   SP_LAYB19_LOADED axioms=3
+   83.415 # SP_FINAL8_LOADED
+   95.094 #   SP_TAME9_LOADED
+   96.012 #   SP_LAYB20_LOADED axioms=3
+   96.430 # SP_FINAL9_LOADED
+  103.616 #   SP_TAME10_LOADED
+  104.505 #   SP_LAYB21_LOADED axioms=3
+  104.909 # SP_FINAL10_LOADED
+  105.060 #   SPMARK final run10 2^20 start
+  179.547 # TGRUN run10 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  179.552 # SPMARK final run10 2^20 end
+  180.491 # SPCOVER10 p=0 graphs popped 322945
+  180.505 # SPCOVER10 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  180.507 # SPMARK final run7 2^20 start
+  250.998 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  251.002 # SPMARK final run7 2^20 end
+  251.499 # SPCOVER7 p=0 graphs popped 322945
+  251.514 # SPCOVER7 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  251.519 # # SPMARK final covers end
+  266.454 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # SPHINTS 
+  283.017 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+  294.018 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+  444.094 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+  487.940 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+  488.060 #   SPMARK long start
+  700.513 # TGRUN run7 p=1 d=20 stack=441 hints_left=156 ok=1 visited=1048576
+  700.517 # SPMARK long p1 run7 2^20 end
+ 1143.744 # TGRUN run3 p=1 d=20 stack=224 hints_left=256 ok=1 visited=1048576
+ 1143.748 # SPMARK long p1 run3 2^20 end

@@ -1,0 +1,15 @@
+2026-12-19T14:27:00Z init: 389.573 # # # RNINIT p=1 stack=1
+2026-12-19T14:27:00Z session TB at chunk 0, pops 0, segments 1
+2026-12-19T14:27:44Z chunk 1 ok: pops 65536 hints 5 stack 418 top 418 segs 1  compute 43.2 s  chunk 43.8 s
+2026-12-19T14:28:03Z chunk 2 ok: pops 96434 hints 9 stack 290 top 0 segs 2  compute 18.5 s  chunk 19.2 s
+2026-12-19T14:28:42Z chunk 3 ok: pops 161970 hints 12 stack 284 top 122 segs 2  compute 38.5 s  chunk 39.0 s
+2026-12-19T14:29:20Z chunk 4 ok: pops 227506 hints 15 stack 472 top 310 segs 2  compute 37.4 s  chunk 38.1 s
+2026-12-19T14:29:31Z chunk 5 ok: pops 240268 hints 15 stack 344 top 0 segs 3  compute 10.4 s  chunk 10.9 s
+2026-12-19T14:30:17Z checkpoint trun_p1run_5 after chunk 5 (46 s); older checkpoints of this run can be deleted by hand: -
+stopped
+=== session stopped on purpose: resume test ===
+2026-12-19T14:31:41Z restoring session TB from checkpoint trun_p1run_5
+2026-12-19T14:32:10Z session TB at chunk 5, pops 240268, segments 2
+2026-12-19T14:33:15Z chunk 6 ok: pops 305804 hints 45 stack 404 top 242 segs 2  compute 63.1 s  chunk 63.9 s
+2026-12-19T14:34:12Z chunk 7 ok: pops 371340 hints 61 stack 391 top 229 segs 2  compute 55.7 s  chunk 56.6 s
+2026-12-19T14:35:11Z chunk 8 ok: pops 436876 hints 82 stack 279 top 117 segs 2  compute 58.1 s  chunk 59.1 s

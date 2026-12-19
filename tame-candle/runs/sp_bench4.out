@@ -1,0 +1,23 @@
+  840.361 # SPB start base(minface)
+  840.593 SPB end base(minface) reps 128 = numc 416256
+  840.602 SPB start between x2
+  841.147 SPB end between x2 reps 128 = numc 53504
+  841.157 SPB start mapat 2 vertices
+  841.610 SPB end mapat 2 vertices reps 128 = numc 256000
+  841.619 SPB start splitface no new vertex
+  842.298 SPB end splitface no new vertex reps 128 = numc 256000
+  842.307 SPB start splitface 1 new vertex
+  843.215 SPB end splitface 1 new vertex reps 128 = numc 278912
+  843.224 SPB start subdivface [a;c;z]
+  845.578 SPB end subdivface [a;c;z] reps 128 = numc 256000
+  845.588 SPB start subdivface [a;NONE;z]
+  847.580 SPB end subdivface [a;NONE;z] reps 128 = numc 278912
+  847.589 SPB start replace in faces
+  847.907 SPB end replace in faces reps 128 = numc 337664
+  847.916 SPB start append to faces
+  848.206 SPB end append to faces reps 128 = numc 360576
+  848.215 SPB start orbit
+  848.520 SPB end orbit reps 128 = numc 98560
+  848.529 SPB start enum 3
+  849.010 SPB end enum 3 reps 128 = numc 76416
+  849.012 # SPB done

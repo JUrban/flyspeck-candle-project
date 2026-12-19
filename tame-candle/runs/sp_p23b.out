@@ -1,0 +1,18 @@
+  226.964 # SPMARK p23 start
+  24.20 s    251.160 # TGRUN run8 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+  24.20 s    251.163 # SPMARK p3 run8 2^17 end
+  28.13 s    279.297 # TGRUN run7 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+  28.14 s    279.301 # SPMARK p3 run7 2^17 end
+  27.87 s    307.171 # TGRUN run9 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+  27.87 s    307.174 # SPMARK p3 run9 2^17 end
+  49.44 s    356.618 # TGRUN run3 p=3 d=17 stack=1780 hints_left=144 ok=1 visited=131072
+  49.45 s    356.621 # SPMARK p3 run3 2^17 end
+  31.39 s    388.013 # TGRUN run7 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+  31.40 s    388.016 # SPMARK p2 run7 2^17 end
+  28.32 s    416.334 # TGRUN run8 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+  28.32 s    416.338 # SPMARK p2 run8 2^17 end
+  27.97 s    444.305 # TGRUN run9 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+  27.97 s    444.308 # SPMARK p2 run9 2^17 end
+  41.11 s    485.422 # TGRUN run3 p=2 d=17 stack=656 hints_left=148 ok=1 visited=131072
+  41.12 s    485.426 # SPMARK p2 run3 2^17 end
+   0.00 s    485.431 # # SPMARK p23 done

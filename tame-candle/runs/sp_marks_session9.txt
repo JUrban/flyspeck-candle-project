@@ -1,0 +1,44 @@
+   32.265 MARK live-ready-TA
+   32.271 # MARK live-ready-TA
+   32.276 # MARK live-ready-TA
+   32.279 # MARK live-ready-TA
+   32.282 # MARK live-ready-TA
+   32.285 # MARK live-ready-TA
+   32.287 # MARK live-ready-TA
+   32.290 # MARK live-ready-TA
+   32.292 # MARK live-ready-TA
+   32.294 # MARK live-ready-TA
+   32.296 # MARK live-ready-TA
+   32.298 # MARK live-ready-TA
+   32.300 # MARK live-ready-TA
+   32.302 # MARK live-ready-TA
+   32.304 # MARK live-ready-TA
+   32.306 # MARK live-ready-TA
+   32.308 # MARK live-ready-TA
+   32.310 # MARK live-ready-TA
+   32.312 # MARK live-ready-TA
+   32.314 # MARK live-ready-TA
+   32.316 # MARK live-ready-TA
+   32.318 # MARK live-ready-TA
+   32.320 # MARK live-ready-TA
+   32.323 # MARK live-ready-TA
+   32.324 # MARK live-ready-TA
+   32.327 # MARK live-ready-TA
+   32.329 # MARK live-ready-TA
+   32.331 # MARK live-ready-TA
+   32.333 # MARK live-ready-TA
+   32.335 # MARK live-ready-TA
+   32.337 # MARK live-ready-TA
+   32.339 # MARK live-ready-TA
+   32.341 # MARK live-ready-TA
+   33.864 #   SP_CNT_LOADED
+   33.987 # SPMARK cnt start
+   67.998 # SPCNT p=3 d=17 result (stack, ok, pops) = pairc (numc 1143) (pairc (numc 1) (numc 131072))
+   68.002 # SPMARK cnt p3 2^17 end
+  124.046 # SPCNT p=3 d=18 result (stack, ok, pops) = pairc (numc 6214) (pairc (numc 1) (numc 262144))
+  124.050 # SPMARK cnt p3 2^18 end
+  222.288 # SPCNT p=3 d=19 result (stack, ok, pops) = pairc (numc 5818) (pairc (numc 1) (numc 524288))
+  222.292 # SPMARK cnt p3 2^19 end
+  237.471 # SPMARK cnt2 start
+  333.833 # SPCNT p=2 d=19 result (stack, ok, pops) = pairc (numc 629) (pairc (numc 1) (numc 524288))
+  333.837 # SPMARK cnt p2 2^19 end

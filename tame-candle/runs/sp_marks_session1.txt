@@ -1,0 +1,295 @@
+   28.826 MARK live-ready-TA
+   28.831 # MARK live-ready-TA
+   28.835 # MARK live-ready-TA
+   28.838 # MARK live-ready-TA
+   28.841 # MARK live-ready-TA
+   28.844 # MARK live-ready-TA
+   28.846 # MARK live-ready-TA
+   28.849 # MARK live-ready-TA
+   28.851 # MARK live-ready-TA
+   28.853 # MARK live-ready-TA
+   28.855 # MARK live-ready-TA
+   28.857 # MARK live-ready-TA
+   28.858 # MARK live-ready-TA
+   28.860 # MARK live-ready-TA
+   28.862 # MARK live-ready-TA
+   28.864 # MARK live-ready-TA
+   28.866 # MARK live-ready-TA
+   28.868 # MARK live-ready-TA
+   28.870 # MARK live-ready-TA
+   28.872 # MARK live-ready-TA
+   28.874 # MARK live-ready-TA
+   28.876 # MARK live-ready-TA
+   28.878 # MARK live-ready-TA
+   28.880 # MARK live-ready-TA
+   28.882 # MARK live-ready-TA
+   28.884 # MARK live-ready-TA
+   28.886 # MARK live-ready-TA
+   28.888 # MARK live-ready-TA
+   28.890 # MARK live-ready-TA
+   35.503 #   TAME2D_LOADED
+   35.859 #   LAYB13_LOADED
+   45.574 # SP_DRV_LOADED
+   45.773 # SPMARK run3 2^12 start
+   47.653 # TGRUN run3 p=0 d=12 stack=66 hints_left=501 ok=1 visited=4096
+   47.657 # SPMARK run3 2^12 end
+   50.433 # TGRUN run2 p=0 d=12 stack=66 hints_left=501 ok=1 visited=4096
+   50.437 # SPMARK run2 2^12 end
+   52.474 # TGRUN run p=0 d=12 stack=66 hints_left=501 ok=1 visited=4096
+   52.478 # SPMARK run 2^12 end
+   58.677 # SPMARK run3 2^20 start
+  289.791 # TGRUN run3 p=0 d=20 stack=0 hints_left=0 ok=1 visited=488424
+  289.796 # SPMARK run3 2^20 end
+  407.120 #   SP_BENCH_LOADED
+  497.016 # # SPSAMPLE 179
+  497.088 # SPB start big
+  497.895 SPB end big = numc 8
+  497.899 # SPB start baddeg
+  498.498 SPB end baddeg = numc 48
+  498.502 # SPB start bad12
+  499.288 SPB end bad12 = numc 0
+  499.292 # SPB start extab
+  500.169 SPB end extab = numc 2140
+  500.172 # SPB start choose
+  500.844 SPB end choose = numc 960
+  500.849 # SPB start certb
+  501.784 SPB end certb = numc 716
+  501.787 # SPB start lbvx
+  502.713 SPB end lbvx = numc 9304004
+  502.718 # SPB start nonf
+  503.545 SPB end nonf = numc 1256
+  503.548 # SPB start minf
+  504.352 SPB end minf = numc 3080
+  504.356 # SPB start minv
+  505.136 SPB end minv = numc 2816
+  505.139 # SPB start mkfin
+  505.981 SPB end mkfin = numc 8000
+  505.985 # SPB start shape
+  506.875 SPB end shape = numc 704
+  506.878 # SPB start kept3
+  507.480 SPB end kept3 = numc 716
+  507.483 # SPB start cue
+  508.296 SPB end cue = numc 2364
+  508.299 # SPB start child
+  509.586 SPB end child = numc 2364
+  509.590 # SPB start step3
+  510.647 SPB end step3 = numc 716
+  510.649 # SPB done
+  528.101 #   SP_BENCH2_LOADED
+  528.306 # SPB start big
+  528.465 SPB end big reps 1 = numc 2
+  528.470 # SPB start big
+  528.634 SPB end big reps 32 = numc 64
+  528.638 SPB start baddeg
+  528.934 SPB end baddeg reps 32 = numc 384
+  528.939 SPB start bad12
+  529.409 SPB end bad12 reps 32 = numc 0
+  529.415 SPB start extab
+  530.065 SPB end extab reps 32 = numc 17120
+  530.070 SPB start choose
+  530.823 SPB end choose reps 32 = numc 7680
+  530.828 SPB start certb+choose
+  531.798 SPB end certb+choose reps 32 = numc 5728
+  531.803 SPB start lbvx+choose
+  532.586 SPB end lbvx+choose reps 32 = numc 74432032
+  532.591 SPB start nonfinals
+  532.764 SPB end nonfinals reps 32 = numc 10048
+  532.768 SPB start minface
+  533.150 SPB end minface reps 32 = numc 24640
+  533.155 # SPB start minvert
+  533.370 SPB end minvert reps 32 = numc 22528
+  533.375 SPB start mkfinal
+  533.623 SPB end mkfinal reps 32 = numc 64000
+  533.628 SPB start shapeok
+  533.954 SPB end shapeok reps 32 = numc 5632
+  533.974 SPB start kept3
+  534.281 SPB end kept3 reps 32 = numc 5728
+  534.287 SPB start cue(all patterns)
+  534.919 SPB end cue(all patterns) reps 32 = numc 18912
+  534.924 SPB start children
+  536.796 SPB end children reps 32 = numc 18912
+  536.802 SPB start step3
+  539.245 SPB end step3 reps 32 = numc 5728
+  539.248 # SPB done
+  619.031 # SPB start big
+  619.212 SPB end big reps 256 = numc 512
+  619.232 SPB start baddeg
+  620.634 SPB end baddeg reps 256 = numc 3072
+  620.655 SPB start bad12
+  621.300 SPB end bad12 reps 256 = numc 0
+  621.320 SPB start extab
+  624.563 SPB end extab reps 256 = numc 136960
+  624.587 SPB start choose
+  630.701 SPB end choose reps 256 = numc 61440
+  630.725 SPB start certb+choose
+  638.128 SPB end certb+choose reps 256 = numc 45824
+  638.149 SPB start lbvx+choose
+  644.640 SPB end lbvx+choose reps 256 = numc 595456256
+  644.665 SPB start nonfinals
+  645.023 SPB end nonfinals reps 256 = numc 80384
+  645.048 SPB start minface
+  645.663 SPB end minface reps 256 = numc 197120
+  645.683 # SPB start minvert
+  646.241 SPB end minvert reps 256 = numc 180224
+  646.262 SPB start mkfinal
+  647.087 SPB end mkfinal reps 256 = numc 512000
+  647.108 SPB start shapeok
+  648.318 SPB end shapeok reps 256 = numc 45056
+  648.338 SPB start kept3
+  648.739 SPB end kept3 reps 256 = numc 45824
+  648.759 SPB start cue(all patterns)
+  651.390 SPB end cue(all patterns) reps 256 = numc 151296
+  651.410 SPB start children
+  666.427 SPB end children reps 256 = numc 151296
+  666.448 SPB start step3
+  686.138 SPB end step3 reps 256 = numc 45824
+  686.141 # SPB done
+  840.093 #   SP_BENCH4_LOADED
+  840.361 # SPB start base(minface)
+  840.593 SPB end base(minface) reps 128 = numc 416256
+  840.602 SPB start between x2
+  841.147 SPB end between x2 reps 128 = numc 53504
+  841.157 SPB start mapat 2 vertices
+  841.610 SPB end mapat 2 vertices reps 128 = numc 256000
+  841.619 SPB start splitface no new vertex
+  842.298 SPB end splitface no new vertex reps 128 = numc 256000
+  842.307 SPB start splitface 1 new vertex
+  843.215 SPB end splitface 1 new vertex reps 128 = numc 278912
+  843.224 SPB start subdivface [a;c;z]
+  845.578 SPB end subdivface [a;c;z] reps 128 = numc 256000
+  845.588 SPB start subdivface [a;NONE;z]
+  847.580 SPB end subdivface [a;NONE;z] reps 128 = numc 278912
+  847.589 SPB start replace in faces
+  847.907 SPB end replace in faces reps 128 = numc 337664
+  847.916 SPB start append to faces
+  848.206 SPB end append to faces reps 128 = numc 360576
+  848.215 SPB start orbit
+  848.520 SPB end orbit reps 128 = numc 98560
+  848.529 SPB start enum 3
+  849.010 SPB end enum 3 reps 128 = numc 76416
+  849.012 # SPB done
+  900.222 #   SP_CAL_LOADED
+  900.474 # SPC start 0
+  900.500 SPC end 0 = numc 0
+  900.642 SPC start 1
+  900.729 SPC end 1 = numc 1000000
+  900.870 SPC start 2
+  901.167 SPC end 2 = numc 1000000
+  901.326 SPC start 3
+  901.484 SPC end 3 = numc 0
+  901.644 SPC start 4
+  901.858 SPC end 4 = numc 1000000
+  902.193 SPC start 5
+  902.518 SPC end 5 = numc 489000
+  902.660 SPC start 6
+  902.763 SPC end 6 = numc 510000
+  902.765 # SPC done
+ 1348.165 #   SP_TAME4_LOADED
+ 1354.695 # SPMARK run4 2^12 start
+ 1356.384 # TGRUN run4 p=0 d=12 stack=79 hints_left=501 ok=1 visited=4096
+ 1356.387 # SPMARK run4 2^12 end
+ 1374.279 # TGRUN run4 p=0 d=16 stack=46 hints_left=501 ok=1 visited=65536
+ 1374.281 # SPMARK run4 2^16 end
+ 1402.246 # TGRUN run3 p=0 d=16 stack=34 hints_left=501 ok=1 visited=65536
+ 1402.249 # SPMARK run3 2^16 end
+ 1422.170 #   SP_BENCH5_LOADED
+ 1422.310 # SPB start base
+ 1422.626 SPB end base reps 128 = numc 0
+ 1422.637 SPB start cheapbad
+ 1423.182 SPB end cheapbad reps 128 = numc 1536
+ 1423.193 SPB start extab4
+ 1424.175 SPB end extab4 reps 128 = numc 68480
+ 1424.187 SPB start choose4
+ 1425.336 SPB end choose4 reps 128 = numc 30720
+ 1425.346 SPB start certlb4+choose4
+ 1427.663 SPB end certlb4+choose4 reps 128 = numc 297728128
+ 1427.674 SPB start choose(old)
+ 1430.012 SPB end choose(old) reps 128 = numc 30720
+ 1430.022 SPB start children4
+ 1435.036 SPB end children4 reps 128 = numc 73984
+ 1435.048 SPB start children(old)
+ 1443.336 SPB end children(old) reps 128 = numc 75648
+ 1443.653 SPB start step4
+ 1450.161 SPB end step4 reps 128 = numc 22912
+ 1450.172 SPB start step3
+ 1460.466 SPB end step3 reps 128 = numc 22912
+ 1460.476 SPB start shapeok4
+ 1461.123 SPB end shapeok4 reps 128 = numc 22528
+ 1461.134 SPB start kept4
+ 1461.745 SPB end kept4 reps 128 = numc 22912
+ 1461.749 # SPB done
+ 1836.108 #   SP_LAYB14_LOADED
+ 1862.016 #   SP_LAYB15_LOADED axioms=3
+ 1976.382 # # SPSAMPLE deep 288
+ 1976.409 # # SPB start base
+ 1976.713 SPB end base reps 96 = numc 0
+ 1976.722 SPB start cheapbad
+ 1977.780 SPB end cheapbad reps 96 = numc 2592
+ 1977.788 SPB start extab4
+ 1979.526 SPB end extab4 reps 96 = numc 133440
+ 1979.534 SPB start choose4
+ 1981.740 SPB end choose4 reps 96 = numc 52992
+ 1981.748 SPB start certlb4+choose4
+ 1986.334 SPB end certlb4+choose4 reps 96 = numc 402246720
+ 1986.343 SPB start choose(old)
+ 1991.931 SPB end choose(old) reps 96 = numc 52992
+ 1991.939 SPB start children4
+ 1996.685 SPB end children4 reps 96 = numc 72480
+ 1996.693 SPB start children(old)
+ 2004.168 SPB end children(old) reps 96 = numc 77184
+ 2004.177 SPB start step4
+ 2012.540 SPB end step4 reps 96 = numc 27648
+ 2012.549 SPB start step3
+ 2026.448 SPB end step3 reps 96 = numc 27648
+ 2026.456 SPB start shapeok4
+ 2027.655 SPB end shapeok4 reps 96 = numc 27648
+ 2027.663 SPB start kept4
+ 2028.169 SPB end kept4 reps 96 = numc 27648
+ 2028.172 # SPB done
+ 2201.094 # SP_FINAL_LOADED
+ 2201.264 # SPMARK run4 2^20 start
+ 2326.748 # TGRUN run4 p=0 d=20 stack=0 hints_left=0 ok=1 visited=406245
+ 2326.752 # SPMARK run4 2^20 end
+ 2327.579 # SPCOVER p=0 graphs popped 406245
+ 2327.599 # SPCOVER4 THEOREM |- covered
+ 2327.601 # SPMARK cover4 end
+ 2345.499 #   SP_TAME5_LOADED
+ 2346.002 #   SP_LAYB16_LOADED axioms=3
+ 2369.129 # SP_FINAL_LOADED
+ 2369.355 # SPMARK start
+ 2385.726 # TGRUN run5 p=0 d=16 stack=46 hints_left=501 ok=1 visited=65536
+ 2385.729 # SPMARK run5 2^16 end
+ 2404.385 # TGRUN run4 p=0 d=16 stack=46 hints_left=501 ok=1 visited=65536
+ 2404.389 # SPMARK run4 2^16 end
+ 2420.978 # TGRUN run5 p=0 d=16 stack=46 hints_left=501 ok=1 visited=65536
+ 2420.981 # SPMARK run5 2^16 end
+ 2438.667 # SPSAMPLE deep 288
+ 2438.682 # SPB start big
+ 2439.402 SPB end big reps 96 = numc 0
+ 2439.412 SPB start nonfinals
+ 2439.761 SPB end nonfinals reps 96 = numc 53184
+ 2439.770 SPB start minface
+ 2440.659 SPB end minface reps 96 = numc 106080
+ 2440.669 SPB start minvert
+ 2441.206 SPB end minvert reps 96 = numc 169152
+ 2441.216 SPB start mkfinal
+ 2442.293 SPB end mkfinal reps 96 = numc 355008
+ 2442.303 SPB start shapeok
+ 2443.082 SPB end shapeok reps 96 = numc 27648
+ 2443.092 SPB start cue(all patterns)
+ 2444.598 SPB end cue(all patterns) reps 96 = numc 77184
+ 2444.611 # SPB start base(minface)
+ 2445.389 SPB end base(minface) reps 96 = numc 670368
+ 2445.397 SPB start between x2
+ 2445.861 SPB end between x2 reps 96 = numc 50784
+ 2445.869 SPB start mapat 2 vertices
+ 2446.765 SPB end mapat 2 vertices reps 96 = numc 355008
+ 2446.773 SPB start splitface no new vertex
+ 2447.785 SPB end splitface no new vertex reps 96 = numc 355008
+ 2447.793 SPB start splitface 1 new vertex
+ 2449.182 SPB end splitface 1 new vertex reps 96 = numc 382656
+ 2449.190 SPB start orbit
+ 2450.034 SPB end orbit reps 96 = numc 106080
+ 2450.043 SPB start enum 3
+ 2450.526 SPB end enum 3 reps 96 = numc 78432
+ 2450.528 # SPB done

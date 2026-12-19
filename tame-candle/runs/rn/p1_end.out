@@ -1,0 +1,126 @@
+2026-12-19T14:49:27Z available 36 GB: starting
+2026-12-19T14:49:27Z restoring session TB from checkpoint trun_p1run_9
+2026-12-19T14:49:57Z session TB at chunk 9, pops 502412, segments 2
+2026-12-19T14:50:03Z final (chunk 9, pops 502412, segments 2): theorem bound to rn_thm_p1run
+   29.826 # RNT p0
+   35.988 # # RNT p1
+   36.004 # RNPARTIAL antecedents=1 frontier_graphs=239 hyps=0 axioms=3 conclusion: covered (garch quad_archive) 1 (Seed 1)
+-rw------- 1 mptp mptp 644307413 Dec 19 14:50 ckpt_cake_d26a4556-40000-2d6a25c3b88f6c.dmtcp
+2026-12-19T14:50:51Z checkpoint trun_p1run_thm9 (partial theorem after chunk 9 bound to rn_thm_p1run)
+2026-12-19T14:50:52Z session TB at chunk 9, pops 502412, segments 2
+2026-12-19T14:51:42Z chunk 10 ok: pops 567948 hints 108 stack 359 top 197 segs 2  compute 49.6 s  chunk 50.2 s
+2026-12-19T14:52:31Z chunk 11 ok: pops 633484 hints 121 stack 181 top 19 segs 2  compute 48.4 s  chunk 49.0 s
+2026-12-19T14:52:36Z chunk 12 ok: pops 639690 hints 123 stack 162 top 0 segs 2  compute 4.3 s  chunk 4.5 s
+2026-12-19T14:53:19Z chunk 13 ok: pops 705226 hints 128 stack 329 top 329 segs 1  compute 42.0 s  chunk 42.9 s
+2026-12-19T14:54:06Z chunk 14 ok: pops 770762 hints 157 stack 435 top 234 segs 2  compute 46.2 s  chunk 46.7 s
+2026-12-19T14:54:58Z chunk 15 ok: pops 836298 hints 196 stack 268 top 67 segs 2  compute 50.4 s  chunk 51.2 s
+2026-12-19T14:55:07Z chunk 16 ok: pops 851367 hints 200 stack 201 top 0 segs 2  compute 9.4 s  chunk 9.7 s
+2026-12-19T14:55:57Z chunk 17 ok: pops 916903 hints 228 stack 451 top 451 segs 1  compute 47.9 s  chunk 48.7 s
+2026-12-19T14:55:59Z chunk 18 ok: pops 919080 hints 228 stack 323 top 0 segs 2  compute 1.7 s  chunk 2.6 s
+2026-12-19T14:56:35Z chunk 19 ok: pops 961500 hints 234 stack 195 top 0 segs 2  compute 34.6 s  chunk 35.3 s
+2026-12-19T14:57:22Z chunk 20 ok: pops 1027036 hints 244 stack 210 top 210 segs 1  compute 46.2 s  chunk 46.7 s
+2026-12-19T14:58:03Z chunk 21 ok: pops 1092572 hints 259 stack 164 top 164 segs 1  compute 39.9 s  chunk 40.2 s
+2026-12-19T14:58:38Z chunk 22 ok: pops 1158108 hints 260 stack 158 top 158 segs 1  compute 35.3 s  chunk 35.6 s
+2026-12-19T14:59:25Z chunk 23 ok: pops 1223644 hints 280 stack 287 top 287 segs 1  compute 45.7 s  chunk 46.2 s
+2026-12-19T15:00:10Z chunk 24 ok: pops 1289180 hints 306 stack 243 top 84 segs 2  compute 44.8 s  chunk 45.1 s
+2026-12-19T15:00:12Z chunk 25 ok: pops 1292558 hints 306 stack 159 top 0 segs 2  compute 1.7 s  chunk 1.9 s
+2026-12-19T15:00:51Z chunk 26 ok: pops 1358094 hints 318 stack 188 top 188 segs 1  compute 37.9 s  chunk 38.2 s
+2026-12-19T15:01:23Z chunk 27 ok: pops 1423630 hints 325 stack 179 top 179 segs 1  compute 31.9 s  chunk 32.5 s
+2026-12-19T15:02:09Z chunk 28 ok: pops 1489166 hints 332 stack 114 top 114 segs 1  compute 45.0 s  chunk 45.2 s
+2026-12-19T15:02:43Z chunk 29 ok: pops 1554702 hints 343 stack 112 top 112 segs 1  compute 33.3 s  chunk 33.8 s
+2026-12-19T15:02:58Z chunk 30 ok: pops 1620238 hints 343 stack 86 top 86 segs 1  compute 15.3 s  chunk 15.4 s
+2026-12-19T15:03:42Z chunk 31 ok: pops 1685774 hints 359 stack 327 top 327 segs 1  compute 43.0 s  chunk 43.7 s
+2026-12-19T15:04:29Z chunk 32 ok: pops 1751310 hints 391 stack 453 top 254 segs 2  compute 45.7 s  chunk 46.5 s
+2026-12-19T15:05:12Z chunk 33 ok: pops 1816535 hints 418 stack 199 top 0 segs 2  compute 41.9 s  chunk 42.3 s
+2026-12-19T15:05:56Z chunk 34 ok: pops 1882071 hints 444 stack 213 top 213 segs 1  compute 42.8 s  chunk 43.2 s
+2026-12-19T15:06:41Z checkpoint trun_p1run_34 after chunk 34 (46 s); older checkpoints of this run can be deleted by hand: trun_p1run_5 trun_p1run_9
+2026-12-19T15:07:18Z chunk 35 ok: pops 1947607 hints 451 stack 519 top 519 segs 1  compute 34.7 s  chunk 35.9 s
+2026-12-19T15:07:23Z chunk 36 ok: pops 1953281 hints 451 stack 391 top 0 segs 2  compute 4.0 s  chunk 4.8 s
+2026-12-19T15:07:52Z chunk 37 ok: pops 1992428 hints 479 stack 263 top 0 segs 2  compute 28.8 s  chunk 29.1 s
+2026-12-19T15:08:37Z chunk 38 ok: pops 2057964 hints 543 stack 472 top 337 segs 2  compute 43.5 s  chunk 44.3 s
+2026-12-19T15:09:25Z chunk 39 ok: pops 2123500 hints 647 stack 407 top 63 segs 3  compute 46.7 s  chunk 47.2 s
+2026-12-19T15:10:05Z chunk 40 ok: pops 2178211 hints 691 stack 344 top 0 segs 3  compute 38.5 s  chunk 38.8 s
+2026-12-19T15:10:49Z chunk 41 ok: pops 2243747 hints 752 stack 415 top 280 segs 2  compute 42.5 s  chunk 43.4 s
+2026-12-19T15:11:32Z chunk 42 ok: pops 2309283 hints 787 stack 409 top 122 segs 3  compute 42.8 s  chunk 43.2 s
+2026-12-19T15:12:21Z chunk 43 ok: pops 2374819 hints 861 stack 356 top 69 segs 3  compute 47.6 s  chunk 48.0 s
+2026-12-19T15:12:47Z chunk 44 ok: pops 2412858 hints 873 stack 287 top 0 segs 3  compute 24.7 s  chunk 25.1 s
+2026-12-19T15:13:33Z chunk 45 ok: pops 2478394 hints 879 stack 357 top 222 segs 2  compute 45.1 s  chunk 45.5 s
+2026-12-19T15:14:09Z chunk 46 ok: pops 2543930 hints 897 stack 437 top 302 segs 2  compute 35.5 s  chunk 36.3 s
+2026-12-19T15:14:19Z chunk 47 ok: pops 2556847 hints 910 stack 309 top 0 segs 3  compute 9.2 s  chunk 9.8 s
+2026-12-19T15:15:11Z chunk 48 ok: pops 2622383 hints 1082 stack 391 top 256 segs 2  compute 47.4 s  chunk 49.7 s
+2026-12-19T15:16:01Z chunk 49 ok: pops 2687919 hints 1192 stack 432 top 297 segs 2  compute 46.8 s  chunk 48.5 s
+2026-12-19T15:16:23Z chunk 50 ok: pops 2714380 hints 1249 stack 304 top 0 segs 3  compute 20.9 s  chunk 21.3 s
+2026-12-19T15:17:06Z chunk 51 ok: pops 2779916 hints 1278 stack 295 top 160 segs 2  compute 42.2 s  chunk 42.6 s
+2026-12-19T15:17:49Z chunk 52 ok: pops 2845452 hints 1340 stack 350 top 215 segs 2  compute 41.5 s  chunk 42.6 s
+2026-12-19T15:18:31Z chunk 53 ok: pops 2910988 hints 1419 stack 350 top 215 segs 2  compute 39.8 s  chunk 40.5 s
+2026-12-19T15:19:12Z chunk 54 ok: pops 2976524 hints 1504 stack 272 top 137 segs 2  compute 40.2 s  chunk 40.7 s
+2026-12-19T15:19:43Z chunk 55 ok: pops 3042060 hints 1516 stack 492 top 357 segs 2  compute 29.6 s  chunk 30.5 s
+2026-12-19T15:19:52Z chunk 56 ok: pops 3055955 hints 1516 stack 364 top 0 segs 3  compute 8.4 s  chunk 8.8 s
+2026-12-19T15:20:29Z chunk 57 ok: pops 3121491 hints 1522 stack 307 top 172 segs 2  compute 37.1 s  chunk 37.5 s
+2026-12-19T15:21:05Z chunk 58 ok: pops 3187027 hints 1539 stack 400 top 265 segs 2  compute 34.8 s  chunk 35.4 s
+2026-12-19T15:21:34Z chunk 59 ok: pops 3234337 hints 1586 stack 272 top 0 segs 3  compute 27.5 s  chunk 27.9 s
+2026-12-19T15:22:13Z chunk 60 ok: pops 3299873 hints 1688 stack 302 top 167 segs 2  compute 37.4 s  chunk 38.4 s
+2026-12-19T15:22:59Z checkpoint trun_p1run_60 after chunk 60 (46 s); older checkpoints of this run can be deleted by hand: trun_p1run_5 trun_p1run_9 trun_p1run_34
+2026-12-19T15:23:38Z chunk 61 ok: pops 3365409 hints 1740 stack 269 top 134 segs 2  compute 37.6 s  chunk 38.3 s
+2026-12-19T15:24:12Z chunk 62 ok: pops 3430945 hints 1751 stack 352 top 217 segs 2  compute 33.2 s  chunk 33.8 s
+2026-12-19T15:24:45Z chunk 63 ok: pops 3496481 hints 1761 stack 467 top 332 segs 2  compute 31.0 s  chunk 32.6 s
+2026-12-19T15:24:52Z chunk 64 ok: pops 3506714 hints 1761 stack 339 top 0 segs 3  compute 6.8 s  chunk 7.2 s
+2026-12-19T15:25:30Z chunk 65 ok: pops 3572250 hints 1771 stack 364 top 229 segs 2  compute 36.3 s  chunk 37.0 s
+2026-12-19T15:26:06Z chunk 66 ok: pops 3637786 hints 1782 stack 316 top 181 segs 2  compute 35.9 s  chunk 36.4 s
+2026-12-19T15:26:37Z chunk 67 ok: pops 3703322 hints 1785 stack 269 top 134 segs 2  compute 29.8 s  chunk 30.1 s
+2026-12-19T15:27:15Z chunk 68 ok: pops 3768858 hints 1826 stack 317 top 182 segs 2  compute 37.4 s  chunk 38.1 s
+2026-12-19T15:27:53Z chunk 69 ok: pops 3834394 hints 1854 stack 270 top 135 segs 2  compute 37.4 s  chunk 37.8 s
+2026-12-19T15:28:20Z chunk 70 ok: pops 3899930 hints 1859 stack 422 top 287 segs 2  compute 26.1 s  chunk 26.8 s
+2026-12-19T15:28:32Z chunk 71 ok: pops 3915341 hints 1880 stack 294 top 0 segs 3  compute 10.6 s  chunk 11.2 s
+2026-12-19T15:29:17Z chunk 72 ok: pops 3980877 hints 2077 stack 378 top 243 segs 2  compute 42.0 s  chunk 43.3 s
+2026-12-19T15:30:07Z chunk 73 ok: pops 4046413 hints 2215 stack 324 top 189 segs 2  compute 46.8 s  chunk 48.1 s
+2026-12-19T15:30:53Z chunk 74 ok: pops 4111949 hints 2310 stack 329 top 194 segs 2  compute 43.9 s  chunk 45.1 s
+2026-12-19T15:31:33Z chunk 75 ok: pops 4177485 hints 2361 stack 293 top 158 segs 2  compute 38.4 s  chunk 39.3 s
+2026-12-19T15:32:12Z chunk 76 ok: pops 4243021 hints 2422 stack 390 top 255 segs 2  compute 37.7 s  chunk 38.7 s
+2026-12-19T15:32:52Z chunk 77 ok: pops 4308557 hints 2492 stack 303 top 168 segs 2  compute 38.5 s  chunk 39.3 s
+2026-12-19T15:33:24Z chunk 78 ok: pops 4374093 hints 2517 stack 238 top 103 segs 2  compute 31.6 s  chunk 32.0 s
+2026-12-19T15:34:04Z chunk 79 ok: pops 4439629 hints 2561 stack 314 top 179 segs 2  compute 39.0 s  chunk 39.5 s
+2026-12-19T15:34:37Z chunk 80 ok: pops 4505165 hints 2578 stack 393 top 258 segs 2  compute 31.9 s  chunk 32.8 s
+2026-12-19T15:34:49Z chunk 81 ok: pops 4523476 hints 2601 stack 265 top 0 segs 3  compute 10.9 s  chunk 11.2 s
+2026-12-19T15:35:30Z chunk 82 ok: pops 4589012 hints 2668 stack 287 top 152 segs 2  compute 39.9 s  chunk 40.6 s
+2026-12-19T15:36:09Z chunk 83 ok: pops 4654548 hints 2722 stack 307 top 172 segs 2  compute 37.3 s  chunk 38.0 s
+2026-12-19T15:36:41Z chunk 84 ok: pops 4720084 hints 2726 stack 230 top 95 segs 2  compute 32.3 s  chunk 32.6 s
+2026-12-19T15:37:19Z chunk 85 ok: pops 4785620 hints 2780 stack 237 top 102 segs 2  compute 37.1 s  chunk 37.5 s
+2026-12-19T15:37:55Z chunk 86 ok: pops 4851156 hints 2807 stack 219 top 84 segs 2  compute 35.3 s  chunk 35.5 s
+2026-12-19T15:38:25Z chunk 87 ok: pops 4916692 hints 2823 stack 360 top 225 segs 2  compute 28.8 s  chunk 29.6 s
+2026-12-19T15:39:10Z checkpoint trun_p1run_87 after chunk 87 (45 s); older checkpoints of this run can be deleted by hand: trun_p1run_5 trun_p1run_9 trun_p1run_34 trun_p1run_60
+2026-12-19T15:39:49Z chunk 88 ok: pops 4982228 hints 2862 stack 371 top 236 segs 2  compute 37.0 s  chunk 38.0 s
+2026-12-19T15:40:22Z chunk 89 ok: pops 5047764 hints 2879 stack 247 top 112 segs 2  compute 32.9 s  chunk 33.5 s
+2026-12-19T15:40:53Z chunk 90 ok: pops 5113300 hints 2931 stack 317 top 182 segs 2  compute 28.8 s  chunk 29.5 s
+2026-12-19T15:41:30Z chunk 91 ok: pops 5178836 hints 2991 stack 318 top 183 segs 2  compute 35.8 s  chunk 36.6 s
+2026-12-19T15:42:05Z chunk 92 ok: pops 5244372 hints 3026 stack 377 top 242 segs 2  compute 34.0 s  chunk 34.8 s
+2026-12-19T15:42:35Z chunk 93 ok: pops 5309908 hints 3062 stack 220 top 85 segs 2  compute 29.3 s  chunk 29.7 s
+2026-12-19T15:43:07Z chunk 94 ok: pops 5375444 hints 3077 stack 234 top 99 segs 2  compute 30.8 s  chunk 31.1 s
+2026-12-19T15:43:32Z chunk 95 ok: pops 5440980 hints 3084 stack 239 top 104 segs 2  compute 25.1 s  chunk 25.5 s
+2026-12-19T15:44:05Z chunk 96 ok: pops 5506516 hints 3088 stack 398 top 263 segs 2  compute 31.6 s  chunk 32.2 s
+2026-12-19T15:44:37Z chunk 97 ok: pops 5560851 hints 3091 stack 270 top 0 segs 3  compute 31.3 s  chunk 31.6 s
+2026-12-19T15:45:25Z chunk 98 ok: pops 5626387 hints 3151 stack 326 top 191 segs 2  compute 46.7 s  chunk 47.5 s
+2026-12-19T15:46:02Z chunk 99 ok: pops 5691923 hints 3163 stack 321 top 186 segs 2  compute 36.5 s  chunk 37.0 s
+2026-12-19T15:46:35Z chunk 100 ok: pops 5757459 hints 3165 stack 288 top 153 segs 2  compute 32.3 s  chunk 32.9 s
+2026-12-19T15:47:03Z chunk 101 ok: pops 5822995 hints 3171 stack 369 top 234 segs 2  compute 27.4 s  chunk 27.9 s
+2026-12-19T15:47:30Z chunk 102 ok: pops 5888531 hints 3175 stack 215 top 80 segs 2  compute 26.2 s  chunk 26.7 s
+2026-12-19T15:48:03Z chunk 103 ok: pops 5954067 hints 3178 stack 362 top 227 segs 2  compute 32.2 s  chunk 32.6 s
+2026-12-19T15:48:38Z chunk 104 ok: pops 6019603 hints 3194 stack 293 top 158 segs 2  compute 34.0 s  chunk 34.5 s
+2026-12-19T15:49:08Z chunk 105 ok: pops 6085139 hints 3199 stack 442 top 307 segs 2  compute 28.8 s  chunk 29.7 s
+2026-12-19T15:49:12Z chunk 106 ok: pops 6091073 hints 3201 stack 314 top 0 segs 3  compute 3.7 s  chunk 4.1 s
+2026-12-19T15:49:52Z chunk 107 ok: pops 6156609 hints 3306 stack 307 top 172 segs 2  compute 37.5 s  chunk 38.7 s
+2026-12-19T15:50:25Z chunk 108 ok: pops 6222145 hints 3382 stack 320 top 185 segs 2  compute 31.5 s  chunk 32.4 s
+session at chunk 109 pops 6287681 segments 2
+added 1 rows, last chunk 109
+state 109 6287681 3413
+2026-12-19T15:51:06Z final (chunk 109, pops 6287681, segments 2): theorem bound to rn_thm_p1run
+ 3688.251 # RNT p0
+ 3699.109 # # RNT p1
+ 3699.127 # RNPARTIAL antecedents=1 frontier_graphs=334 hyps=0 axioms=3 conclusion: covered (garch quad_archive) 1 (Seed 1)
+2026-12-19T15:51:10Z frontier after 6287681 pops: 334 graphs in 2 segments -> /project/flyspeck-candle-tame/runs/rn/p1run/frontier_6287681.txt
+2026-12-19T15:51:17Z reference stack after 6287681 pops of the whole run: 334 graphs; the kernel stack is IDENTICAL to its top 334 entries
+-rw------- 1 mptp mptp 699939047 Dec 19 15:52 ckpt_cake_d26a4556-40000-2d6a25c3b88f6c.dmtcp
+state.json: ckpt trun_p1run_end109
+2026-12-19T15:52:04Z checkpoint trun_p1run_end109 (partial theorem after chunk 109 bound to rn_thm_p1run)
+stopped
+2026-12-19T15:52:04Z session stopped

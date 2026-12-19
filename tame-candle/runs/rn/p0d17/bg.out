@@ -1,0 +1,19 @@
+2026-12-19T13:39:55Z loading /project/flyspeck-candle-tame/proof/rn_driver.ml
+2026-12-19T13:39:57Z loading /project/flyspeck-candle-tame/proof/rn_frontier.ml
+2026-12-19T13:39:58Z init: 1929.037 # # # RNINIT p=0 stack=1
+2026-12-19T13:39:58Z session TB at chunk 0, pops 0, segments 1
+2026-12-19T13:41:24Z chunk 1 ok: pops 131072 hints 1 stack 79 top 79 segs 1  compute 86.0 s  chunk 86.1 s
+2026-12-19T13:41:25Z frontier after 131072 pops: 79 graphs in 1 segments -> /project/flyspeck-candle-tame/runs/rn/p0d17/frontier_131072.txt
+2026-12-19T13:41:29Z final (chunk 1, pops 131072, segments 1): theorem bound to rn_thm_p0d17
+ 2017.598 # RNT p0
+ 2020.261 # # RNT p1
+ 2020.275 # RNPARTIAL antecedents=1 hyps=0 axioms=3 conclusion: ALL (covered (garch tri_archive) 0)
+2026-12-19T13:41:29Z session TB at chunk 1, pops 131072, segments 1
+2026-12-19T13:43:22Z chunk 2 ok: pops 262144 hints 142 stack 49 top 49 segs 1  compute 111.1 s  chunk 111.3 s
+2026-12-19T13:45:17Z chunk 3 ok: pops 393216 hints 430 stack 43 top 43 segs 1  compute 112.8 s  chunk 113.1 s
+2026-12-19T13:46:33Z chunk 4 ok: pops 488424 hints 501 stack 0 top 0 segs 1  compute 75.0 s  chunk 75.1 s
+2026-12-19T13:46:33Z the stack is empty after chunk 4: run finished (END chunks=4 pops=488424 hints=501 expanded=312262 stack=0 max_stack=98 max_topseg=98 max_segs=1 early_chunks=1 idle_steps=35864)
+2026-12-19T13:46:34Z final (chunk 4, pops 488424, segments 0): theorem bound to rn_thm_p0d17
+ 2324.982 # RNFINAL |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+RNFINAL |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+

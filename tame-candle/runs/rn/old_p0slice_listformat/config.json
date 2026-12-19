@@ -1,0 +1,18 @@
+{
+ "p": 0,
+ "d": 17,
+ "limit": 0,
+ "m": 0,
+ "hints": "/project/flyspeck-candle-tame/proof/hints0.ml",
+ "base": "trun_base0",
+ "load": [
+  "/project/flyspeck-candle-tame/proof/rn_driver.ml",
+  "/project/flyspeck-candle-tame/proof/rn_frontier.ml",
+  "/project/flyspeck-candle-tame/runs/rn/p0slice/start.ml"
+ ],
+ "table": "/project/flyspeck-candle-tame/runs/rn/p0slice/table.txt",
+ "session": "TB",
+ "first_hint": 1,
+ "first_pops": 131072,
+ "init": "rn_init_stack 0 rn_arch_enc_p0 (!rn_fr);;"
+}

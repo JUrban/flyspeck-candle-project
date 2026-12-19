@@ -1,0 +1,17 @@
+print_endline "SPMARK p3 start";;
+sp_go8 3 15 [] [];;
+print_endline "SPMARK p3 run8 2^15 end";;
+sp_go7 3 15 [] [];;
+print_endline "SPMARK p3 run7 2^15 end";;
+sp_go8 3 15 [] [];;
+print_endline "SPMARK p3 run8 2^15 end";;
+sp_go7 3 15 [] [];;
+print_endline "SPMARK p3 run7 2^15 end";;
+sp_go "run3" `c_run3` 3 15 [] [];;
+print_endline "SPMARK p3 run3 2^15 end";;
+sp_go8 2 15 [] [];;
+print_endline "SPMARK p2 run8 2^15 end";;
+sp_go7 2 15 [] [];;
+print_endline "SPMARK p2 run7 2^15 end";;
+sp_go "run3" `c_run3` 2 15 [] [];;
+print_endline "SPMARK p2 run3 2^15 end";;

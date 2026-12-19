@@ -1,0 +1,4 @@
+2026-12-19T14:08:17Z restoring session TB from checkpoint trun_base1
+2026-12-19T14:08:48Z init: 31.254 # # # RNINIT p=1 stack=1
+2026-12-19T14:08:48Z session TB at chunk 0, pops 0, segments 1
+2026-12-19T14:10:43Z chunk 1 ok: pops 65536 hints 5 stack 418 top 418 segs 1  compute 38.3 s  chunk 54.2 s

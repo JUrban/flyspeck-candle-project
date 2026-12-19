@@ -1,0 +1,5 @@
+slice 0: start after 0 pops (0 hints, stack 1), 1012 chunks, 59707492 pops, 14857 hints, end stack 162
+slice 1: start after 59707492 pops (14857 hints, stack 162), 993 chunks, 59696331 pops, 5745 hints, end stack 317
+slice 2: start after 119403823 pops (20602 hints, stack 317), 997 chunks, 59692773 pops, 5307 hints, end stack 301
+slice 3: start after 179096596 pops (25909 hints, stack 301), 987 chunks, 59649185 pops, 3409 hints, end stack 0
+END pops=238745781 hints=29318 max_stack=748

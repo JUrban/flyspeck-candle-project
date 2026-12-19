@@ -1,0 +1,12 @@
+ 1832.971 # SPMARK run8 2^20 start
+ 1914.499 # TGRUN run8 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+ 1914.503 # SPMARK run8 2^20 end
+ 1915.022 # SPCOVER8 p=0 graphs popped 322945
+ 1915.245 # SPCOVER8 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+ 1915.248 # SPMARK cover8 end
+ 1915.250 # SPMARK run7 2^20 start
+ 1989.699 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+ 1989.703 # SPMARK run7 2^20 end
+ 1989.706 # SPMARK p1 run8 2^18 start
+ 2051.385 # TGRUN run8 p=1 d=18 stack=303 hints_left=43 ok=1 visited=262144
+ 2051.389 # SPMARK p1 run8 2^18 end

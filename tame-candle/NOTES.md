@@ -274,3 +274,11 @@ WHAT IS NOT DONE / CAVEATS
   order), Tri.ML ++ Quad.ML ++ Pent.ML ++ Hex.ML: positions 0-8, 9-1261, 1262-17341, 17342-19714.  So
   tame_archive_lists = APPEND tri (APPEND quad (APPEND pent hex)) for the four per-case lists, and the per-case
   coverage theorems combine through "covered is monotone in the archive list".
+- 13:35 UTC (19 Dec) VERSION CONTROL.  Until now nothing of this directory was in git.  The user expects regular pushes.
+  Local branch claude/nl-v4-fleet-and-tame of /project/flyspeck-candle-project, in its own worktree
+  /project/worktrees/flyspeck-candle-claude-nl-tame (based on the published origin/codex/nl-bounded-group83-v1, so it
+  carries none of the previous worker's 65 unpublished commits): directories nl-fleet-v4/ and tame-candle/ are COPIES
+  of the two work areas (rsync, then `git add <the two directories>`, commit).  First commit 17ebfc0.
+  NOT PUSHED: this session has no GitHub credentials (git push --dry-run: "could not read Username").
+  Not in the commit: ckpt/, live/, runs/, root0, root1, certs/ and results/ (to add when the fleet is done),
+  ref/finals*.txt, compiled binaries, the agents' sp_* and rn_* files (to add when they have finished).

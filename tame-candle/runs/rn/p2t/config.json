@@ -1,0 +1,14 @@
+{
+ "p": 2,
+ "d": 14,
+ "limit": 256,
+ "m": 128,
+ "hints": "/project/flyspeck-candle-tame/proof/hints1.ml",
+ "base": "trun_base2",
+ "load": [],
+ "table": "/project/flyspeck-candle-tame/runs/rn/p2_d14_w256_first12.tab",
+ "session": "TB",
+ "first_hint": 0,
+ "first_pops": 0,
+ "init": "rn_init_seed 2 rn_arch_enc_p0;; rn_sub_on tri_archive;;"
+}

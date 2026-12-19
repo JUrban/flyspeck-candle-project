@@ -1,0 +1,11 @@
+2026-12-19T14:20:59Z loading /project/flyspeck-candle-tame/proof/rn_driver.ml
+2026-12-19T14:21:01Z loading /project/flyspeck-candle-tame/proof/rn_frontier.ml
+2026-12-19T14:21:01Z loading /project/flyspeck-candle-tame/proof/rn_sub.ml
+2026-12-19T14:21:02Z loading /project/flyspeck-candle-tame/runs/rn/p0slice/start.ml
+2026-12-19T14:21:06Z init: 85.823 # # # RNINIT p=0 stack=79
+2026-12-19T14:21:06Z session TB at chunk 0, pops 0, segments 1
+2026-12-19T14:23:08Z chunk 1 ok: pops 131072 hints 141 stack 49 top 49 segs 1  compute 119.0 s  chunk 119.4 s
+2026-12-19T14:23:09Z frontier after 131072 pops: 49 graphs in 1 segments -> /project/flyspeck-candle-tame/runs/rn/p0slice/frontier_131072.txt
+2026-12-19T14:23:10Z reference stack after 262144 pops of the whole run: 49 graphs; the kernel stack is IDENTICAL to its top 49 entries
+2026-12-19T14:23:12Z final (chunk 1, pops 131072, segments 1): theorem bound to rn_thm_p0slice
+

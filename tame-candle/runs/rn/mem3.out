@@ -1,0 +1,201 @@
+   57.683 # val rn_sub_rule = <ref>: thm ref
+   57.691 # val rn_sub_rules_d = <ref>: (int * thm) list ref
+   57.696 # val rn_sub_arch = <ref>: term ref
+   57.701 # val rn_en_fgr = `en_list (en_list numc)`: term
+   57.706 # val rn_sub_cons_clause = |- en_list (en_list (en_list numc)) (x :: xs) =
+   57.706    pairc (en_list (en_list numc) x)
+   57.706    (en_list (en_list (en_list numc)) xs): thm
+   57.710 # val rn_sub_nil_enc = |- en_list (en_list (en_list numc)) [] = numc 0: thm
+   58.299 #                                                                                   ERROR: Type mismatch between (_154 -> _154 -> bool) -> _154 list -> _154 list and _157 list -> _161 at lin
+   58.299 
+   58.299 let rn_sub_on arch_def =
+   58.299 ^^^^^^^^^^^^^^^^^^^^^^^^^
+   58.307 #   RN_SUB_LOADED axioms=3
+   58.310 #   MARK sent-1797690036796074289
+   69.624 #   val rn_sub_inv = <ref>: thm ref
+   69.640 # val rn_sub_gs = <ref>: (term * thm * thm) list ref
+   69.646 # val rn_sub_rule = <ref>: thm ref
+   69.657 # val rn_sub_rules_d = <ref>: (int * thm) list ref
+   69.664 # val rn_sub_arch = <ref>: term ref
+   69.671 # val rn_en_fgr = `en_list (en_list numc)`: term
+   69.678 # val rn_sub_cons_clause = |- en_list (en_list (en_list numc)) (x :: xs) =
+   69.678    pairc (en_list (en_list numc) x)
+   69.678    (en_list (en_list (en_list numc)) xs): thm
+   69.685 # val rn_sub_nil_enc = |- en_list (en_list (en_list numc)) [] = numc 0: thm
+   69.703 # val rn_ins = <fun>: int -> int list -> int list
+   69.710 # val rn_setify = <fun>: int list -> int list
+   69.723 # val rn_index = <fun>: int -> int list -> int
+   70.366 #                                                                                   val rn_sub_on = <fun>: thm -> unit
+   70.376 #   RN_SUB_LOADED axioms=3
+   70.381 #   MARK sent-1797690049140815824
+   79.311 # RNSTATE k=0 pops=0 segs=0
+   79.316 #   MARK sent-1797690058824453324
+   79.561 #     val rn_runfn = <ref>: (term * term * thm * thm) ref
+   79.571 #   val rn_mk_nlist = <fun>: int list -> term
+   79.580 # val rn_enc_conv = <fun>: term -> thm
+   79.596 # val rn_suc_thm = <fun>: int -> thm
+   79.698 #                         val rn_seed_thm = <fun>: int -> thm
+   79.747 #         val rn_sizes_thm = <fun>: int -> thm
+   79.759 # val rn_le3 = <fun>: int -> thm
+   79.776 #     val rn_segs = <ref>: (term * thm * int * thm list) list ref
+   79.781 # val rn_done = <ref>: thm ref
+   79.789 # val RN_TAUT_TRANS = |- (a ==> b) ==> (b ==> q) ==> a ==> q: thm
+   79.797 # val RN_TAUT_REST = |- (a <=> b /\ c) ==> (a ==> q) ==> b ==> c ==> q: thm
+   79.804 # val RN_TAUT_ID = |- a ==> a: thm
+   79.809 # val rn_goal_eq = <ref>: thm ref
+   79.815 # val rn_rule = <ref>: thm ref
+   79.826 # val rn_rules_d = <ref>: (int * thm) list ref
+   79.832 # val rn_cnt = <ref>: term ref
+   79.837 # val rn_k = <ref>: int ref
+   79.842 # val rn_p = <ref>: int ref
+   79.848 # val rn_covtm = <ref>: term ref
+   79.853 # val rn_limit = <ref>: int ref
+   79.857 # val rn_m = <ref>: int ref
+   79.862 # val rn_share = <ref>: bool ref
+   79.869 # val rn_tt = `\g. true`: term
+   79.880 #   val rn_len = <fun>: term -> int
+   79.886 # val rn_numstr = <fun>: term -> string
+   79.902 #     val rn_numcs = [`numc 0`; `numc 1`; `numc 2`; `numc 3`; `numc 4`; `numc 5`; `numc 6`; `numc 7`; `numc 8`; `numc 9`; `numc 10`; `numc 11`; `numc 12`; `numc 13`; `numc 14`; `numc 15`; `n
+   79.926 # val rn_bits = <fun>: term -> int
+   79.945 #     val rn_leaf = <fun>: term -> term
+   79.952 #   val rn_pairc = `pairc`: term
+   79.978 #         val rn_shared = <fun>: term -> term
+   79.996 #         val rn_gen_rule = <fun>: unit -> thm
+   80.182 #                                       val rn_init = <fun>: int -> thm -> thm -> unit
+   80.206 #           val rn_init_seed = <fun>: int -> thm -> unit
+   80.241 #             val rn_rule_for = <fun>: int -> thm
+   80.257 #       val rn_split_thms = <ref>: (int * (term list * thm)) list ref
+   80.346 #                     val rn_split_thm = <fun>: int -> term list * thm
+   80.443 #                         val rn_split = <fun>: int -> unit
+   80.450 #       val rn_submode = <ref>: bool ref
+   80.464 # val rn_sub_prepare = <ref>: (int -> (int * int list) list -> thm * thm * (int * int list) list) ref
+   81.545 #                                                                                                           val rn_chunk = <fun>: int -> (int * int list) list -> unit
+   81.552 #     val rn_is_pair = <fun>: term -> bool
+   81.565 #     val rn_dec_list = <fun>: (term -> term) -> type -> term -> term
+   81.569 # val rn_dec_num = <fun>: term -> term
+   81.578 # val rn_dec_bool = <fun>: term -> term
+   81.586 # val rn_dec_face = <fun>: term -> term
+   81.591 # val rn_dec_faces = <fun>: term -> term
+   81.608 #         val rn_dec_graph = <fun>: term -> term
+   81.613 # val rn_dec_stack = <fun>: term -> term
+   81.624 #             val rn_final = <fun>: unit -> thm
+   81.669 #                                       val rn_partial = <fun>: unit -> thm
+   81.678 #   val rn_seed_form = <fun>: thm -> thm
+   81.688 #           val rn_partial_seed = <fun>: unit -> thm
+   81.703 #       val rn_append_conv = <fun>: term -> thm
+   81.757 #                                   val rn_partial_whole = <fun>: thm -> thm
+   81.759 #   RN_DRIVER_LOADED
+   81.761 #   MARK sent-1797690059066205955
+   81.899 #   val rn_join = <fun>: string list -> string
+   81.930 # val rn_els = <fun>: term -> term list
+   81.941 # val rn_s_num = <fun>: term -> string
+   81.948 # val rn_s_list = <fun>: (term -> string) -> term -> string
+   81.964 # val rn_s_face = <fun>: term -> string
+   81.983 #         val rn_s_graph = <fun>: term -> string
+   82.011 #               val rn_print_frontier = <fun>: unit -> unit
+   82.022 #   val rn_mk_face = <fun>: int list * bool -> term
+   82.029 # val rn_mk_faces = <fun>: (int list * bool) list -> term
+   82.042 #     val rn_mk_graph = <fun>: (int list * bool) list * int * (int list * bool) list list * int list -> term
+   82.059 # val rn_fr = <ref>: ((int list * bool) list * int * (int list * bool) list list * int list) list ref
+   82.073 #       val rn_init_stack = <fun>: int -> thm -> ((int list * bool) list * int * (int list * bool) list list * int list) list -> unit
+   82.080 #   val rn_digits = [("0", 0); ("1", 1); ("2", 2); ("3", 3); ("4", 4); ("5", 5); ("6", 6); ("7", 7); ("8", 8); ("9", 9); ("a", 10); ("b", 11); ("c", 12); ("d", 13); ("e", 14); ("f", 15); ("g
+   82.084 # val rn_dig = <fun>: string -> int
+   82.101 #       val rn_p_nums = <fun>: string list -> int list -> int list * string * string list
+   82.117 #     val rn_p_faces = <fun>: string list -> (int list * bool) list -> (int list * bool) list * string list
+   82.129 #     val rn_p_fls = <fun>: string list -> (int list * bool) list list -> (int list * bool) list list * string list
+   82.144 #         val rn_p_graph = <fun>: string -> (int list * bool) list * int * (int list * bool) list list * int list
+   82.150 # val rn_frs = <ref>: string list ref
+   82.156 # val rn_init_strs = <fun>: int -> thm -> unit
+   82.161 #   val rn_arch_strs = <ref>: string list ref
+   82.171 #       val rn_p_graphs = <fun>: string list -> int list list list -> int list list list
+   82.180 # val rn_arch_of_strs = <fun>: unit -> int list list list
+   82.186 # val rn_mk_fgr = <fun>: int list list -> term
+   82.207 #       val rn_def_arch = <fun>: string -> int list list list -> thm
+   82.209 # RN_FRONTIER_LOADED
+   82.211 #   MARK sent-1797690061419233539
+   82.491 #                                                                 val RN_STEP2_SUB = |- forall p st arch big.
+   82.491        p <= 3 /\ (forall y. MEM y arch ==> MEM y big)
+   82.491        ==> inv3 p big st
+   82.491            (x_step2 st (upt 3 (SUC (maxGon p))) arch): thm
+   82.511 #           val RN_RUN2_SUB = |- forall p arch big.
+   82.511        p <= 3 /\ (forall y. MEM y arch ==> MEM y big)
+   82.511        ==> (forall fuel st.
+   82.511                 inv3 p big st
+   82.511                 (x_run2 fuel st (upt 3 (SUC (maxGon p)))
+   82.511                 arch)): thm
+   82.666 #                                               val RN_CHUNK_SUB_GEN = |- forall crun xrun.
+   82.666        (forall fuel st szs arch.
+   82.666             crun (en_list numc fuel)
+   82.666             (en_prod (en_list rn_eng)
+   82.666              (en_prod
+   82.666               (en_list (en_prod numc (en_list numc)))
+   82.666              (en_prod en_bool numc)) st) (en_list numc szs)
+   82.666             (en_list (en_list (en_list numc)) arch) =
+   82.666             en_prod (en_list rn_eng)
+   82.666             (en_prod (en_list (en_prod numc (en_list numc)))
+   82.666             (en_prod en_bool numc))
+   82.666             (xrun fuel st szs arch)) /\
+   82.666        (forall p arch big.
+   82.666             p <= 3 /\ (forall y. MEM y arch ==> MEM y big)
+   82.666             ==> (forall fuel st.
+   82.666                      inv3 p big st
+   82.666                      (xrun fuel st (upt 3 (SUC (maxGon p)))
+   82.666                      arch)))
+   82.666        ==> (forall p fuel hs arch big W c W' h' c'.
+   82.666                 p <= 3
+   82.666                 ==> (forall y. MEM y arch ==> MEM y big)
+   82.666                 ==> cvall (\g. true) W
+   82.667                 ==> crun (en_list numc fuel)
+   82.667                     (pairc W
+   82.667                     (pairc
+   82.667                      (en_list (en_prod numc (en_list numc))
+   82.667                      hs) (pairc (numc 1) (numc c))))
+   82.667                     (en_list numc (upt 3 (SUC (maxGon p))))
+   82.667                     (en_list (en_list (en_list numc))
+   82.667                     arch) =
+   82.667                     pairc W' (pairc h' (pairc (numc 1) c'))
+   82.667                 ==> cvall (\g. true) W' /\
+   82.667                     (cvall (covered (garch big) p) W'
+   82.667                      ==> cvall (covered (garch big) p) W)): thm
+   82.675 #         val RN_SUB_NIL = |- forall big y. MEM y [] ==> MEM y big: thm
+   82.687 #     val RN_SUB_CONS = |- forall big g t.
+   82.687        MEM g big /\ (forall y. MEM y t ==> MEM y big)
+   82.687        ==> (forall y. MEM y (g :: t) ==> MEM y big): thm
+   82.700 #         val RN_SUB_PEEL = |- forall big h t.
+   82.700        (forall y. MEM y (h :: t) ==> MEM y big)
+   82.700        ==> MEM h big /\ (forall y. MEM y t ==> MEM y big): thm
+   82.705 #       Warning: Benign redefinition
+   82.705 val rn_subl = |- forall a b.
+   82.705        rn_subl a b <=> (forall y. MEM y a ==> MEM y b): thm
+   82.713 #     val RN_SUBL_NIL = |- forall b. rn_subl [] b: thm
+   82.723 #     val RN_SUBL_CONS = |- forall b g t.
+   82.723        MEM g b ==> rn_subl t b ==> rn_subl (g :: t) b: thm
+   82.745 #         val RN_SUBL_PEEL = |- forall b h t.
+   82.745        rn_subl (h :: t) b ==> MEM h b /\ rn_subl t b: thm
+   82.753 #     val RN_SUBL_EQ = |- forall a b. a = b ==> rn_subl b a: thm
+   82.756 #     val rn_sub_inv = <ref>: thm ref
+   82.767 # val rn_sub_gs = <ref>: (term * thm * thm) list ref
+   82.771 # val rn_sub_rule = <ref>: thm ref
+   82.779 # val rn_sub_rules_d = <ref>: (int * thm) list ref
+   82.783 # val rn_sub_arch = <ref>: term ref
+   82.788 # val rn_en_fgr = `en_list (en_list numc)`: term
+   82.793 # val rn_sub_cons_clause = |- en_list (en_list (en_list numc)) (x :: xs) =
+   82.793    pairc (en_list (en_list numc) x)
+   82.793    (en_list (en_list (en_list numc)) xs): thm
+   82.798 # val rn_sub_nil_enc = |- en_list (en_list (en_list numc)) [] = numc 0: thm
+   82.810 # val rn_ins = <fun>: int -> int list -> int list
+   82.815 # val rn_setify = <fun>: int list -> int list
+   82.823 # val rn_index = <fun>: int -> int list -> int
+   83.219 #                                                                                   val rn_sub_on = <fun>: thm -> unit
+   83.224 #   RN_SUB_LOADED axioms=3
+   83.226 #   MARK sent-1797690061885785062
+   84.201 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # RNMARK frontier part 79
+   84.203 #   MARK sent-1797690062981266763
+   85.823 # # # RNINIT p=0 stack=79
+   86.467 RNSUB on: 9 archive graphs
+   86.473 #   MARK sent-1797690063869667924
+   86.708 # RNSTATE k=0 pops=0 segs=1
+   86.715 #   MARK sent-1797690066218582284
+   89.702 # RNT s
+   90.003 RNT a k=1
+### STILL RUNNING after 200s (tag 1797689959842333331)

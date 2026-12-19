@@ -1,0 +1,20 @@
+ 1797.063 # # SPSAMPLE7 288
+ 1797.178 # SPB7 start base (nonfinals, minface)
+   0.85 s   1798.027 SPB7 end base (nonfinals, minface) reps 600 = numc 0
+ 1798.081 SPB7 start exr
+   6.84 s   1804.916 SPB7 end exr reps 600 = numc 2381576400
+ 1804.945 SPB7 start children7
+  27.86 s   1832.808 SPB7 end children7 reps 300 = numc 225600
+ 1832.870 SPB7 start patterns: count + duplicate-edge test
+  12.06 s   1844.929 SPB7 end patterns: count + duplicate-edge test reps 600 = numc 508800
+ 1844.958 SPB7 start patterns + subdivface4
+  17.95 s   1862.913 SPB7 end patterns + subdivface4 reps 300 = numc 3345600
+ 1862.945 SPB7 start step7
+  21.19 s   1884.134 SPB7 end step7 reps 300 = numc 86400
+ 1884.190 SPB7 start shapeok4
+   4.42 s   1888.609 SPB7 end shapeok4 reps 600 = numc 171600
+ 1888.637 SPB7 start certlb5 + exr
+   7.97 s   1896.605 SPB7 end certlb5 + exr reps 300 = numc 1190788200
+ 1896.668 SPB7 start base (nonfinals, minface)
+   0.93 s   1897.601 SPB7 end base (nonfinals, minface) reps 600 = numc 0
+ 1897.617 # # SPB7 done

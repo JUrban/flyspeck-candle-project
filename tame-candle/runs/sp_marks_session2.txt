@@ -1,0 +1,151 @@
+   28.240 MARK live-ready-TA
+   28.244 # SPMARK p1 start
+   28.254 # SPMARK p1 run5 2^15 end
+   28.263 # SPMARK p1 run3 2^15 end
+   28.269 # MARK live-ready-TA
+   28.272 # MARK live-ready-TA
+   28.275 # MARK live-ready-TA
+   28.278 # MARK live-ready-TA
+   28.281 # MARK live-ready-TA
+   28.284 # MARK live-ready-TA
+   28.287 # MARK live-ready-TA
+   28.290 # MARK live-ready-TA
+   28.293 # MARK live-ready-TA
+   28.296 # MARK live-ready-TA
+   28.299 # MARK live-ready-TA
+   28.302 # MARK live-ready-TA
+   28.305 # MARK live-ready-TA
+   28.308 # MARK live-ready-TA
+   28.311 # MARK live-ready-TA
+   28.314 # MARK live-ready-TA
+   28.317 # MARK live-ready-TA
+   28.320 # MARK live-ready-TA
+   28.323 # MARK live-ready-TA
+   28.326 # MARK live-ready-TA
+   28.328 # MARK live-ready-TA
+   28.332 # MARK live-ready-TA
+   28.335 # MARK live-ready-TA
+   28.338 # MARK live-ready-TA
+   28.341 # MARK live-ready-TA
+   28.344 # MARK live-ready-TA
+   28.347 # MARK live-ready-TA
+   28.350 # MARK live-ready-TA
+   41.254 # SP_FINAL_LOADED
+   46.079 #   SP_TAME5_LOADED
+   46.541 #   SP_LAYB16_LOADED axioms=3
+   65.641 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # SPHINTS 
+   69.868 # SPMARK p1 start
+   79.709 # TGRUN run5 p=1 d=15 stack=442 hints_left=120 ok=1 visited=32768
+   79.713 # SPMARK p1 run5 2^15 end
+   93.811 # TGRUN run3 p=1 d=15 stack=439 hints_left=120 ok=1 visited=32768
+   93.815 # SPMARK p1 run3 2^15 end
+  104.872 # TGRUN run4 p=1 d=15 stack=442 hints_left=120 ok=1 visited=32768
+  104.876 # SPMARK p1 run4 2^15 end
+  413.121 # SPMARK run5 2^20 start
+  524.273 # TGRUN run5 p=0 d=20 stack=0 hints_left=0 ok=1 visited=406245
+  524.278 # SPMARK run5 2^20 end
+  524.951 # SPCOVER p=0 graphs popped 406245
+  524.965 # SPCOVER5 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  524.967 # SPMARK cover5 end
+  595.652 #   SP_TAME6_LOADED
+  596.369 #   SP_LAYB17_LOADED axioms=3
+  623.622 # SP_FINAL6_LOADED
+  623.822 # SPMARK start
+  625.611 # TGRUN run6 p=0 d=12 stack=65 hints_left=501 ok=1 visited=4096
+  625.614 # SPMARK run6 2^12 end
+  640.602 # TGRUN run6 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+  640.605 # SPMARK run6 2^16 end
+  648.760 # SPMARK run6 2^20 start
+  738.753 # TGRUN run6 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  738.757 # SPMARK run6 2^20 end
+  739.436 # SPCOVER6 p=0 graphs popped 322945
+  739.451 # SPCOVER6 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  739.454 # SPMARK cover6 end
+  867.955 # SPMARK p1 start
+  879.805 # TGRUN run6 p=1 d=15 stack=394 hints_left=120 ok=1 visited=32768
+  879.809 # SPMARK p1 run6 2^15 end
+  915.969 # TGRUN run6 p=1 d=17 stack=605 hints_left=106 ok=1 visited=131072
+  915.973 # SPMARK p1 run6 2^17 end
+ 1091.655 #   SP_TAME7_LOADED
+ 1092.901 #   SP_LAYB18_LOADED axioms=3
+ 1093.261 # SP_FINAL7_LOADED
+ 1101.326 # SPMARK start
+ 1102.935 # TGRUN run7 p=0 d=12 stack=65 hints_left=501 ok=1 visited=4096
+ 1102.938 # SPMARK run7 2^12 end
+ 1117.665 # TGRUN run7 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+ 1117.668 # SPMARK run7 2^16 end
+ 1133.364 # TGRUN run6 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+ 1133.369 # SPMARK run6 2^16 end
+ 1141.304 # TGRUN run7 p=1 d=15 stack=394 hints_left=120 ok=1 visited=32768
+ 1141.307 # SPMARK p1 run7 2^15 end
+ 1170.291 # TGRUN run7 p=1 d=17 stack=605 hints_left=106 ok=1 visited=131072
+ 1170.295 # SPMARK p1 run7 2^17 end
+ 1268.921 # SPMARK run7 2^20 start
+ 1346.996 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+ 1347.000 # SPMARK run7 2^20 end
+ 1347.490 # SPCOVER7 p=0 graphs popped 322945
+ 1347.505 # SPCOVER7 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+ 1347.507 # SPMARK cover7 end
+ 1347.509 # SPMARK p1 run3 2^17 start
+ 1397.717 # TGRUN run3 p=1 d=17 stack=328 hints_left=109 ok=1 visited=131072
+ 1397.721 # SPMARK p1 run3 2^17 end
+ 1541.024 #   SP_TAME8_LOADED
+ 1541.743 #   SP_LAYB19_LOADED axioms=3
+ 1549.021 # SP_FINAL8_LOADED
+ 1549.244 # SPMARK start
+ 1565.651 # TGRUN run8 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+ 1565.655 # SPMARK run8 2^16 end
+ 1580.574 # TGRUN run7 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+ 1580.578 # SPMARK run7 2^16 end
+ 1589.398 # TGRUN run8 p=1 d=15 stack=394 hints_left=120 ok=1 visited=32768
+ 1589.401 # SPMARK p1 run8 2^15 end
+ 1624.020 # TGRUN run8 p=1 d=17 stack=605 hints_left=106 ok=1 visited=131072
+ 1624.026 # SPMARK p1 run8 2^17 end
+ 1660.082 # TGRUN run7 p=1 d=17 stack=605 hints_left=106 ok=1 visited=131072
+ 1660.086 # SPMARK p1 run7 2^17 end
+ 1679.150 # SPMARK start
+ 1695.025 # TGRUN run7 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+ 1695.028 # SPMARK run7 2^16 end
+ 1708.731 # TGRUN run8 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+ 1708.737 # SPMARK run8 2^16 end
+ 1725.812 # TGRUN run7 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+ 1725.816 # SPMARK run7 2^16 end
+ 1740.035 # TGRUN run8 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+ 1740.039 # SPMARK run8 2^16 end
+ 1755.276 # TGRUN run7 p=1 d=16 stack=427 hints_left=111 ok=1 visited=65536
+ 1755.280 # SPMARK p1 run7 2^16 end
+ 1771.097 # TGRUN run8 p=1 d=16 stack=427 hints_left=111 ok=1 visited=65536
+ 1771.100 # SPMARK p1 run8 2^16 end
+ 1786.757 # TGRUN run7 p=1 d=16 stack=427 hints_left=111 ok=1 visited=65536
+ 1786.760 # SPMARK p1 run7 2^16 end
+ 1801.866 # TGRUN run8 p=1 d=16 stack=427 hints_left=111 ok=1 visited=65536
+ 1801.870 # SPMARK p1 run8 2^16 end
+ 1832.971 # SPMARK run8 2^20 start
+ 1914.499 # TGRUN run8 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+ 1914.503 # SPMARK run8 2^20 end
+ 1915.022 # SPCOVER8 p=0 graphs popped 322945
+ 1915.245 # SPCOVER8 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+ 1915.248 # SPMARK cover8 end
+ 1915.250 # SPMARK run7 2^20 start
+ 1989.699 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+ 1989.703 # SPMARK run7 2^20 end
+ 1989.706 # SPMARK p1 run8 2^18 start
+ 2051.385 # TGRUN run8 p=1 d=18 stack=303 hints_left=43 ok=1 visited=262144
+ 2051.389 # SPMARK p1 run8 2^18 end
+ 2166.797 # SPMARK p3 start
+ 2174.206 # TGRUN run8 p=3 d=15 stack=1154 hints_left=0 ok=1 visited=32768
+ 2174.211 # SPMARK p3 run8 2^15 end
+ 2183.293 # TGRUN run7 p=3 d=15 stack=1154 hints_left=0 ok=1 visited=32768
+ 2183.297 # SPMARK p3 run7 2^15 end
+ 2190.778 # TGRUN run8 p=3 d=15 stack=1154 hints_left=0 ok=1 visited=32768
+ 2190.782 # SPMARK p3 run8 2^15 end
+ 2198.471 # TGRUN run7 p=3 d=15 stack=1154 hints_left=0 ok=1 visited=32768
+ 2198.474 # SPMARK p3 run7 2^15 end
+ 2212.005 # TGRUN run3 p=3 d=15 stack=1789 hints_left=0 ok=1 visited=32768
+ 2212.009 # SPMARK p3 run3 2^15 end
+ 2219.164 # TGRUN run8 p=2 d=15 stack=628 hints_left=0 ok=0 visited=30380
+ 2219.169 # SPMARK p2 run8 2^15 end
+ 2225.915 # TGRUN run7 p=2 d=15 stack=628 hints_left=0 ok=0 visited=30380
+ 2225.917 # SPMARK p2 run7 2^15 end
+ 2236.874 # TGRUN run3 p=2 d=15 stack=696 hints_left=0 ok=1 visited=32768
+ 2236.877 # SPMARK p2 run3 2^15 end

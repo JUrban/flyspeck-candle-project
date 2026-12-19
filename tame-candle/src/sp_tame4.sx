@@ -1,0 +1,175 @@
+; Typed executable specification, part E (speed work, 19 Dec): a faster worklist step x_step4 / x_run4.
+;   1. subdiv4: splitFace is computed once per split (x_subdiv evaluates it twice under call-by-value);
+;      splitface4 does not copy the per-vertex lists and heights when no vertex is added, and replaces + appends
+;      in the face list in one pass.                                         [proved equal: X_SPLITFACE4, X_SUBDIV4]
+;   2. genpoly4: a child with more than 15 vertices is not generated: its vertex count is read off the pattern.
+;                                                                            [proved: CNTVF, X_GENPOLY4 (a FILTER)]
+;   3. cheapbad: the two degree tests in one pass, the face counts only for vertices of degree >= 6.
+;                                                                            [proved: CHEAPBAD (implication)]
+;   4. choose4: the vertex set of the certificate by a faster search (neighbours kept in the table, the table
+;      filtered instead of a deletion list, one recursive call for an isolated entry).  NOT proved equal to
+;      x_choose and it need not be: the certificate check is sound for every vertex set (PRUNE_VS, KEPT_COVER_VS).
+;   5. certlb4: certificate check and bound with the relevant faces computed once.        [proved equal: X_CERTLB4]
+;   6. the nonfinal faces and the minimal face are computed once per step; minface4 / minvert4 bind the recursive
+;      call (x_minface / x_minvert evaluate it twice).                       [proved equal]
+;   7. kept4: the face conditions of the size test are evaluated only when a size would be skipped.  [X_KEPT4]
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(type tab (L (P N (P N (L N)))))
+
+; ---- 1. subdivision ----
+(rec replsnoc ((l faces) (x face) (y face) (z face)) faces (cons z (nil face)) (h t)
+  (if (= h x) (cons y (appf t (cons z (nil face)))) (cons h (replsnoc t x y z))))
+(def splitface4 ((g graph) (ram1 N) (ram2 N) (old face) (ws (L N))) (P face graph)
+  (let ((fs (fst g)) (n (fst (snd g))) (fls (fst (snd (snd g)))) (hs (snd (snd (snd g))))
+        (vs (fst old))
+        (vs1 (between vs ram1 ram2))
+        (vs2 (between vs ram2 ram1))
+        (f1 (pair (revapp ws (cons ram1 (appn vs1 (cons ram2 (nil N))))) false))
+        (f2 (pair (cons ram2 (appn vs2 (cons ram1 ws))) false))
+        (fls1 (mapat vs1 fls old (cons f1 (nil face))))
+        (fls2 (mapat vs2 fls1 old (cons f2 (nil face))))
+        (fls3 (mapat (cons ram1 (nil N)) fls2 old (cons f2 (cons f1 (nil face)))))
+        (fls4 (mapat (cons ram2 (nil N)) fls3 old (cons f1 (cons f2 (nil face))))))
+    (if (isniln ws)
+        (pair f2 (pair (replsnoc fs old f2 f1) (pair n (pair fls4 hs))))
+        (pair f2 (pair (replsnoc fs old f2 f1)
+              (pair (+ n (lenn ws))
+                    (pair (appc fls4 (mapconst ws (cons f1 (cons f2 (nil face)))))
+                          (appn hs (hnew ws 0 (nthn hs ram1) (nthn hs ram2) (lenn ws))))))))))
+(rec subdiv4 ((vos (L (O N))) (g graph) (f face) (u N) (ws (L N))) graph
+  (mkfinal f g)
+  (h t)
+  (if (isnone h)
+      (subdiv4 t g f u (appn ws (cons (+ (fst (snd g)) (lenn ws)) (nil N))))
+      (if (and (= (nextv f u) (getv h)) (isniln ws))
+          (subdiv4 t g f (getv h) (nil N))
+          (let ((sp (splitface4 g u (getv h) f ws)))
+            (subdiv4 t (snd sp) (fst sp) (getv h) (nil N))))))
+(rec subdivface4 ((vos (L (O N))) (g graph) (f face)) graph g (h t) (subdiv4 t g f (getv h) (nil N)))
+
+; ---- 2. the number of vertices of subdiv vos g f u ws: c = countVertices g, k = LENGTH ws ----
+(rec cntv ((vos (L (O N))) (c N) (k N)) N c (h t)
+  (if (isnone h) (cntv t c (+ k 1)) (cntv t (+ c k) 0)))
+(rec cntvf ((vos (L (O N))) (c N)) N c (h t) (cntv t c 0))
+(rec genpoly4 ((en (L (L N))) (g graph) (f face) (orb (L N))) (L graph) (nil graph) (h t)
+  (let ((vos (ivl h orb)))
+    (if (or (< 15 (cntvf vos (fst (snd g)))) (cue h g f orb)) (genpoly4 t g f orb)
+        (cons (subdivface4 vos g f) (genpoly4 t g f orb)))))
+(rec gensizes4 ((szs (L N)) (g graph) (f face) (orb (L N)) (master (L N)) (lst N)) (L graph) (nil graph) (h t)
+  (appg (genpoly4 (enum h master lst) g f orb) (gensizes4 t g f orb master lst)))
+
+; ---- 6. minimal face and vertex with the recursive call bound once ----
+(rec minface4 ((l faces) (d face)) face d (h t)
+  (if (isnilf t) h (let ((m (minface4 t d))) (if (<= (lenn (fst h)) (lenn (fst m))) h m))))
+(rec minvert4 ((l (L N)) (hs (L N)) (d N)) N d (h t)
+  (if (isniln t) h (let ((m (minvert4 t hs d))) (if (<= (nthn hs h) (nthn hs m)) h m))))
+; the children for the minimal face f (computed by the caller)
+(def children4 ((g graph) (szs (L N)) (f face)) (L graph)
+  (let ((vs (fst f))
+        (v (minvert4 vs (snd (snd (snd g))) 0)))
+    (gensizes4 szs g f (orbit vs f v) (iotal (cons 0 (tln (tln vs))) 0) (- (lenn vs) 1))))
+(def shapeok4 ((g graph) (szs (L N)) (vs (L N))) B
+  (and (not (isniln vs))
+  (and (allbelow vs (lenn (snd (snd (snd g)))))
+  (and (allbelow vs (lenc (fst (snd (snd g)))))
+  (and (allnonempty (fst (snd (snd g))))
+       (enoks szs (iotal (cons 0 (tln (tln vs))) 0) (- (lenn vs) 1) (lenn vs)))))))
+
+; ---- 3. the degree tests (tame11b, tame12o) in one pass ----
+(def vbad ((fa faces)) B
+  (let ((d (lenf fa)))
+    (or (and (< 6 d) (or (< 7 d) (not (= (cnt5 fa) 0))))
+        (and (= d 6) (and (allfinal fa) (and (not (= (cnt5 fa) 0))
+             (not (and (= (cnt3 fa) 5) (and (= (cnt4 fa) 0) (= (cnt5 fa) 1))))))))))
+(rec cheapbad ((fls (L faces)) (v N) (n N)) B false (h t)
+  (or (and (< v n) (vbad h)) (cheapbad t (+ v 1) n)))
+
+; ---- 4. the vertex set of the certificate (any choice is sound; this one computes the set of x_choose) ----
+(rec cnts ((fa faces)) (P N (P N N)) (pair 0 (pair 0 0)) (h t)
+  (let ((r (cnts t)) (k (lenn (fst h))))
+    (if (= k 3) (pair (+ 1 (fst r)) (snd r))
+    (if (= k 4) (pair (fst r) (pair (+ 1 (fst (snd r))) (snd (snd r))))
+    (if (<= 5 k) (pair (fst r) (pair (fst (snd r)) (+ 1 (snd (snd r))))) r)))))
+(def sqv4 ((p N) (q N)) N
+  (if (< p 4)
+      (if (< p 2)
+          (if (= p 0) (if (= q 3) 6177 (if (= q 4) 9696 15410))
+                      (if (= q 2) 6557 (if (= q 3) 6176 15410)))
+          (if (= p 2) (if (= q 1) 7967 (if (= q 2) 4116 (if (= q 3) 12846 15410)))
+                      (if (= q 1) 3106 (if (= q 2) 8165 15410))))
+      (if (< p 6)
+          (if (= p 4) (if (= q 0) 3466 (if (= q 1) 3655 15410))
+                      (if (= q 0) 395 (if (= q 1) 11354 15410)))
+          (if (= p 6) (if (= q 0) 6854 15410)
+                      (if (and (= p 7) (= q 0)) 14493 15410)))))
+(def exat4 ((t N) (q N) (e N)) N
+  (if (= e 0) (if (< 7 (+ t q)) 15410 (- (sqv4 t q) (* q 2058)))
+      (if (and (= t 5) (and (= q 0) (= e 1))) 6295 0)))
+(def exatv4 ((fa faces)) N
+  (if (allfinal fa) (let ((c (cnts fa))) (exat4 (fst c) (fst (snd c)) (snd (snd c)))) 0))
+(rec extab4 ((fls (L faces)) (v N)) tab (nil (P N (P N (L N)))) (h t)
+  (let ((x (exatv4 h)))
+    (if (< 0 x) (cons (pair v (pair x (around h v))) (extab4 t (+ v 1))) (extab4 t (+ v 1)))))
+(rec tabdel ((ps tab) (nb (L N))) tab (nil (P N (P N (L N)))) (h t)
+  (if (memn nb (fst h)) (tabdel t nb) (cons h (tabdel t nb))))
+(rec hdt ((l tab)) (P N (P N (L N))) (pair 0 (pair 0 (nil N))) (h t) h)
+(rec tlt ((l tab)) tab (nil (P N (P N (L N)))) (h t) t)
+(rec isnilt ((l tab)) B true (h t) false)
+(rec lent ((l tab)) N 0 (h t) (+ 1 (lent t)))
+; fuel = the table (one element per level); rest = the entries not yet decided and not deleted
+(rec exr ((fuel tab) (rest tab)) (P N (L N)) (pair 0 (nil N)) (h t)
+  (if (isnilt rest) (pair 0 (nil N))
+      (let ((e (hdt rest)) (r (tlt rest)) (a (exr t r)) (r2 (tabdel r (snd (snd e)))))
+        (if (= (lent r2) (lent r))
+            (pair (+ (fst (snd e)) (fst a)) (cons (fst e) (snd a)))
+            (let ((b (exr t r2)))
+              (if (< (fst a) (+ (fst (snd e)) (fst b)))
+                  (pair (+ (fst (snd e)) (fst b)) (cons (fst e) (snd b)))
+                  a))))))
+(def choose4 ((g graph)) (L N) (let ((tb (extab4 (fst (snd (snd g))) 0))) (snd (exr tb tb))))
+
+; ---- 5. certificate check and bound together ----
+(def certlb4 ((g graph) (vs (L N))) (P B N)
+  (let ((fls (fst (snd (snd g)))) (rf (relfaces vs fls)))
+    (pair (and (allvok vs fls (fst (snd g))) (and (uniqf rf) (allmemf rf (fst g))))
+          (+ (sumbound vs fls) (restsum (fst g) rf)))))
+
+; ---- 7. the kept sizes; keptv is x_kept with the vertex set as a parameter ----
+(def keptv ((g graph) (szs (L N)) (vs (L N))) (L N)
+  (let ((fv (fst (minface (nonfinals (fst g)) (pair (nil N) false)))))
+    (if (and (certb g vs) (and (uniqn fv) (and (allbelow fv (fst (snd g))) (and (<= 3 (lenn fv)) (<= (lenn fv) 18)))))
+        (keepsizes szs (lbvx g vs))
+        szs)))
+(def kept4 ((fv (L N)) (n N) (szs (L N)) (cb B) (lb N)) (L N)
+  (let ((ks (keepsizes szs lb)))
+    (if (= ks szs) szs
+        (if (and cb (and (uniqn fv) (and (allbelow fv n) (and (<= 3 (lenn fv)) (<= (lenn fv) 18))))) ks szs))))
+
+; ---- the step ----
+(def step4b ((g graph) (stk (L graph)) (rest (L graph)) (hs (L hint)) (cnt N) (szs (L N)) (arch (L fgr))) state
+  (let ((vs (choose4 g)) (cl (certlb4 g vs)) (nf (nonfinals (fst g))))
+    (if (and (fst cl) (<= 15410 (snd cl))) (pair rest (pair hs (pair true (+ cnt 1))))
+    (if (isnilf nf)
+        (if (or (< (fst (snd g)) 13) (lowdeg (fst (snd (snd g))) 0 (fst (snd g))))
+            (pair rest (pair hs (pair true (+ cnt 1))))
+            (if (findiso arch (fst (hdh hs)) (mapfst (fst g)) (snd (hdh hs)))
+                (pair rest (pair (tlh hs) (pair true (+ cnt 1))))
+                (pair stk (pair hs (pair false cnt)))))
+        (let ((f (minface4 nf (pair (nil N) false)))
+              (ks (kept4 (fst f) (fst (snd g)) szs (fst cl) (snd cl))))
+          (if (shapeok4 g ks (fst f))
+              (pair (appg (children4 g ks f) rest) (pair hs (pair true (+ cnt 1))))
+              (pair stk (pair hs (pair false cnt)))))))))
+(def step4 ((st state) (szs (L N)) (arch (L fgr))) state
+  (let ((stk (fst st)) (hs (fst (snd st))) (ok (fst (snd (snd st)))) (cnt (snd (snd (snd st)))))
+    (if (or (not ok) (isnilg stk)) st
+      (let ((g (hdg stk (pair (nil face) (pair 0 (pair (nil faces) (nil N))))))
+            (rest (tlg stk)))
+        (if (or (< 15 (fst (snd g))) (cheapbad (fst (snd (snd g))) 0 (fst (snd g))))
+            (pair rest (pair hs (pair true (+ cnt 1))))
+            (step4b g stk rest hs cnt szs arch))))))
+(rec run4 ((fuel (L N)) (st state) (szs (L N)) (arch (L fgr))) state (step4 st szs arch) (h t)
+  (run4 t (run4 t st szs arch) szs arch))

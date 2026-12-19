@@ -1,0 +1,14 @@
+# p=2 d=14 limit=256 m=128 : C k pops hints stack topseg nsegs
+C 1 16384 0 847 847 1
+C 2 32186 0 719 0 2
+C 3 48570 0 873 282 2
+C 4 51827 0 745 0 3
+C 5 68211 1 768 177 2
+C 6 84595 2 756 165 2
+C 7 100979 2 754 163 2
+C 8 117363 2 705 114 2
+C 9 133747 2 742 151 2
+C 10 150131 2 787 196 2
+C 11 166515 3 789 198 2
+C 12 182899 7 742 151 2
+END chunks=12 pops=182899 hints=7 expanded=96115 stack=742 max_stack=1037 max_topseg=1037 max_segs=3 early_chunks=2 idle_steps=13709

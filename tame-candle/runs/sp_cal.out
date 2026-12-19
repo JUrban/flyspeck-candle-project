@@ -1,0 +1,15 @@
+  900.474 # SPC start 0
+  900.500 SPC end 0 = numc 0
+  900.642 SPC start 1
+  900.729 SPC end 1 = numc 1000000
+  900.870 SPC start 2
+  901.167 SPC end 2 = numc 1000000
+  901.326 SPC start 3
+  901.484 SPC end 3 = numc 0
+  901.644 SPC start 4
+  901.858 SPC end 4 = numc 1000000
+  902.193 SPC start 5
+  902.518 SPC end 5 = numc 489000
+  902.660 SPC start 6
+  902.763 SPC end 6 = numc 510000
+  902.765 # SPC done

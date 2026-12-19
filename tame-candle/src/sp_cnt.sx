@@ -1,0 +1,13 @@
+; c_run7 with a small result (stack length, ok, pops): no large state has to be turned into a term (diagnosis of the
+; p = 3 session deaths)
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(use sp_tame4.sx)
+(use sp_tame5.sx)
+(use sp_tame6.sx)
+(use sp_tame7.sx)
+(rec lenstk7 ((l (L gt7))) N 0 (h t) (+ 1 (lenstk7 t)))
+(def runcnt7 ((fuel (L N)) (st state7) (szs (L N)) (arch (L fgr))) (P N (P B N))
+  (let ((s (run7 fuel st szs arch))) (pair (lenstk7 (fst s)) (snd (snd s)))))

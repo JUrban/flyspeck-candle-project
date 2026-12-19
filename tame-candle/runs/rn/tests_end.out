@@ -1,0 +1,8 @@
+2026-12-19T14:37:04Z init: 322.926 # # # RNINIT p=2 stack=1
+2026-12-19T14:37:04Z session TB at chunk 0, pops 0, segments 1
+2026-12-19T14:37:17Z chunk 1 ok: pops 16384 hints 0 stack 847 top 847 segs 1  compute 10.5 s  chunk 12.5 s
+2026-12-19T14:37:26Z chunk 2 ok: pops 32186 hints 0 stack 719 top 0 segs 2  compute 7.5 s  chunk 8.8 s
+2026-12-19T14:37:36Z chunk 3 ok: pops 48570 hints 0 stack 873 top 282 segs 2  compute 8.8 s  chunk 9.8 s
+2026-12-19T14:37:39Z chunk 4 ok: pops 51827 hints 0 stack 745 top 0 segs 3  compute 2.0 s  chunk 2.6 s
+2026-12-19T14:37:39Z init: 358.412 # # # RNINIT p=3 stack=1
+2026-12-19T14:37:40Z session TB at chunk 0, pops 0, segments 1

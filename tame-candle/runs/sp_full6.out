@@ -1,0 +1,6 @@
+  648.760 # SPMARK run6 2^20 start
+  738.753 # TGRUN run6 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  738.757 # SPMARK run6 2^20 end
+  739.436 # SPCOVER6 p=0 graphs popped 322945
+  739.451 # SPCOVER6 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  739.454 # SPMARK cover6 end

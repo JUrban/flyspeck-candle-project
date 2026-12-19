@@ -1,0 +1,15 @@
+{
+ "chunk": 109,
+ "pops": 6287681,
+ "hints": 3413,
+ "ckpt": "trun_p1run_end109",
+ "ckpt_chunk": 109,
+ "ckpts": [
+  "trun_p1run_5",
+  "trun_p1run_9",
+  "trun_p1run_34",
+  "trun_p1run_60",
+  "trun_p1run_87",
+  "trun_p1run_end109"
+ ]
+}

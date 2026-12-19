@@ -1,0 +1,11 @@
+2026-12-19T13:47:08Z loading /project/flyspeck-candle-tame/proof/rn_driver.ml
+2026-12-19T13:47:10Z loading /project/flyspeck-candle-tame/proof/rn_frontier.ml
+2026-12-19T13:47:10Z loading /project/flyspeck-candle-tame/runs/rn/p0part1/start.ml
+2026-12-19T13:48:13Z init: 2424.679 # # # RNINIT p=0 stack=11
+2026-12-19T13:48:13Z session TB at chunk 0, pops 0, segments 1
+2026-12-19T13:48:29Z chunk 1 ok: pops 16384 hints 15 stack 52 top 52 segs 1  compute 15.0 s  chunk 15.1 s
+2026-12-19T13:48:45Z chunk 2 ok: pops 32768 hints 29 stack 17 top 17 segs 1  compute 15.9 s  chunk 15.9 s
+2026-12-19T13:48:48Z chunk 3 ok: pops 37949 hints 29 stack 0 top 0 segs 1  compute 2.7 s  chunk 2.7 s
+2026-12-19T13:48:48Z the stack is empty after chunk 3: run finished (END chunks=3 pops=37949 hints=29 expanded=24462 stack=0 max_stack=87 max_topseg=87 max_segs=1 early_chunks=1 idle_steps=11203)
+2026-12-19T13:48:49Z final (chunk 3, pops 37949, segments 0): theorem bound to rn_thm_p0part1
+ 2460.042 # RNFINAL |- ALL (covered (garch tri_archive) 0)

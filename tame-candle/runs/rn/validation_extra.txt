@@ -1,0 +1,8 @@
+Events of run p1run (from runs/rn/p1run/drive.log):
+
+- 2026-12-19T14:31:41Z session restored from checkpoint trun_p1run_5
+- 2026-12-19T14:49:27Z session restored from checkpoint trun_p1run_9
+- after chunk 9 (502412 pops): partial theorem `ALL COV <239 graphs> ==> covered (garch quad_archive) 1 (Seed 1)`, antecedents=1 hyps=0 axioms=3 (PROVED, bound in the session)
+- after chunk 109 (6287681 pops): partial theorem `ALL COV <334 graphs> ==> covered (garch quad_archive) 1 (Seed 1)`, antecedents=1 hyps=0 axioms=3 (PROVED, bound in the session)
+- stack comparison: reference stack after 6287681 pops: 334 graphs; the kernel stack is IDENTICAL to its top 334 entries
+

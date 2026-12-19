@@ -1,0 +1,128 @@
+   32.892 MARK live-ready-TA
+   32.899 # MARK live-ready-TA
+   32.904 # MARK live-ready-TA
+   32.908 # MARK live-ready-TA
+   32.912 # MARK live-ready-TA
+   32.915 # MARK live-ready-TA
+   32.918 # MARK live-ready-TA
+   32.920 # MARK live-ready-TA
+   32.923 # MARK live-ready-TA
+   32.925 # MARK live-ready-TA
+   32.927 # MARK live-ready-TA
+   32.929 # MARK live-ready-TA
+   32.931 # MARK live-ready-TA
+   32.933 # MARK live-ready-TA
+   32.935 # MARK live-ready-TA
+   32.937 # MARK live-ready-TA
+   32.941 # MARK live-ready-TA
+   32.943 # MARK live-ready-TA
+   32.945 # MARK live-ready-TA
+   32.947 # MARK live-ready-TA
+   32.949 # MARK live-ready-TA
+   32.951 # MARK live-ready-TA
+   32.953 # MARK live-ready-TA
+   32.955 # MARK live-ready-TA
+   32.957 # MARK live-ready-TA
+   32.959 # MARK live-ready-TA
+   32.961 # MARK live-ready-TA
+   32.963 # MARK live-ready-TA
+   32.965 # MARK live-ready-TA
+   32.967 # MARK live-ready-TA
+   32.969 # MARK live-ready-TA
+   32.971 # MARK live-ready-TA
+   32.973 # MARK live-ready-TA
+   46.041 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+   61.968 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+   73.480 #   SP_TAME9_LOADED
+   74.200 #   SP_LAYB20_LOADED axioms=3
+   84.351 # SP_FINAL9_LOADED
+   84.446 # SPMARK start
+  100.372 # TGRUN run9 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+  100.376 # SPMARK run9 2^16 end
+  115.880 # TGRUN run7 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+  115.885 # SPMARK run7 2^16 end
+  129.634 # TGRUN run9 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+  129.639 # SPMARK run9 2^16 end
+  142.989 # TGRUN run7 p=0 d=16 stack=23 hints_left=501 ok=1 visited=65536
+  142.992 # SPMARK run7 2^16 end
+  157.993 # TGRUN run9 p=1 d=16 stack=427 hints_left=111 ok=1 visited=65536
+  157.998 # SPMARK p1 run9 2^16 end
+  176.714 # TGRUN run7 p=1 d=16 stack=427 hints_left=111 ok=1 visited=65536
+  176.718 # SPMARK p1 run7 2^16 end
+  193.183 # TGRUN run9 p=1 d=16 stack=427 hints_left=111 ok=1 visited=65536
+  193.187 # SPMARK p1 run9 2^16 end
+  208.763 # TGRUN run7 p=1 d=16 stack=427 hints_left=111 ok=1 visited=65536
+  208.767 # SPMARK p1 run7 2^16 end
+  226.964 # SPMARK p23 start
+  251.160 # TGRUN run8 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+  251.163 # SPMARK p3 run8 2^17 end
+  279.297 # TGRUN run7 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+  279.301 # SPMARK p3 run7 2^17 end
+  307.171 # TGRUN run9 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+  307.174 # SPMARK p3 run9 2^17 end
+  356.618 # TGRUN run3 p=3 d=17 stack=1780 hints_left=144 ok=1 visited=131072
+  356.621 # SPMARK p3 run3 2^17 end
+  388.013 # TGRUN run7 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+  388.016 # SPMARK p2 run7 2^17 end
+  416.334 # TGRUN run8 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+  416.338 # SPMARK p2 run8 2^17 end
+  444.305 # TGRUN run9 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+  444.308 # SPMARK p2 run9 2^17 end
+  485.422 # TGRUN run3 p=2 d=17 stack=656 hints_left=148 ok=1 visited=131072
+  485.426 # SPMARK p2 run3 2^17 end
+  485.431 # # SPMARK p23 done
+  485.549 #   SPMARK base run7 start
+  553.269 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  553.273 # SPMARK base run7 end
+  784.467 # TGRUN run3 p=0 d=20 stack=0 hints_left=0 ok=1 visited=488424
+  784.471 # SPMARK base run3 end
+ 1155.849 # TGRUN run2 p=0 d=20 stack=0 hints_left=0 ok=1 visited=488424
+ 1155.853 # SPMARK base run2 end
+ 1223.610 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+ 1223.614 # SPMARK base run7 end
+ 1242.016 #   SP_TAME10_LOADED
+ 1242.610 #   SP_LAYB21_LOADED axioms=3
+ 1242.895 # SP_FINAL10_LOADED
+ 1243.127 # SPMARK r10 start
+ 1271.024 # TGRUN run10 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+ 1271.027 # SPMARK p3 run10 2^17 end
+ 1299.632 # TGRUN run7 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+ 1299.636 # SPMARK p3 run7 2^17 end
+ 1327.029 # TGRUN run8 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+ 1327.032 # SPMARK p3 run8 2^17 end
+ 1353.113 # TGRUN run10 p=3 d=17 stack=1143 hints_left=130 ok=1 visited=131072
+ 1353.117 # SPMARK p3 run10 2^17 end
+ 1380.303 # TGRUN run10 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+ 1380.306 # SPMARK p2 run10 2^17 end
+ 1405.746 # TGRUN run7 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+ 1405.751 # SPMARK p2 run7 2^17 end
+ 1431.574 # TGRUN run8 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+ 1431.577 # SPMARK p2 run8 2^17 end
+ 1457.097 # TGRUN run10 p=2 d=17 stack=479 hints_left=140 ok=1 visited=131072
+ 1457.100 # SPMARK p2 run10 2^17 end
+ 1484.473 # TGRUN run10 p=1 d=17 stack=605 hints_left=106 ok=1 visited=131072
+ 1484.477 # SPMARK p1 run10 2^17 end
+ 1513.980 # TGRUN run7 p=1 d=17 stack=605 hints_left=106 ok=1 visited=131072
+ 1513.983 # SPMARK p1 run7 2^17 end
+ 1513.988 # # SPMARK r10 done
+ 1587.506 #   SP_BENCH7_LOADED
+ 1797.063 # # SPSAMPLE7 288
+ 1797.178 # SPB7 start base (nonfinals, minface)
+ 1798.027 SPB7 end base (nonfinals, minface) reps 600 = numc 0
+ 1798.081 SPB7 start exr
+ 1804.916 SPB7 end exr reps 600 = numc 2381576400
+ 1804.945 SPB7 start children7
+ 1832.808 SPB7 end children7 reps 300 = numc 225600
+ 1832.870 SPB7 start patterns: count + duplicate-edge test
+ 1844.929 SPB7 end patterns: count + duplicate-edge test reps 600 = numc 508800
+ 1844.958 SPB7 start patterns + subdivface4
+ 1862.913 SPB7 end patterns + subdivface4 reps 300 = numc 3345600
+ 1862.945 SPB7 start step7
+ 1884.134 SPB7 end step7 reps 300 = numc 86400
+ 1884.190 SPB7 start shapeok4
+ 1888.609 SPB7 end shapeok4 reps 600 = numc 171600
+ 1888.637 SPB7 start certlb5 + exr
+ 1896.605 SPB7 end certlb5 + exr reps 300 = numc 1190788200
+ 1896.668 SPB7 start base (nonfinals, minface)
+ 1897.601 SPB7 end base (nonfinals, minface) reps 600 = numc 0
+ 1897.617 # # SPB7 done

@@ -1,0 +1,70 @@
+; Typed executable specification, part G (speed work, 19 Dec): x_step6 / x_run6.
+;   - The degree tests (tame11b, tame12o) are made when a child is generated, at the vertices of its pattern only
+;     (the only vertices whose face lists gain a face or a final face); a child that fails is not pushed.
+;     Sound by CHEAPAT_COVER; that no other vertex can fail is NOT proved and not needed: a missed test only
+;     means a later prune or expansion, never a lost graph.
+;   - Every stack entry carries the table of the vertex-set search (final vertices with positive excess and their
+;     neighbours).  A child's table is its parent's table plus the entries of the vertices of the subdivided face
+;     that became final.  The table is advice only: the certificate check certlb5 is sound for every vertex set.
+;   The stack holds pairs (graph, table); soundness: STEP6_INV .. COVER_FROM_RUN6 (proof/sp_layb17.ml).
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(use sp_tame4.sx)
+(use sp_tame5.sx)
+(type gt (P graph tab))
+(type state6 (P (L gt) (P (L hint) (P B N))))
+(rec appx ((l (L gt)) (m (L gt))) (L gt) m (h t) (cons h (appx t m)))
+(rec isnilx ((l (L gt))) B true (h t) false)
+(rec hdx ((l (L gt)) (d gt)) gt d (h t) h)
+(rec tlx ((l (L gt))) (L gt) (nil gt) (h t) t)
+
+; the degree tests at the vertices of a pattern
+(rec cheapat ((vos (L (O N))) (fls (L faces)) (n N)) B false (h t)
+  (or (and (not (isnone h)) (and (< (getv h) n) (vbad (nthc fls (getv h))))) (cheapat t fls n)))
+
+; the table of a child from the table of its parent
+(rec tabins ((tb tab) (e (P N (P N (L N))))) tab (cons e (nil (P N (P N (L N))))) (h t)
+  (if (< (fst e) (fst h)) (cons e (cons h t)) (cons h (tabins t e))))
+(rec tabadd ((vs (L N)) (fls (L faces)) (tb tab)) tab tb (h t)
+  (let ((fa (nthc fls h)) (x (exatv4 fa)) (r (tabadd t fls tb)))
+    (if (< 0 x) (tabins r (pair h (pair x (around fa h)))) r)))
+(rec newvs ((vos (L (O N))) (c N)) (L N) (nil N) (h t)
+  (if (isnone h) (cons c (newvs t (+ c 1))) (newvs t c)))
+
+(rec genpoly6 ((en (L (L N))) (g graph) (f face) (orb (L N)) (tb tab)) (L gt) (nil gt) (h t)
+  (let ((vos (ivl h orb)))
+    (if (or (< 15 (cntvf vos (fst (snd g)))) (cue h g f orb)) (genpoly6 t g f orb tb)
+        (let ((c (subdivface4 vos g f)))
+          (if (cheapat vos (fst (snd (snd c))) (fst (snd c))) (genpoly6 t g f orb tb)
+              (cons (pair c (tabadd (appn (fst f) (newvs vos (fst (snd g)))) (fst (snd (snd c))) tb))
+                    (genpoly6 t g f orb tb)))))))
+(rec gensizes6 ((szs (L N)) (g graph) (f face) (orb (L N)) (master (L N)) (lst N) (tb tab)) (L gt) (nil gt) (h t)
+  (appx (genpoly6 (enum h master lst) g f orb tb) (gensizes6 t g f orb master lst tb)))
+(def children6 ((g graph) (szs (L N)) (f face) (tb tab)) (L gt)
+  (let ((vs (fst f))
+        (v (minvert4 vs (snd (snd (snd g))) 0)))
+    (gensizes6 szs g f (orbit vs f v) (iotal (cons 0 (tln (tln vs))) 0) (- (lenn vs) 1) tb)))
+
+(def step6 ((st state6) (szs (L N)) (arch (L fgr))) state6
+  (let ((stk (fst st)) (hs (fst (snd st))) (ok (fst (snd (snd st)))) (cnt (snd (snd (snd st)))))
+    (if (or (not ok) (isnilx stk)) st
+      (let ((e (hdx stk (pair (pair (nil face) (pair 0 (pair (nil faces) (nil N)))) (nil (P N (P N (L N)))))))
+            (rest (tlx stk))
+            (g (fst e)) (tb (snd e))
+            (vs (snd (exr tb tb))) (cl (certlb5 g vs)) (nf (nonfinals (fst g))))
+        (if (and (fst cl) (<= 15410 (snd cl))) (pair rest (pair hs (pair true (+ cnt 1))))
+        (if (isnilf nf)
+            (if (or (< (fst (snd g)) 13) (lowdeg (fst (snd (snd g))) 0 (fst (snd g))))
+                (pair rest (pair hs (pair true (+ cnt 1))))
+                (if (findiso arch (fst (hdh hs)) (mapfst (fst g)) (snd (hdh hs)))
+                    (pair rest (pair (tlh hs) (pair true (+ cnt 1))))
+                    (pair stk (pair hs (pair false cnt)))))
+            (let ((f (minface4 nf (pair (nil N) false)))
+                  (ks (kept4 (fst f) (fst (snd g)) szs (fst cl) (snd cl))))
+              (if (shapeok4 g ks (fst f))
+                  (pair (appx (children6 g ks f tb) rest) (pair hs (pair true (+ cnt 1))))
+                  (pair stk (pair hs (pair false cnt)))))))))))
+(rec run6 ((fuel (L N)) (st state6) (szs (L N)) (arch (L fgr))) state6 (step6 st szs arch) (h t)
+  (run6 t (run6 t st szs arch) szs arch))

@@ -1,0 +1,21 @@
+(* print the statements of the theorems named in SPEED.md *)
+let sp_show name th = print_endline ("SPTHM " ^ name ^ " " ^ string_of_thm th ^ "  [hyps " ^ string_of_int (length (hyp th)) ^ "]");;
+sp_show "X_STEP3" X_STEP3;; sp_show "X_RUN3" X_RUN3;;
+sp_show "X_SPLITFACE4" X_SPLITFACE4;; sp_show "X_SUBDIV4" X_SUBDIV4;; sp_show "X_SUBDIVFACE4" X_SUBDIVFACE4;;
+sp_show "CNTV" CNTV;; sp_show "CNTVF" CNTVF;; sp_show "X_GENPOLY4" X_GENPOLY4;; sp_show "X_GENSIZES4" X_GENSIZES4;;
+sp_show "X_MINFACE4" X_MINFACE4;; sp_show "X_MINVERT4" X_MINVERT4;; sp_show "X_CHILDREN4" X_CHILDREN4;;
+sp_show "X_SHAPEOK4" X_SHAPEOK4;; sp_show "CHEAPBAD" CHEAPBAD;; sp_show "CHEAP_COVER" CHEAP_COVER;;
+sp_show "FILTER_COVER" FILTER_COVER;; sp_show "PRUNE_VS" PRUNE_VS;; sp_show "X_CERTLB4" X_CERTLB4;;
+sp_show "KEPT_COVER_VS" KEPT_COVER_VS;; sp_show "X_KEPT4" X_KEPT4;; sp_show "KEPT_COVER4" KEPT_COVER4;;
+sp_show "STEP4_INV" STEP4_INV;; sp_show "COVER_FROM_RUN4" COVER_FROM_RUN4;;
+sp_show "X_RESTSUM5" X_RESTSUM5;; sp_show "X_CNTSF" X_CNTSF;; sp_show "X_CERTPASS" X_CERTPASS;; sp_show "X_CERTLB5" X_CERTLB5;;
+sp_show "STEP5_INV" STEP5_INV;; sp_show "COVER_FROM_RUN5" COVER_FROM_RUN5;;
+sp_show "VBADAT_COVER" VBADAT_COVER;; sp_show "CHEAPAT_COVER" CHEAPAT_COVER;; sp_show "GENPOLY6_COVER" GENPOLY6_COVER;;
+sp_show "CHILDREN6_COVER" CHILDREN6_COVER;; sp_show "STEP6_INV" STEP6_INV;; sp_show "COVER_FROM_RUN6" COVER_FROM_RUN6;;
+sp_show "PRUNE_SB" PRUNE_SB;; sp_show "ALLSIZES_COVER" ALLSIZES_COVER;; sp_show "X_KEPT7" X_KEPT7;;
+sp_show "CHILDREN7_COVER" CHILDREN7_COVER;; sp_show "STEP7_INV" STEP7_INV;; sp_show "COVER_PARTIAL7" COVER_PARTIAL7;;
+sp_show "COVER_FROM_RUN7" COVER_FROM_RUN7;;
+sp_show "NBFIND" NBFIND;; sp_show "X_CUE8" X_CUE8;; sp_show "ENOKS_LT" ENOKS_LT;; sp_show "SHAPEOK8" SHAPEOK8;;
+sp_show "CHILDREN8_COVER" CHILDREN8_COVER;; sp_show "STEP8_INV" STEP8_INV;; sp_show "RUN8_INV" RUN8_INV;;
+sp_show "COVER_PARTIAL8" COVER_PARTIAL8;; sp_show "COVER_FROM_RUN8" COVER_FROM_RUN8;;
+print_endline ("SPTHM axioms " ^ string_of_int (length (axioms())));;

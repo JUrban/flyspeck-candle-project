@@ -1,0 +1,9 @@
+  485.549 #   SPMARK base run7 start
+  67.72 s    553.269 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  67.72 s    553.273 # SPMARK base run7 end
+ 231.19 s    784.467 # TGRUN run3 p=0 d=20 stack=0 hints_left=0 ok=1 visited=488424
+ 231.20 s    784.471 # SPMARK base run3 end
+ 371.38 s   1155.849 # TGRUN run2 p=0 d=20 stack=0 hints_left=0 ok=1 visited=488424
+ 371.38 s   1155.853 # SPMARK base run2 end
+  67.76 s   1223.610 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  67.76 s   1223.614 # SPMARK base run7 end

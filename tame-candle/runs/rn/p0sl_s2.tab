@@ -1,0 +1,13 @@
+# start stack: entries 0..56 of the 57-entry stack after 348844 pops; before it: first_pops=348844 first_hint=239
+# p=0 d=14 limit=64 m=32 : C k pops hints stack topseg nsegs
+C 1 16384 58 39 39 1
+C 2 32768 149 49 49 1
+C 3 49152 192 69 69 1
+C 4 49950 192 37 0 2
+C 5 66334 212 28 28 1
+C 6 82718 212 20 20 1
+C 7 99102 230 59 59 1
+C 8 115486 241 38 38 1
+C 9 131870 260 45 45 1
+C 10 139580 262 0 0 1
+END chunks=10 pops=139580 hints=262 stack=0

@@ -1,0 +1,6 @@
+   31.799 # RNMONO d=16 build start
+   85.249 RNMONO term built, comb nodes 3729826
+  133.809 RNMONO computed
+  133.813 TGRUN mono p=1 d=16 stack=418 hints_left=29313 ok=1 visited=65536
+  134.136 RNMONO result comb nodes 3879929
+  134.145 # RNMONO d16 done

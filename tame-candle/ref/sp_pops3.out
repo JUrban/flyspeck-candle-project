@@ -1,0 +1,32 @@
+prefix: new_pops=4096 old_pops=5751
+prefix6: step6_pops=4096 step4_pops=4627 old_pops=6458 hints_consumed_before=0
+prefix: new_pops=8192 old_pops=10949
+prefix6: step6_pops=8192 step4_pops=9682 old_pops=12854 hints_consumed_before=0
+prefix: new_pops=16384 old_pops=22395
+prefix6: step6_pops=16384 step4_pops=19083 old_pops=25968 hints_consumed_before=0
+prefix: new_pops=32768 old_pops=44109
+prefix6: step6_pops=32768 step4_pops=38948 old_pops=51872 hints_consumed_before=0
+prefix: new_pops=65536 old_pops=86473
+prefix6: step6_pops=65536 step4_pops=78627 old_pops=103071 hints_consumed_before=6
+prefix: new_pops=131072 old_pops=168470
+prefix6: step6_pops=131072 step4_pops=162062 old_pops=205753 hints_consumed_before=20
+prefix: new_pops=262144 old_pops=393333
+prefix6: step6_pops=262144 step4_pops=327228 old_pops=536017 hints_consumed_before=34
+prefix: new_pops=524288 old_pops=951350
+prefix6: step6_pops=524288 step4_pops=665353 old_pops=1229393 hints_consumed_before=94
+prefix: new_pops=1048576 old_pops=1920057
+prefix6: step6_pops=1048576 step4_pops=1323358 old_pops=2476059 hints_consumed_before=203
+prefix: new_pops=2097152 old_pops=3887019
+prefix6: step6_pops=2097152 step4_pops=2730072 old_pops=4981891 hints_consumed_before=454
+prefix: new_pops=4194304 old_pops=7522474
+prefix6: step6_pops=4194304 step4_pops=5537840 old_pops=9794309 hints_consumed_before=1086
+prefix: new_pops=8388608 old_pops=14455905
+prefix6: step6_pops=8388608 step4_pops=10916153 old_pops=18567438 hints_consumed_before=1370
+prefix: new_pops=16777216 old_pops=28323687
+prefix6: step6_pops=16777216 step4_pops=22260273 old_pops=36979313 hints_consumed_before=3612
+prefix: new_pops=33554432 old_pops=54759834
+prefix6: step6_pops=33554432 step4_pops=44585555 old_pops=71694471 hints_consumed_before=5949
+prefix: new_pops=67108864 old_pops=105925539
+prefix6: step6_pops=67108864 step4_pops=87616828 old_pops=136893892 hints_consumed_before=7768
+prefix: new_pops=134217728 old_pops=208427724
+prefix6: step6_pops=134217728 step4_pops=177239835 old_pops=271459889 hints_consumed_before=16037

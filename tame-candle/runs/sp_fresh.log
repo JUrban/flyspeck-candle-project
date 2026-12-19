@@ -1,0 +1,54 @@
+live TA ready
+=== proof/tame2d_gen.ml
+   70.217 #   TAME2D_LOADED
+=== proof/layb13.ml
+   70.687 #   LAYB13_LOADED
+=== proof/sp_drv.ml
+   70.992 # SP_DRV_LOADED
+=== proof/sp_tame4_gen.ml
+   84.329 #   SP_TAME4_LOADED
+=== proof/sp_layb14.ml
+   85.658 #   SP_LAYB14_LOADED
+=== proof/sp_layb15.ml
+   86.116 #   SP_LAYB15_LOADED axioms=3
+=== proof/sp_final.ml
+   86.886 # SP_FINAL_LOADED
+=== proof/sp_tame5_gen.ml
+   92.840 #   SP_TAME5_LOADED
+=== proof/sp_layb16.ml
+   93.538 #   SP_LAYB16_LOADED axioms=3
+=== proof/sp_tame6_gen.ml
+  101.357 #   SP_TAME6_LOADED
+=== proof/sp_layb17.ml
+  102.446 #   SP_LAYB17_LOADED axioms=3
+=== proof/sp_final6.ml
+  103.000 # SP_FINAL6_LOADED
+=== proof/sp_tame7_gen.ml
+  111.035 #   SP_TAME7_LOADED
+=== proof/sp_layb18.ml
+  112.133 #   SP_LAYB18_LOADED axioms=3
+=== proof/sp_final7.ml
+  112.736 # SP_FINAL7_LOADED
+=== proof/sp_tame8_gen.ml
+  122.694 #   SP_TAME8_LOADED
+=== proof/sp_layb19.ml
+  123.775 #   SP_LAYB19_LOADED axioms=3
+=== proof/sp_final8.ml
+  124.282 # SP_FINAL8_LOADED
+=== final run
+  124.420 #   SPMARK final run7 2^20 start
+  202.649 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  202.653 # SPMARK final run7 2^20 end
+  203.325 # SPCOVER7 p=0 graphs popped 322945
+  203.340 # SPCOVER7 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  203.345 # # SPMARK final cover7 end
+=== theorems
+52
+=== p1 hints
+  217.781 # # # # #  # # # # # # # # # # # # # # # # SPHINTS p1 reduced: hints 120 archive 99
+=== checkpoint tspeed5
+total 915056
+drwxrwxr-x 1 mptp mptp        90 Dec 19 14:33 .
+drwxrwxr-x 1 mptp mptp        20 Dec 19 14:33 ..
+-rw------- 1 mptp mptp 937016988 Dec 19 14:33 ckpt_cake_d26a4556-40000-2d6a25c3b88f6c.dmtcp
+=== done 14:33:20

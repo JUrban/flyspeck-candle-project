@@ -1,0 +1,43 @@
+   42.809 RNT s
+   42.814 RNT a k=1
+   44.491 RNT b
+   44.568 RNCHUNK k=1 d=12 pops=4096 hints_given=0 hints_left=0 ok=1 top=66 stack=66 segs=1
+   44.568 RNT c
+   44.568 RNMEM work end a
+   44.570 # RNMEM work start b
+   44.584 RNT s
+   44.590 RNT a k=1
+   47.138 RNT b
+   47.261 RNCHUNK k=1 d=12 pops=4096 hints_given=0 hints_left=0 ok=1 top=66 stack=66 segs=1
+   47.261 RNT c
+   47.261 RNMEM work end b
+   47.264 # RNMEM work start c
+   47.285 RNT s
+   47.294 RNT a k=1
+   49.774 RNT b
+   49.893 RNCHUNK k=1 d=12 pops=4096 hints_given=0 hints_left=0 ok=1 top=66 stack=66 segs=1
+   49.893 RNT c
+   49.893 RNMEM work end c
+   49.902 # RNT s
+   49.904 RNT a k=2
+   53.174 RNT b
+   53.370 RNCHUNK k=2 d=12 pops=8192 hints_given=0 hints_left=0 ok=1 top=58 stack=58 segs=1
+   53.370 RNT c
+   53.375 # RNT s
+   53.376 RNT a k=3
+   56.781 RNT b
+   57.270 RNCHUNK k=3 d=12 pops=12288 hints_given=0 hints_left=0 ok=1 top=85 stack=85 segs=1
+   57.270 RNT c
+   57.272 # RNT s
+   57.283 RNT a k=4
+   70.068 RNT b
+   70.300 RNCHUNK k=4 d=14 pops=28672 hints_given=0 hints_left=0 ok=1 top=64 stack=64 segs=1
+   70.300 RNT c
+  546.346 # RNT s
+  547.529 RNT a k=1
+  548.420 RNT b
+  548.663 RNCHUNK k=1 d=0 pops=1 hints_given=0 hints_left=0 ok=1 top=9 stack=9 segs=1
+  548.663 RNT c
+  548.670 # RNT s
+  548.673 RNT a k=2
+### STILL RUNNING after 600s (tag 1797688220951277899)

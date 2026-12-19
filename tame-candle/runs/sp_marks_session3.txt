@@ -1,0 +1,96 @@
+   68.266 MARK live-ready-TA
+   68.271 # MARK live-ready-TA
+   68.275 # MARK live-ready-TA
+   68.278 # MARK live-ready-TA
+   68.281 # MARK live-ready-TA
+   68.283 # MARK live-ready-TA
+   68.285 # MARK live-ready-TA
+   68.288 # MARK live-ready-TA
+   68.290 # MARK live-ready-TA
+   68.292 # MARK live-ready-TA
+   68.294 # MARK live-ready-TA
+   68.296 # MARK live-ready-TA
+   68.298 # MARK live-ready-TA
+   68.300 # MARK live-ready-TA
+   68.302 # MARK live-ready-TA
+   68.304 # MARK live-ready-TA
+   68.306 # MARK live-ready-TA
+   68.308 # MARK live-ready-TA
+   68.310 # MARK live-ready-TA
+   68.312 # MARK live-ready-TA
+   68.315 # MARK live-ready-TA
+   68.317 # MARK live-ready-TA
+   68.319 # MARK live-ready-TA
+   68.321 # MARK live-ready-TA
+   68.323 # MARK live-ready-TA
+   68.325 # MARK live-ready-TA
+   68.327 # MARK live-ready-TA
+   68.329 # MARK live-ready-TA
+   68.331 # MARK live-ready-TA
+   68.333 # MARK live-ready-TA
+   68.335 # MARK live-ready-TA
+   68.337 # MARK live-ready-TA
+   68.339 # MARK live-ready-TA
+   68.341 # MARK live-ready-TA
+   68.343 # MARK live-ready-TA
+   68.345 # MARK live-ready-TA
+   68.347 # MARK live-ready-TA
+   68.349 # MARK live-ready-TA
+   68.351 # MARK live-ready-TA
+   68.353 # MARK live-ready-TA
+   68.355 # MARK live-ready-TA
+   68.357 # MARK live-ready-TA
+   68.359 # MARK live-ready-TA
+   68.361 # MARK live-ready-TA
+   68.363 # MARK live-ready-TA
+   68.366 # MARK live-ready-TA
+   68.368 # MARK live-ready-TA
+   68.370 # MARK live-ready-TA
+   68.372 # MARK live-ready-TA
+   68.374 # MARK live-ready-TA
+   68.376 # MARK live-ready-TA
+   68.378 # MARK live-ready-TA
+   68.380 # MARK live-ready-TA
+   68.382 # MARK live-ready-TA
+   68.384 # MARK live-ready-TA
+   68.386 # MARK live-ready-TA
+   68.388 # MARK live-ready-TA
+   68.390 # MARK live-ready-TA
+   68.392 # MARK live-ready-TA
+   68.394 # MARK live-ready-TA
+   68.396 # MARK live-ready-TA
+   68.398 # MARK live-ready-TA
+   68.400 # MARK live-ready-TA
+   68.402 # MARK live-ready-TA
+   68.404 # MARK live-ready-TA
+   68.406 # MARK live-ready-TA
+   68.408 # MARK live-ready-TA
+   68.410 # MARK live-ready-TA
+   70.217 #   TAME2D_LOADED
+   70.687 #   LAYB13_LOADED
+   70.992 # SP_DRV_LOADED
+   84.329 #   SP_TAME4_LOADED
+   85.658 #   SP_LAYB14_LOADED
+   86.116 #   SP_LAYB15_LOADED axioms=3
+   86.886 # SP_FINAL_LOADED
+   92.840 #   SP_TAME5_LOADED
+   93.538 #   SP_LAYB16_LOADED axioms=3
+  101.357 #   SP_TAME6_LOADED
+  102.446 #   SP_LAYB17_LOADED axioms=3
+  103.000 # SP_FINAL6_LOADED
+  111.035 #   SP_TAME7_LOADED
+  112.133 #   SP_LAYB18_LOADED axioms=3
+  112.736 # SP_FINAL7_LOADED
+  122.694 #   SP_TAME8_LOADED
+  123.775 #   SP_LAYB19_LOADED axioms=3
+  124.282 # SP_FINAL8_LOADED
+  124.420 #   SPMARK final run7 2^20 start
+  202.649 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  202.653 # SPMARK final run7 2^20 end
+  203.325 # SPCOVER7 p=0 graphs popped 322945
+  203.340 # SPCOVER7 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  203.345 # # SPMARK final cover7 end
+  217.781 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # SPHINTS 
+  301.806 #   SPMARK base run7 start
+  385.771 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  385.775 # SPMARK base run7 end

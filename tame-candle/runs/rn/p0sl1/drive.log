@@ -1,0 +1,26 @@
+2026-12-19T15:55:38Z restoring session TB from checkpoint trun_base2
+2026-12-19T15:56:06Z loading /project/flyspeck-candle-tame/proof/rn_driver.ml
+2026-12-19T15:56:08Z loading /project/flyspeck-candle-tame/proof/rn_frontier.ml
+2026-12-19T15:56:08Z loading /project/flyspeck-candle-tame/proof/rn_sub.ml
+2026-12-19T15:56:10Z loading /project/flyspeck-candle-tame/runs/rn/p0sl1/start.ml
+2026-12-19T15:56:12Z init: 34.293 # # # RNINIT p=0 stack=72
+2026-12-19T15:56:12Z session TB at chunk 0, pops 0, segments 2
+2026-12-19T15:56:20Z chunk 1 ok: pops 5729 hints 4 stack 40 top 0 segs 2  compute 7.4 s  chunk 7.5 s
+2026-12-19T15:56:38Z chunk 2 ok: pops 22113 hints 31 stack 45 top 45 segs 1  compute 17.5 s  chunk 17.6 s
+2026-12-19T15:56:57Z chunk 3 ok: pops 38497 hints 74 stack 51 top 51 segs 1  compute 17.6 s  chunk 17.8 s
+2026-12-19T15:57:13Z chunk 4 ok: pops 54881 hints 88 stack 40 top 40 segs 1  compute 16.3 s  chunk 16.4 s
+2026-12-19T15:57:27Z chunk 5 ok: pops 71265 hints 92 stack 72 top 72 segs 1  compute 13.4 s  chunk 13.7 s
+2026-12-19T15:57:30Z chunk 6 ok: pops 73305 hints 101 stack 40 top 0 segs 2  compute 2.7 s  chunk 2.8 s
+2026-12-19T15:57:47Z chunk 7 ok: pops 89689 hints 116 stack 51 top 51 segs 1  compute 16.1 s  chunk 16.3 s
+2026-12-19T15:58:00Z chunk 8 ok: pops 106073 hints 117 stack 36 top 36 segs 1  compute 12.9 s  chunk 12.9 s
+2026-12-19T15:58:15Z chunk 9 ok: pops 122457 hints 129 stack 60 top 60 segs 1  compute 14.8 s  chunk 15.0 s
+2026-12-19T15:58:33Z chunk 10 ok: pops 138841 hints 151 stack 61 top 61 segs 1  compute 17.1 s  chunk 17.5 s
+2026-12-19T15:58:52Z chunk 11 ok: pops 155225 hints 193 stack 60 top 60 segs 1  compute 18.5 s  chunk 18.8 s
+2026-12-19T15:59:08Z chunk 12 ok: pops 171609 hints 205 stack 57 top 57 segs 1  compute 15.4 s  chunk 15.6 s
+2026-12-19T15:59:08Z the reference table ends at chunk 12 with a non-empty stack: end of this run (a time slice, or a partial table: /project/flyspeck-candle-tame/runs/rn/p0sl_s1.tab)
+2026-12-19T15:59:12Z frontier after 171609 pops: 57 graphs in 1 segments -> /project/flyspeck-candle-tame/runs/rn/p0sl1/frontier_171609.txt
+2026-12-19T15:59:12Z reference stack after 348844 pops of the whole run: 57 graphs; the kernel stack is IDENTICAL to its top 57 entries
+2026-12-19T15:59:17Z final (chunk 12, pops 171609, segments 1): theorem bound to rn_thm_p0sl1
+  218.001 # RNT p0
+  219.598 # # RNT p1
+  219.616 # RNPARTIAL antecedents=1 frontier_graphs=57 hyps=0 axioms=3 start_graphs=72

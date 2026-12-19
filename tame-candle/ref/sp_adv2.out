@@ -1,0 +1,44 @@
+prefix: new_pops=4096 old_pops=8288
+prefix6: step6_pops=4096 step4_pops=4572 old_pops=9002 hints_consumed_before=0
+prefix: new_pops=8192 old_pops=15378
+prefix6: step6_pops=8192 step4_pops=9153 old_pops=16955 hints_consumed_before=0
+prefix: new_pops=16384 old_pops=30192
+prefix6: step6_pops=16384 step4_pops=18198 old_pops=33274 hints_consumed_before=0
+prefix: new_pops=32768 old_pops=60121
+prefix6: step6_pops=32768 step4_pops=37156 old_pops=66921 hints_consumed_before=1
+prefix: new_pops=65536 old_pops=112369
+prefix6: step6_pops=65536 step4_pops=74928 old_pops=128014 hints_consumed_before=2
+prefix: new_pops=131072 old_pops=215036
+prefix6: step6_pops=131072 step4_pops=154865 old_pops=249463 hints_consumed_before=10
+prefix: new_pops=262144 old_pops=421849
+prefix6: step6_pops=262144 step4_pops=307905 old_pops=499388 hints_consumed_before=26
+prefix: new_pops=524288 old_pops=851411
+prefix6: step6_pops=524288 step4_pops=612782 old_pops=985806 hints_consumed_before=60
+prefix: new_pops=1048576 old_pops=1628861
+prefix6: step6_pops=1048576 step4_pops=1243888 old_pops=1905103 hints_consumed_before=113
+prefix: new_pops=2097152 old_pops=3165006
+prefix6: step6_pops=2097152 step4_pops=2505969 old_pops=3743727 hints_consumed_before=290
+prefix: new_pops=4194304 old_pops=6048907
+prefix6: step6_pops=4194304 step4_pops=5145419 old_pops=7309294 hints_consumed_before=517
+prefix: new_pops=8388608 old_pops=12253562
+prefix6: step6_pops=8388608 step4_pops=10632275 old_pops=16626792 hints_consumed_before=3575
+prefix: new_pops=16777216 old_pops=27978607
+prefix6: step6_pops=16777216 step4_pops=22598605 old_pops=37812448 hints_consumed_before=12380
+prefix: new_pops=33554432 old_pops=55510090
+prefix6: step6_pops=33554432 step4_pops=45701206 old_pops=75017493 hints_consumed_before=20550
+prefix: new_pops=67108864 old_pops=110110447
+prefix6: step6_pops=67108864 step4_pops=93078599 old_pops=150939492 hints_consumed_before=40729
+prefix: new_pops=134217728 old_pops=212638342
+prefix6: step6_pops=134217728 step4_pops=187165954 old_pops=291889538 hints_consumed_before=69610
+prefix: new_pops=268435456 old_pops=410918998
+prefix6: step6_pops=268435456 step4_pops=373060180 old_pops=570200806 hints_consumed_before=124741
+prefix: new_pops=536870912 old_pops=810986155
+prefix6: step6_pops=536870912 step4_pops=743377793 old_pops=1102138956 hints_consumed_before=208080
+prefix: new_pops=1073741824 old_pops=1572473514
+prefix6: step6_pops=1073741824 step4_pops=1459300561 old_pops=2116283238 hints_consumed_before=280139
+certifying: nodes_with_certificate=1316845468 certificate_checks=1322519627 direct=0 faces_in_certificates=5667695587 max_faces_in_certificate=22 final_bound_failures=5674159 skipped_patterns=26627572843 generated_patterns=2877350373 | FAILURES certificate=0 bound_mismatch=0 model=0 final_face_size=0
+pops_of_the_worklist_machine=2612584165
+pops: old_machine=2612584165 x_step4/5=1821224566 x_step6=1349200701
+advice: table_checks=1349200701 table_mismatch=0 table_duplicate_insert=0 pattern_test_checks=1821224565 pattern_test_mismatch=0
+kinds: children_over_15_vertices=791359599 children_degree_pruned=392749715 visited_nonfinal_lb_pruned=641643327 visited_nonfinal_expanded=683593163 newv0=1257974510 newv1=1170108472 newv2=176110160 newv3=8391022 newv4plus=0
+p=2 visited=1325538900 final_visits=302410 next_tame0_children=2612584164 retained_children=1325538899 max_frontier=3514 max_vertices=18 max_faces=26 max_face_length=16 max_degree=9

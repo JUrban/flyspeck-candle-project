@@ -1,0 +1,26 @@
+ 1976.382 # # SPSAMPLE deep 288
+ 1976.409 # # SPB start base
+ 1976.713 SPB end base reps 96 = numc 0
+ 1976.722 SPB start cheapbad
+ 1977.780 SPB end cheapbad reps 96 = numc 2592
+ 1977.788 SPB start extab4
+ 1979.526 SPB end extab4 reps 96 = numc 133440
+ 1979.534 SPB start choose4
+ 1981.740 SPB end choose4 reps 96 = numc 52992
+ 1981.748 SPB start certlb4+choose4
+ 1986.334 SPB end certlb4+choose4 reps 96 = numc 402246720
+ 1986.343 SPB start choose(old)
+ 1991.931 SPB end choose(old) reps 96 = numc 52992
+ 1991.939 SPB start children4
+ 1996.685 SPB end children4 reps 96 = numc 72480
+ 1996.693 SPB start children(old)
+ 2004.168 SPB end children(old) reps 96 = numc 77184
+ 2004.177 SPB start step4
+ 2012.540 SPB end step4 reps 96 = numc 27648
+ 2012.549 SPB start step3
+ 2026.448 SPB end step3 reps 96 = numc 27648
+ 2026.456 SPB start shapeok4
+ 2027.655 SPB end shapeok4 reps 96 = numc 27648
+ 2027.663 SPB start kept4
+ 2028.169 SPB end kept4 reps 96 = numc 27648
+ 2028.172 # SPB done

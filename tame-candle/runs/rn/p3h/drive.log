@@ -1,0 +1,18 @@
+2026-12-19T15:59:21Z loading /project/flyspeck-candle-tame/proof/rn_driver.ml
+2026-12-19T15:59:23Z loading /project/flyspeck-candle-tame/proof/rn_frontier.ml
+2026-12-19T15:59:23Z loading /project/flyspeck-candle-tame/proof/rn_sub.ml
+2026-12-19T15:59:24Z loading /project/flyspeck-candle-tame/proof/rn_arch3s.ml
+2026-12-19T16:03:22Z init: 286.971 # # # RNINIT p=3 stack=1
+2026-12-19T16:03:22Z session TB at chunk 0, pops 0, segments 1
+2026-12-19T16:03:35Z chunk 1 ok: pops 16384 hints 0 stack 1799 top 1799 segs 1  compute 9.6 s  chunk 12.3 s
+2026-12-19T16:03:45Z chunk 2 ok: pops 32768 hints 0 stack 1789 top 118 segs 2  compute 10.2 s  chunk 10.7 s
+2026-12-19T16:03:55Z chunk 3 ok: pops 49152 hints 0 stack 1779 top 108 segs 2  compute 9.3 s  chunk 9.7 s
+2026-12-19T16:04:06Z chunk 4 ok: pops 65536 hints 0 stack 1812 top 141 segs 2  compute 10.6 s  chunk 11.0 s
+2026-12-19T16:04:17Z chunk 5 ok: pops 81920 hints 2 stack 1791 top 120 segs 2  compute 10.2 s  chunk 10.7 s
+2026-12-19T16:04:28Z chunk 6 ok: pops 98304 hints 4 stack 1805 top 134 segs 2  compute 9.6 s  chunk 10.1 s
+2026-12-19T16:04:39Z chunk 7 ok: pops 114688 hints 6 stack 1775 top 104 segs 2  compute 10.9 s  chunk 11.3 s
+2026-12-19T16:04:48Z chunk 8 ok: pops 131072 hints 6 stack 1780 top 109 segs 2  compute 9.0 s  chunk 9.3 s
+2026-12-19T16:04:58Z chunk 9 ok: pops 147456 hints 8 stack 1799 top 128 segs 2  compute 9.3 s  chunk 9.7 s
+2026-12-19T16:05:09Z chunk 10 ok: pops 163840 hints 13 stack 1785 top 114 segs 2  compute 9.8 s  chunk 10.0 s
+2026-12-19T16:05:26Z frontier after 163840 pops: 1785 graphs in 2 segments -> /project/flyspeck-candle-tame/runs/rn/p3h/frontier_163840.txt
+2026-12-19T16:05:26Z reference stack after 163840 pops of the whole run: 1785 graphs; the kernel stack is IDENTICAL to its top 1785 entries

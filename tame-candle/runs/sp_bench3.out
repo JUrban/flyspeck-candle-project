@@ -1,0 +1,33 @@
+  619.031 # SPB start big
+  619.212 SPB end big reps 256 = numc 512
+  619.232 SPB start baddeg
+  620.634 SPB end baddeg reps 256 = numc 3072
+  620.655 SPB start bad12
+  621.300 SPB end bad12 reps 256 = numc 0
+  621.320 SPB start extab
+  624.563 SPB end extab reps 256 = numc 136960
+  624.587 SPB start choose
+  630.701 SPB end choose reps 256 = numc 61440
+  630.725 SPB start certb+choose
+  638.128 SPB end certb+choose reps 256 = numc 45824
+  638.149 SPB start lbvx+choose
+  644.640 SPB end lbvx+choose reps 256 = numc 595456256
+  644.665 SPB start nonfinals
+  645.023 SPB end nonfinals reps 256 = numc 80384
+  645.048 SPB start minface
+  645.663 SPB end minface reps 256 = numc 197120
+  645.683 # SPB start minvert
+  646.241 SPB end minvert reps 256 = numc 180224
+  646.262 SPB start mkfinal
+  647.087 SPB end mkfinal reps 256 = numc 512000
+  647.108 SPB start shapeok
+  648.318 SPB end shapeok reps 256 = numc 45056
+  648.338 SPB start kept3
+  648.739 SPB end kept3 reps 256 = numc 45824
+  648.759 SPB start cue(all patterns)
+  651.390 SPB end cue(all patterns) reps 256 = numc 151296
+  651.410 SPB start children
+  666.427 SPB end children reps 256 = numc 151296
+  666.448 SPB start step3
+  686.138 SPB end step3 reps 256 = numc 45824
+  686.141 # SPB done

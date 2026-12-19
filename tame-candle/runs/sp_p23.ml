@@ -1,0 +1,14 @@
+print_endline "SPMARK p23 start";;
+sp_go8 3 17 (!sp_hints_ref_p3) (!sp_arch_ref_p3);;
+print_endline "SPMARK p3 run8 2^17 end";;
+sp_go7 3 17 (!sp_hints_ref_p3) (!sp_arch_ref_p3);;
+print_endline "SPMARK p3 run7 2^17 end";;
+sp_go "run3" `c_run3` 3 17 (!sp_hints_ref_p3) (!sp_arch_ref_p3);;
+print_endline "SPMARK p3 run3 2^17 end";;
+sp_go7 2 17 (!sp_hints_ref_p2) (!sp_arch_ref_p2);;
+print_endline "SPMARK p2 run7 2^17 end";;
+sp_go8 2 17 (!sp_hints_ref_p2) (!sp_arch_ref_p2);;
+print_endline "SPMARK p2 run8 2^17 end";;
+sp_go "run3" `c_run3` 2 17 (!sp_hints_ref_p2) (!sp_arch_ref_p2);;
+print_endline "SPMARK p2 run3 2^17 end";;
+sp_last := TRUTH;;

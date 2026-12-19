@@ -1,0 +1,19 @@
+{
+ "p": 3,
+ "d": 14,
+ "limit": 256,
+ "m": 128,
+ "hints": "/project/flyspeck-candle-tame/proof/rn_hints3.ml",
+ "base": "trun_base2",
+ "load": [
+  "/project/flyspeck-candle-tame/proof/rn_driver.ml",
+  "/project/flyspeck-candle-tame/proof/rn_frontier.ml",
+  "/project/flyspeck-candle-tame/proof/rn_sub.ml",
+  "/project/flyspeck-candle-tame/proof/rn_arch3s.ml"
+ ],
+ "table": "/project/flyspeck-candle-tame/runs/rn/p3_d14_w256_first12.tab",
+ "session": "TB",
+ "first_hint": 0,
+ "first_pops": 0,
+ "init": "rn_init_seed 3 (!rn_arch_enc_p3);; rn_sub_on (!rn_hex_def);;"
+}

@@ -1,0 +1,37 @@
+2026-12-19T13:33:08Z session TB at chunk 6, pops 71070, segments 2
+2026-12-19T13:33:10Z chunk 7 ok: pops 73329 hints 0 stack 43 top 0 segs 2  compute 1.8 s  chunk 1.9 s
+2026-12-19T13:33:24Z chunk 8 ok: pops 89713 hints 0 stack 39 top 39 segs 1  compute 13.5 s  chunk 13.6 s
+2026-12-19T13:33:33Z chunk 9 ok: pops 106097 hints 0 stack 47 top 47 segs 1  compute 8.4 s  chunk 8.5 s
+2026-12-19T13:33:47Z chunk 10 ok: pops 122481 hints 0 stack 79 top 79 segs 1  compute 13.7 s  chunk 13.8 s
+2026-12-19T13:33:49Z chunk 11 ok: pops 124752 hints 0 stack 47 top 0 segs 2  compute 1.8 s  chunk 2.1 s
+2026-12-19T13:34:06Z chunk 12 ok: pops 141136 hints 16 stack 72 top 72 segs 1  compute 16.5 s  chunk 16.6 s
+2026-12-19T13:34:10Z chunk 13 ok: pops 144467 hints 18 stack 40 top 0 segs 2  compute 3.4 s  chunk 3.5 s
+2026-12-19T13:34:26Z chunk 14 ok: pops 160851 hints 33 stack 38 top 38 segs 1  compute 15.7 s  chunk 15.7 s
+2026-12-19T13:34:38Z chunk 15 ok: pops 177235 hints 34 stack 72 top 72 segs 1  compute 11.6 s  chunk 11.8 s
+2026-12-19T13:34:43Z chunk 16 ok: pops 182964 hints 38 stack 40 top 0 segs 2  compute 5.4 s  chunk 5.5 s
+2026-12-19T13:35:00Z chunk 17 ok: pops 199348 hints 65 stack 45 top 45 segs 1  compute 16.8 s  chunk 16.8 s
+2026-12-19T13:35:17Z chunk 18 ok: pops 215732 hints 108 stack 51 top 51 segs 1  compute 16.2 s  chunk 16.3 s
+2026-12-19T13:35:36Z chunk 19 ok: pops 232116 hints 122 stack 40 top 40 segs 1  compute 17.8 s  chunk 18.1 s
+2026-12-19T13:35:49Z chunk 20 ok: pops 248500 hints 126 stack 72 top 72 segs 1  compute 13.0 s  chunk 13.2 s
+2026-12-19T13:35:52Z chunk 21 ok: pops 250540 hints 135 stack 40 top 0 segs 2  compute 2.2 s  chunk 2.3 s
+2026-12-19T13:36:08Z chunk 22 ok: pops 266924 hints 150 stack 51 top 51 segs 1  compute 16.3 s  chunk 16.4 s
+2026-12-19T13:36:21Z chunk 23 ok: pops 283308 hints 151 stack 36 top 36 segs 1  compute 12.3 s  chunk 12.4 s
+2026-12-19T13:36:36Z chunk 24 ok: pops 299692 hints 163 stack 60 top 60 segs 1  compute 15.1 s  chunk 15.2 s
+2026-12-19T13:36:53Z chunk 25 ok: pops 316076 hints 185 stack 61 top 61 segs 1  compute 16.6 s  chunk 16.8 s
+2026-12-19T13:37:10Z chunk 26 ok: pops 332460 hints 227 stack 60 top 60 segs 1  compute 15.9 s  chunk 16.0 s
+2026-12-19T13:37:25Z chunk 27 ok: pops 348844 hints 239 stack 57 top 57 segs 1  compute 14.4 s  chunk 14.6 s
+2026-12-19T13:37:45Z chunk 28 ok: pops 365228 hints 297 stack 39 top 39 segs 1  compute 19.1 s  chunk 19.2 s
+2026-12-19T13:38:05Z chunk 29 ok: pops 381612 hints 388 stack 49 top 49 segs 1  compute 18.3 s  chunk 18.5 s
+2026-12-19T13:38:21Z chunk 30 ok: pops 397996 hints 431 stack 69 top 69 segs 1  compute 15.3 s  chunk 15.5 s
+2026-12-19T13:38:23Z chunk 31 ok: pops 398794 hints 431 stack 37 top 0 segs 2  compute 1.2 s  chunk 1.3 s
+2026-12-19T13:38:40Z chunk 32 ok: pops 415178 hints 451 stack 28 top 28 segs 1  compute 16.7 s  chunk 16.7 s
+2026-12-19T13:38:52Z chunk 33 ok: pops 431562 hints 451 stack 20 top 20 segs 1  compute 11.9 s  chunk 12.0 s
+2026-12-19T13:39:08Z chunk 34 ok: pops 447946 hints 469 stack 59 top 59 segs 1  compute 15.7 s  chunk 15.8 s
+2026-12-19T13:39:23Z chunk 35 ok: pops 464330 hints 480 stack 38 top 38 segs 1  compute 15.2 s  chunk 15.3 s
+2026-12-19T13:39:40Z chunk 36 ok: pops 480714 hints 499 stack 45 top 45 segs 1  compute 15.9 s  chunk 16.0 s
+2026-12-19T13:39:45Z chunk 37 ok: pops 488424 hints 501 stack 0 top 0 segs 1  compute 5.4 s  chunk 5.4 s
+2026-12-19T13:39:45Z the stack is empty after chunk 37: run finished (END chunks=37 pops=488424 hints=501 expanded=312262 stack=0 max_stack=98 max_topseg=98 max_segs=2 early_chunks=9 idle_steps=117784)
+2026-12-19T13:39:46Z final (chunk 37, pops 488424, segments 0): theorem bound to rn_thm_p0w
+ 1917.464 # RNFINAL |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+RNFINAL |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+

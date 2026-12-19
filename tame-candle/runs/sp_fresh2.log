@@ -1,0 +1,73 @@
+live TA ready
+=== proof/tame2d_gen.ml
+   31.934 #   TAME2D_LOADED
+=== proof/layb13.ml
+   32.657 #   LAYB13_LOADED
+=== proof/sp_drv.ml
+   32.885 # SP_DRV_LOADED
+=== proof/sp_tame4_gen.ml
+   47.061 #   SP_TAME4_LOADED
+=== proof/sp_layb14.ml
+   48.318 #   SP_LAYB14_LOADED
+=== proof/sp_layb15.ml
+   48.654 #   SP_LAYB15_LOADED axioms=3
+=== proof/sp_final.ml
+   49.358 # SP_FINAL_LOADED
+=== proof/sp_tame5_gen.ml
+   54.939 #   SP_TAME5_LOADED
+=== proof/sp_layb16.ml
+   55.392 #   SP_LAYB16_LOADED axioms=3
+=== proof/sp_tame6_gen.ml
+   61.972 #   SP_TAME6_LOADED
+=== proof/sp_layb17.ml
+   62.753 #   SP_LAYB17_LOADED axioms=3
+=== proof/sp_final6.ml
+   63.160 # SP_FINAL6_LOADED
+=== proof/sp_tame7_gen.ml
+   70.502 #   SP_TAME7_LOADED
+=== proof/sp_layb18.ml
+   71.450 #   SP_LAYB18_LOADED axioms=3
+=== proof/sp_final7.ml
+   72.211 # SP_FINAL7_LOADED
+=== proof/sp_tame8_gen.ml
+   82.182 #   SP_TAME8_LOADED
+=== proof/sp_layb19.ml
+   83.066 #   SP_LAYB19_LOADED axioms=3
+=== proof/sp_final8.ml
+   83.415 # SP_FINAL8_LOADED
+=== proof/sp_tame9_gen.ml
+   95.094 #   SP_TAME9_LOADED
+=== proof/sp_layb20.ml
+   96.012 #   SP_LAYB20_LOADED axioms=3
+=== proof/sp_final9.ml
+   96.430 # SP_FINAL9_LOADED
+=== proof/sp_tame10_gen.ml
+  103.616 #   SP_TAME10_LOADED
+=== proof/sp_layb21.ml
+  104.505 #   SP_LAYB21_LOADED axioms=3
+=== proof/sp_final10.ml
+  104.909 # SP_FINAL10_LOADED
+=== final runs
+  105.060 #   SPMARK final run10 2^20 start
+  179.547 # TGRUN run10 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  179.552 # SPMARK final run10 2^20 end
+  180.491 # SPCOVER10 p=0 graphs popped 322945
+  180.505 # SPCOVER10 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  180.507 # SPMARK final run7 2^20 start
+  250.998 # TGRUN run7 p=0 d=20 stack=0 hints_left=0 ok=1 visited=322945
+  251.002 # SPMARK final run7 2^20 end
+  251.499 # SPCOVER7 p=0 graphs popped 322945
+  251.514 # SPCOVER7 THEOREM |- covered (garch tri_archive) 0 (Seed 0)  hyps=0 axioms=3
+  251.519 # # SPMARK final covers end
+=== theorems
+68
+=== reduced hints
+SPHINTS p1 reduced: hints 120 archive 99
+SPHINTS p2 reduced: hints 150 archive 134
+SPHINTS p3 reduced: hints 150 archive 97
+=== checkpoint tspeed7
+total 913160
+drwxrwxr-x 1 mptp mptp        90 Dec 19 15:28 .
+drwxrwxr-x 1 mptp mptp        20 Dec 19 15:28 ..
+-rw------- 1 mptp mptp 935072474 Dec 19 15:28 ckpt_cake_d26a4556-40000-2d6a25c3b88f6c.dmtcp
+=== done 15:28:31

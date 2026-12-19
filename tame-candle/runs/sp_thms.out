@@ -1,0 +1,269 @@
+  251.768 # SPTHM X_STEP3 |- forall st szs arch.
+  251.768        x_step3 st szs arch = x_step2 st szs arch  [hyps 0]
+  251.772 SPTHM X_RUN3 |- forall fuel st szs arch.
+  251.772        x_run3 fuel st szs arch = x_run2 fuel st szs arch  [hyps 0]
+  251.775 # SPTHM X_SPLITFACE4 |- forall g r1 r2 old ws.
+  251.775        x_splitface4 g r1 r2 old ws =
+  251.775        x_splitface g r1 r2 old ws  [hyps 0]
+  251.779 SPTHM X_SUBDIV4 |- forall vos g f u ws.
+  251.779        x_subdiv4 vos g f u ws = x_subdiv vos g f u ws  [hyps 0]
+  251.782 SPTHM X_SUBDIVFACE4 |- forall vos g f.
+  251.782        x_subdivface4 vos g f = x_subdivface vos g f  [hyps 0]
+  251.786 # SPTHM CNTV |- forall vos g f u ws.
+  251.786        FST (SND (x_subdiv vos g f u ws)) =
+  251.786        x_cntv vos (FST (SND g)) (x_lenn ws)  [hyps 0]
+  251.789 SPTHM CNTVF |- forall vos g f.
+  251.789        FST (SND (x_subdivface vos g f)) =
+  251.789        x_cntvf vos (FST (SND g))  [hyps 0]
+  251.793 SPTHM X_GENPOLY4 |- forall en g f orb.
+  251.793        x_genpoly4 en g f orb =
+  251.793        FILTER (\c. ~(15 < FST (SND c)))
+  251.793        (x_genpoly en g f orb)  [hyps 0]
+  251.797 SPTHM X_GENSIZES4 |- forall szs g f orb master lst.
+  251.797        x_gensizes4 szs g f orb master lst =
+  251.797        FILTER (\c. ~(15 < FST (SND c)))
+  251.797        (x_gensizes szs g f orb master lst)  [hyps 0]
+  251.800 # SPTHM X_MINFACE4 |- forall l d. x_minface4 l d = x_minface l d  [hyps 0]
+  251.804 SPTHM X_MINVERT4 |- forall l hs d. x_minvert4 l hs d = x_minvert l hs d  [hyps 0]
+  251.807 SPTHM X_CHILDREN4 |- forall g szs.
+  251.807        ~x_isnilf (x_nonfinals (FST g))
+  251.807        ==> x_children4 g szs
+  251.807            (x_minface (x_nonfinals (FST g)) ([],false)) =
+  251.807            FILTER (\c. ~(15 < FST (SND c)))
+  251.807            (x_children g szs)  [hyps 0]
+  251.811 # SPTHM X_SHAPEOK4 |- forall g ks.
+  251.811        x_shapeok4 g ks
+  251.811        (FST
+  251.811        (x_minface (x_nonfinals (FST g)) ([],false))) <=>
+  251.811        x_shapeok g ks  [hyps 0]
+  251.814 SPTHM CHEAPBAD |- forall fls v n.
+  251.814        x_cheapbad fls v n
+  251.814        ==> x_baddeg fls v n \/ x_bad12 fls v n  [hyps 0]
+  251.818 SPTHM CHEAP_COVER |- forall G p g.
+  251.818        15 < FST (SND g) \/
+  251.818        x_cheapbad (FST (SND (SND g))) 0 (FST (SND g))
+  251.818        ==> covered G p g  [hyps 0]
+  251.821 # SPTHM FILTER_COVER |- forall G p l.
+  251.821        ALL (covered G p)
+  251.821        (FILTER (\c. ~(15 < FST (SND c))) l)
+  251.821        ==> ALL (covered G p) l  [hyps 0]
+  251.825 SPTHM PRUNE_VS |- forall G p g vs.
+  251.825        x_certb g vs /\ 15410 <= x_lbvx g vs
+  251.825        ==> covered G p g  [hyps 0]
+  251.828 SPTHM X_CERTLB4 |- forall g vs. x_certlb4 g vs = x_certb g vs,x_lbvx g vs  [hyps 0]
+  251.832 # SPTHM KEPT_COVER_VS |- forall G p g vs.
+  251.832        p <= 3 /\ ~finalGraph g /\
+  251.832        x_shapeok g
+  251.832        (x_keptv g (upt 3 (SUC (maxGon p))) vs) /\
+  251.832        ALL (covered G p)
+  251.832        (x_children g
+  251.832        (x_keptv g (upt 3 (SUC (maxGon p))) vs))
+  251.832        ==> covered G p g  [hyps 0]
+  251.836 SPTHM X_KEPT4 |- forall g szs vs.
+  251.836        x_kept4
+  251.836        (FST (x_minface (x_nonfinals (FST g)) ([],false)))
+  251.836        (FST (SND g)) szs (x_certb g vs) (x_lbvx g vs) =
+  251.836        x_keptv g szs vs  [hyps 0]
+  251.840 SPTHM KEPT_COVER4 |- forall G p g vs.
+  251.840        p <= 3 /\ ~finalGraph g /\
+  251.840        x_shapeok g
+  251.840        (x_keptv g (upt 3 (SUC (maxGon p))) vs) /\
+  251.840        ALL (covered G p)
+  251.840        (FILTER (\c. ~(15 < FST (SND c)))
+  251.840        (x_children g
+  251.840        (x_keptv g (upt 3 (SUC (maxGon p))) vs)))
+  251.840        ==> covered G p g  [hyps 0]
+  251.843 # SPTHM STEP4_INV |- forall p st arch.
+  251.843        p <= 3
+  251.843        ==> inv3 p arch st
+  251.843            (x_step4 st (upt 3 (SUC (maxGon p))) arch)  [hyps 0]
+  251.847 SPTHM COVER_FROM_RUN4 |- forall p fuel g0 hs arch hs' c.
+  251.847        p <= 3 /\
+  251.847        x_run4 fuel ([g0],hs,true,0) (upt 3 (SUC (maxGon p)))
+  251.847        arch = [],hs',true,c ==> covered (garch arch) p g0  [hyps 0]
+  251.850 # SPTHM X_RESTSUM5 |- forall fs aa. x_restsum5 fs aa = x_restsum fs aa  [hyps 0]
+  251.854 SPTHM X_CNTSF |- forall fa. x_cntsf fa = x_cnt3 fa,x_cnt4 fa,x_cnt5 fa  [hyps 0]
+  251.857 SPTHM X_CERTPASS |- forall vs fls n.
+  251.857        x_certpass vs fls n (x_lenc fls) =
+  251.857        x_allvok vs fls n,x_relfaces vs fls,x_sumbound vs fls  [hyps 0]
+  251.861 SPTHM X_CERTLB5 |- forall g vs. x_certlb5 g vs = x_certb g vs,x_lbvx g vs  [hyps 0]
+  251.864 # SPTHM STEP5_INV |- forall p st arch.
+  251.864        p <= 3
+  251.864        ==> inv3 p arch st
+  251.864            (x_step5 st (upt 3 (SUC (maxGon p))) arch)  [hyps 0]
+  251.868 SPTHM COVER_FROM_RUN5 |- forall p fuel g0 hs arch hs' c.
+  251.868        p <= 3 /\
+  251.868        x_run5 fuel ([g0],hs,true,0) (upt 3 (SUC (maxGon p)))
+  251.868        arch = [],hs',true,c ==> covered (garch arch) p g0  [hyps 0]
+  251.872 # SPTHM VBADAT_COVER |- forall G p c v.
+  251.872        v < FST (SND c) /\
+  251.872        x_vbad (x_nthc (FST (SND (SND c))) v)
+  251.872        ==> covered G p c  [hyps 0]
+  251.875 SPTHM CHEAPAT_COVER |- forall vos G p c.
+  251.875        x_cheapat vos (FST (SND (SND c))) (FST (SND c))
+  251.875        ==> covered G p c  [hyps 0]
+  251.879 SPTHM GENPOLY6_COVER |- forall en g f orb tb G p.
+  251.879        ALL (\e. covered G p (FST e))
+  251.879        (x_genpoly6 en g f orb tb)
+  251.879        ==> ALL (covered G p) (x_genpoly en g f orb)  [hyps 0]
+  251.884 # SPTHM CHILDREN6_COVER |- forall g szs tb G p.
+  251.884        ~x_isnilf (x_nonfinals (FST g)) /\
+  251.884        ALL (\e. covered G p (FST e))
+  251.884        (x_children6 g szs
+  251.884         (x_minface (x_nonfinals (FST g)) ([],false)) tb)
+  251.884        ==> ALL (covered G p) (x_children g szs)  [hyps 0]
+  251.888 SPTHM STEP6_INV |- forall p st arch.
+  251.888        p <= 3
+  251.888        ==> inv6 p arch st
+  251.888            (x_step6 st (upt 3 (SUC (maxGon p))) arch)  [hyps 0]
+  251.891 SPTHM COVER_FROM_RUN6 |- forall p fuel g0 tb0 hs arch hs' c.
+  251.891        p <= 3 /\
+  251.891        x_run6 fuel ([g0,tb0],hs,true,0)
+  251.891        (upt 3 (SUC (maxGon p))) arch = [],hs',true,c
+  251.891        ==> covered (garch arch) p g0  [hyps 0]
+  251.893 # SPTHM PRUNE_SB |- forall G p g vs.
+  251.893        15410 <= x_sumbound vs (FST (SND (SND g))) /\
+  251.893        x_certb g vs ==> covered G p g  [hyps 0]
+  251.895 SPTHM ALLSIZES_COVER |- forall G p g.
+  251.895        p <= 3 /\ ~finalGraph g /\
+  251.895        x_shapeok g (upt 3 (SUC (maxGon p))) /\
+  251.895        ALL (covered G p)
+  251.895        (x_children g (upt 3 (SUC (maxGon p))))
+  251.895        ==> covered G p g  [hyps 0]
+  251.897 SPTHM X_KEPT7 |- forall fv n szs cp g lb.
+  251.897        x_kept7 fv n szs cp g lb =
+  251.897        x_kept4 fv n szs (x_certok7 cp g) lb  [hyps 0]
+  251.899 # SPTHM CHILDREN7_COVER |- forall g szs tb fsum G p.
+  251.899        ~x_isnilf (x_nonfinals (FST g)) /\
+  251.899        ALL (\e. covered G p (FST e))
+  251.899        (x_children7 g szs
+  251.899         (x_minface (x_nonfinals (FST g)) ([],false)) tb
+  251.899        fsum) ==> ALL (covered G p) (x_children g szs)  [hyps 0]
+  251.901 SPTHM STEP7_INV |- forall p st arch.
+  251.901        p <= 3
+  251.901        ==> inv7 p arch st
+  251.901            (x_step7 st (upt 3 (SUC (maxGon p))) arch)  [hyps 0]
+  251.903 SPTHM COVER_PARTIAL7 |- forall p fuel g0 tb0 fs0 hs arch stk' hs' c.
+  251.903        p <= 3 /\
+  251.903        x_run7 fuel ([g0,tb0,fs0],hs,true,0)
+  251.903        (upt 3 (SUC (maxGon p))) arch = stk',hs',true,c /\
+  251.903        ALL (\e. covered (garch arch) p (FST e)) stk'
+  251.903        ==> covered (garch arch) p g0  [hyps 0]
+  251.905 # SPTHM COVER_FROM_RUN7 |- forall p fuel g0 tb0 fs0 hs arch hs' c.
+  251.905        p <= 3 /\
+  251.905        x_run7 fuel ([g0,tb0,fs0],hs,true,0)
+  251.905        (upt 3 (SUC (maxGon p))) arch = [],hs',true,c
+  251.905        ==> covered (garch arch) p g0  [hyps 0]
+  251.907 # SPTHM NBFIND |- forall orb fls a b.
+  251.907        x_nbfind (x_mknbl orb fls) a b fls <=>
+  251.907        x_isnb (x_nthc fls a) a b  [hyps 0]
+  251.909 SPTHM X_CUE8 |- forall is g f orb o2.
+  251.909        x_cue8 is g f orb
+  251.909        (x_mknbl o2 (FST (SND (SND g)))) <=> x_cue is g f orb  [hyps 0]
+  251.911 SPTHM ENOKS_LT |- forall szs master lst m.
+  251.911        ALL (\k. k < m) master /\ 0 < m /\ lst < m
+  251.911        ==> x_enoks szs master lst m  [hyps 0]
+  251.913 SPTHM SHAPEOK8 |- forall g ks.
+  251.913        x_shapeok8 g
+  251.913        (FST (x_minface (x_nonfinals (FST g)) ([],false)))
+  251.913        ==> x_shapeok g ks  [hyps 0]
+  251.915 # SPTHM CHILDREN8_COVER |- forall g szs tb fsum G p.
+  251.915        ~x_isnilf (x_nonfinals (FST g)) /\
+  251.915        ALL (\e. covered G p (FST e))
+  251.915        (x_children8 g szs
+  251.915         (x_minface (x_nonfinals (FST g)) ([],false)) tb
+  251.915        fsum) ==> ALL (covered G p) (x_children g szs)  [hyps 0]
+  251.917 SPTHM STEP8_INV |- forall p st arch.
+  251.917        p <= 3
+  251.917        ==> inv7 p arch st
+  251.917            (x_step8 st (upt 3 (SUC (maxGon p))) arch)  [hyps 0]
+  251.920 SPTHM RUN8_INV |- forall p.
+  251.920        p <= 3
+  251.920        ==> (forall fuel st arch.
+  251.920                 inv7 p arch st
+  251.920                 (x_run8 fuel st (upt 3 (SUC (maxGon p)))
+  251.920                 arch))  [hyps 0]
+  251.922 # SPTHM COVER_PARTIAL8 |- forall p fuel g0 tb0 fs0 hs arch stk' hs' c.
+  251.922        p <= 3 /\
+  251.922        x_run8 fuel ([g0,tb0,fs0],hs,true,0)
+  251.922        (upt 3 (SUC (maxGon p))) arch = stk',hs',true,c /\
+  251.922        ALL (\e. covered (garch arch) p (FST e)) stk'
+  251.922        ==> covered (garch arch) p g0  [hyps 0]
+  251.924 SPTHM COVER_FROM_RUN8 |- forall p fuel g0 tb0 fs0 hs arch hs' c.
+  251.924        p <= 3 /\
+  251.924        x_run8 fuel ([g0,tb0,fs0],hs,true,0)
+  251.924        (upt 3 (SUC (maxGon p))) arch = [],hs',true,c
+  251.924        ==> covered (garch arch) p g0  [hyps 0]
+  251.929 # SPTHM axioms 3
+  251.986 #   SPTHM MINVH |- forall l hs d.
+  251.986        x_minvh l hs d =
+  251.986        x_minvert l hs d,x_nthn hs (x_minvert l hs d)  [hyps 0]
+  251.992 SPTHM SUBDIVP |- forall vos g f u ws.
+  251.992        x_mkfinal (SND (x_subdivp vos g f u ws))
+  251.992        (FST (x_subdivp vos g f u ws)) =
+  251.992        x_subdiv vos g f u ws  [hyps 0]
+  251.996 SPTHM SUBDIVFACEP |- forall vos g f.
+  251.997        (if FST (x_subdivfacep vos g f)
+  251.997         then x_mkfinal (SND (SND (x_subdivfacep vos g f)))
+  251.997              (FST (SND (x_subdivfacep vos g f)))
+  251.997         else FST (SND (x_subdivfacep vos g f))) =
+  251.997        x_subdivface vos g f  [hyps 0]
+  252.000 SPTHM DEGBAD_COVER |- forall vos G p f1 g1.
+  252.000        x_degbad vos (FST (SND (SND g1))) (FST (SND g1))
+  252.000        ==> covered G p (x_mkfinal f1 g1)  [hyps 0]
+  252.004 # SPTHM DEGBADP_COVER |- forall vos g f G p.
+  252.004        FST (x_subdivfacep vos g f) /\
+  252.004        x_degbad vos
+  252.004        (FST (SND (SND (FST (SND (x_subdivfacep vos g f))))))
+  252.004        (FST (SND (FST (SND (x_subdivfacep vos g f)))))
+  252.004        ==> covered G p (x_subdivface vos g f)  [hyps 0]
+  252.007 SPTHM SCANAT_COVER |- forall vs G p c tb.
+  252.007        FST
+  252.007        (x_scanat vs (FST (SND (SND c))) (FST (SND c)) tb)
+  252.007        ==> covered G p c  [hyps 0]
+  252.010 SPTHM GENPOLY9_COVER |- forall en g f orb tb fsum G p.
+  252.010        ALL (\e. covered G p (FST e))
+  252.010        (x_genpoly9 en g f orb tb fsum)
+  252.010        ==> ALL (covered G p) (x_genpoly en g f orb)  [hyps 0]
+  252.012 # SPTHM STEP9_INV |- forall p st arch.
+  252.012        p <= 3
+  252.012        ==> inv7 p arch st
+  252.012            (x_step9 st (upt 3 (SUC (maxGon p))) arch)  [hyps 0]
+  252.014 SPTHM COVER_FROM_RUN9 |- forall p fuel g0 tb0 fs0 hs arch hs' c.
+  252.015        p <= 3 /\
+  252.015        x_run9 fuel ([g0,tb0,fs0],hs,true,0)
+  252.015        (upt 3 (SUC (maxGon p))) arch = [],hs',true,c
+  252.015        ==> covered (garch arch) p g0  [hyps 0]
+  252.017 # SPTHM GENPOLY10_COVER |- forall en g f orb tb fsum o2 G p.
+  252.017        ALL (\e. covered G p (FST e))
+  252.017        (x_genpoly10 en g f orb tb fsum
+  252.017        (x_mknbl o2 (FST (SND (SND g)))))
+  252.017        ==> ALL (covered G p) (x_genpoly en g f orb)  [hyps 0]
+  252.019 SPTHM CHILDREN10_COVER |- forall g szs tb fsum G p.
+  252.019        ~x_isnilf (x_nonfinals (FST g)) /\
+  252.019        ALL (\e. covered G p (FST e))
+  252.019        (x_children10 g szs
+  252.019         (x_minface (x_nonfinals (FST g)) ([],false)) tb
+  252.019        fsum) ==> ALL (covered G p) (x_children g szs)  [hyps 0]
+  252.021 SPTHM STEP10_INV |- forall p st arch.
+  252.021        p <= 3
+  252.021        ==> inv7 p arch st
+  252.021            (x_step10 st (upt 3 (SUC (maxGon p))) arch)  [hyps 0]
+  252.023 # SPTHM RUN10_INV |- forall p.
+  252.023        p <= 3
+  252.023        ==> (forall fuel st arch.
+  252.023                 inv7 p arch st
+  252.023                 (x_run10 fuel st (upt 3 (SUC (maxGon p)))
+  252.023                 arch))  [hyps 0]
+  252.025 SPTHM COVER_PARTIAL10 |- forall p fuel g0 tb0 fs0 hs arch stk' hs' c.
+  252.025        p <= 3 /\
+  252.025        x_run10 fuel ([g0,tb0,fs0],hs,true,0)
+  252.025        (upt 3 (SUC (maxGon p))) arch = stk',hs',true,c /\
+  252.025        ALL (\e. covered (garch arch) p (FST e)) stk'
+  252.025        ==> covered (garch arch) p g0  [hyps 0]
+  252.027 SPTHM COVER_FROM_RUN10 |- forall p fuel g0 tb0 fs0 hs arch hs' c.
+  252.027        p <= 3 /\
+  252.027        x_run10 fuel ([g0,tb0,fs0],hs,true,0)
+  252.027        (upt 3 (SUC (maxGon p))) arch = [],hs',true,c
+  252.027        ==> covered (garch arch) p g0  [hyps 0]
+  252.031 # SPTHM axioms 3

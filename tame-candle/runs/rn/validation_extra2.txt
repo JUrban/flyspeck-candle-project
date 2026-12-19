@@ -1,0 +1,10 @@
+Events of run p0sl1:
+
+- 2026-12-19T15:55:38Z session restored from checkpoint trun_base2
+- stack comparison: reference stack after 348844 pops: 57 graphs; the kernel stack is IDENTICAL to its top 57 entries
+- after chunk 12 (171609 pops): partial theorem `ALL COV <57 graphs> ==> ALL COV <the 72 start graphs>`, antecedents=1 hyps=0 axioms=3 (PROVED, bound in the session)
+
+Events of run p3h:
+
+- stack comparison: reference stack after 163840 pops: 1785 graphs; the kernel stack is IDENTICAL to its top 1785 entries
+

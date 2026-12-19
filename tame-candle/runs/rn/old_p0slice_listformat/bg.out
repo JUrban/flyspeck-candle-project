@@ -1,0 +1,68 @@
+2026-12-19T13:47:08Z loading /project/flyspeck-candle-tame/proof/rn_driver.ml
+2026-12-19T13:47:10Z loading /project/flyspeck-candle-tame/proof/rn_frontier.ml
+2026-12-19T13:47:10Z loading /project/flyspeck-candle-tame/runs/rn/p0part1/start.ml
+2026-12-19T13:48:13Z init: 2424.679 # # # RNINIT p=0 stack=11
+2026-12-19T13:48:13Z session TB at chunk 0, pops 0, segments 1
+2026-12-19T13:48:29Z chunk 1 ok: pops 16384 hints 15 stack 52 top 52 segs 1  compute 15.0 s  chunk 15.1 s
+2026-12-19T13:48:45Z chunk 2 ok: pops 32768 hints 29 stack 17 top 17 segs 1  compute 15.9 s  chunk 15.9 s
+2026-12-19T13:48:48Z chunk 3 ok: pops 37949 hints 29 stack 0 top 0 segs 1  compute 2.7 s  chunk 2.7 s
+2026-12-19T13:48:48Z the stack is empty after chunk 3: run finished (END chunks=3 pops=37949 hints=29 expanded=24462 stack=0 max_stack=87 max_topseg=87 max_segs=1 early_chunks=1 idle_steps=11203)
+2026-12-19T13:48:49Z final (chunk 3, pops 37949, segments 0): theorem bound to rn_thm_p0part1
+ 2460.042 # RNFINAL |- ALL (covered (garch tri_archive) 0)
+RNFINAL |- ALL (covered (garch tri_archive) 0)
+ 2460.042    [[[0; 1; 2],true; [0; 2; 3],true; [3; 2; 4],true;
+ 2460.042      [4; 2; 5],true; [5; 2; 6],true; [6; 2; 1],true;
+ 2460.042      [6; 1; 7],true; [7; 1; 8],true; [8; 1; 3],true;
+ 2460.042      [1; 0; 3],false; [3; 4; 5; 6; 7; 8],false],9,
+ 2460.042     [[[0; 1; 2],true; [1; 0; 3],false; [0; 2; 3],true];
+ 2460.042      [[0; 1; 2],true; [6; 2; 1],true; [6; 1; 7],true;
+ 2460.042       [7; 1; 8],true; [8; 1; 3],true; [1; 0; 3],false];
+ 2460.042      [[0; 1; 2],true; [0; 2; 3],true; [3; 2; 4],true;
+ 2460.042       [4; 2; 5],true; [5; 2; 6],true; [6; 2; 1],true];
+ 2460.042      [[1; 0; 3],false; [8; 1; 3],true;
+ 2460.042       [3; 4; 5; 6; 7; 8],false; [3; 2; 4],true;
+ 2460.042       [0; 2; 3],true];
+ 2460.042      [[3; 4; 5; 6; 7; 8],false; [4; 2; 5],true;
+ 2460.043       [3; 2; 4],true];
+ 2460.043      [[3; 4; 5; 6; 7; 8],false; [5; 2; 6],true;
+ 2460.043       [4; 2; 5],true];
+ 2460.043      [[3; 4; 5; 6; 7; 8],false; [6; 1; 7],true;
+ 2460.043       [6; 2; 1],true; [5; 2; 6],true];
+ 2460.043      [[3; 4; 5; 6; 7; 8],false; [7; 1; 8],true;
+ 2460.043       [6; 1; 7],true];
+ 2460.043      [[3; 4; 5; 6; 7; 8],false; [8; 1; 3],true;
+ 2460.043       [7; 1; 8],true]],[0; 0; 0; 1; 1; 1; 1; 1; 1];
+ 2460.043     [[0; 1; 2],true; [0; 2; 3],true; [3; 2; 4],true;
+ 2460.043      [4; 2; 5],true; [5; 2; 6],true; [6; 2; 1],true;
+ 2460.043      [6; 1; 7],true; [7; 1; 8],true; [8; 1; 4],true;
+ 2460.043      [1; 0; 3; 4],false; [4; 5; 6; 7; 8],false],9,
+ 2460.043     [[[0; 1; 2],true; [1; 0; 3; 4],false; [0; 2; 3],true];
+ 2460.043      [[0; 1; 2],true; [6; 2; 1],true; [6; 1; 7],true;
+ 2460.043       [7; 1; 8],true; [8; 1; 4],true; [1; 0; 3; 4],false];
+ 2460.043      [[0; 1; 2],true; [0; 2; 3],true; [3; 2; 4],true;
+ 2460.043       [4; 2; 5],true; [5; 2; 6],true; [6; 2; 1],true];
+ 2460.043      [[1; 0; 3; 4],false; [3; 2; 4],true; [0; 2; 3],true];
+ 2460.043      [[1; 0; 3; 4],false; [8; 1; 4],true;
+ 2460.043       [4; 5; 6; 7; 8],false; [4; 2; 5],true;
+ 2460.043       [3; 2; 4],true];
+ 2460.043      [[4; 5; 6; 7; 8],false; [5; 2; 6],true;
+ 2460.043       [4; 2; 5],true];
+ 2460.043      [[4; 5; 6; 7; 8],false; [6; 1; 7],true; [6; 2; 1],true;
+ 2460.043       [5; 2; 6],true];
+ 2460.043      [[4; 5; 6; 7; 8],false; [7; 1; 8],true;
+ 2460.043       [6; 1; 7],true];
+ 2460.043      [[4; 5; 6; 7; 8],false; [8; 1; 4],true;
+ 2460.043       [7; 1; 8],true]],[0; 0; 0; 1; 1; 1; 1; 1; 1];
+ 2460.043     [[0; 1; 2],true; [0; 2; 3],true; [3; 2; 4],true;
+ 2460.043      [4; 2; 5],true; [5; 2; 6],true; [6; 2; 1],true;
+ 2460.043      [6; 1; 7],true; [7; 1; 8],true; [8; 1; 5],true;
+ 2460.043      [1; 0; 3; 4; 5],false; [5; 6; 7; 8],false],9,
+ 2460.043     [[[0; 1; 2],true; [1; 0; 3; 4; 5],false;
+ 2460.043       [0; 2; 3],true];
+ 2460.043      [[0; 1; 2],true; [6; 2; 1],true; [6; 1; 7],true;
+ 2460.043       [7; 1; 8],true; [8; 1; 5],true;
+ 2460.043       [1; 0; 3; 4; 5],false];
+ 2460.043      [[0; 1; 2],true; [0; 2; 3],true; [3; 2; 4],tru
+2026-12-19T13:48:49Z loading /project/flyspeck-candle-tame/proof/rn_driver.ml
+2026-12-19T13:48:52Z loading /project/flyspeck-candle-tame/proof/rn_frontier.ml
+2026-12-19T13:48:52Z loading /project/flyspeck-candle-tame/runs/rn/p0slice/start.ml

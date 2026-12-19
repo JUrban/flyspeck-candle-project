@@ -1,0 +1,15 @@
+# start stack: entries 0..71 of the 72-entry stack after 177235 pops; before it: first_pops=177235 first_hint=34
+# p=0 d=14 limit=64 m=32 : C k pops hints stack topseg nsegs
+C 1 5729 4 40 0 2
+C 2 22113 31 45 45 1
+C 3 38497 74 51 51 1
+C 4 54881 88 40 40 1
+C 5 71265 92 72 72 1
+C 6 73305 101 40 0 2
+C 7 89689 116 51 51 1
+C 8 106073 117 36 36 1
+C 9 122457 129 60 60 1
+C 10 138841 151 61 61 1
+C 11 155225 193 60 60 1
+C 12 171609 205 57 57 1
+END chunks=12 pops=171609 hints=205 stack=57

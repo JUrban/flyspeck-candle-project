@@ -1,0 +1,35 @@
+   31.663 MARK live-ready-TA
+   31.669 # MARK live-ready-TA
+   31.673 # MARK live-ready-TA
+   31.677 # MARK live-ready-TA
+   31.680 # MARK live-ready-TA
+   31.683 # MARK live-ready-TA
+   31.685 # MARK live-ready-TA
+   31.687 # MARK live-ready-TA
+   31.690 # MARK live-ready-TA
+   31.692 # MARK live-ready-TA
+   31.694 # MARK live-ready-TA
+   31.696 # MARK live-ready-TA
+   31.698 # MARK live-ready-TA
+   31.700 # MARK live-ready-TA
+   31.702 # MARK live-ready-TA
+   31.704 # MARK live-ready-TA
+   31.707 # MARK live-ready-TA
+   31.709 # MARK live-ready-TA
+   31.711 # MARK live-ready-TA
+   31.713 # MARK live-ready-TA
+   31.715 # MARK live-ready-TA
+   31.717 # MARK live-ready-TA
+   31.719 # MARK live-ready-TA
+   31.721 # MARK live-ready-TA
+   31.723 # MARK live-ready-TA
+   31.725 # MARK live-ready-TA
+   31.727 # MARK live-ready-TA
+   31.729 # MARK live-ready-TA
+   31.731 # MARK live-ready-TA
+   31.733 # MARK live-ready-TA
+   31.735 # MARK live-ready-TA
+   31.737 # MARK live-ready-TA
+   82.480 # SPHINTS check p3 500 369
+   82.485 # SPMARK p3scale start
+  143.086 # Program exited with nonzero exit code.

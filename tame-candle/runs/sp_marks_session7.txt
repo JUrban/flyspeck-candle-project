@@ -1,0 +1,37 @@
+   32.568 MARK live-ready-TA
+   32.573 # MARK live-ready-TA
+   32.577 # MARK live-ready-TA
+   32.581 # MARK live-ready-TA
+   32.584 # MARK live-ready-TA
+   32.586 # MARK live-ready-TA
+   32.589 # MARK live-ready-TA
+   32.591 # MARK live-ready-TA
+   32.593 # MARK live-ready-TA
+   32.595 # MARK live-ready-TA
+   32.597 # MARK live-ready-TA
+   32.600 # MARK live-ready-TA
+   32.602 # MARK live-ready-TA
+   32.604 # MARK live-ready-TA
+   32.606 # MARK live-ready-TA
+   32.608 # MARK live-ready-TA
+   32.610 # MARK live-ready-TA
+   32.612 # MARK live-ready-TA
+   32.614 # MARK live-ready-TA
+   32.616 # MARK live-ready-TA
+   32.618 # MARK live-ready-TA
+   32.620 # MARK live-ready-TA
+   32.622 # MARK live-ready-TA
+   32.624 # MARK live-ready-TA
+   32.627 # MARK live-ready-TA
+   32.629 # MARK live-ready-TA
+   32.631 # MARK live-ready-TA
+   32.634 # MARK live-ready-TA
+   32.636 # MARK live-ready-TA
+   32.638 # MARK live-ready-TA
+   32.641 # MARK live-ready-TA
+   32.643 # MARK live-ready-TA
+   32.645 # MARK live-ready-TA
+   79.963 # SPMARK p3scale2 start
+  167.425 # TGRUN run3 p=3 d=18 stack=3612 hints_left=479 ok=1 visited=262144
+  167.429 # SPMARK p3 run3 2^18 end
+  505.865 # Program exited with nonzero exit code.

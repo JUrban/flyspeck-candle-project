@@ -1,0 +1,12 @@
+; repetition wrapper for the micro-benchmarks of sp_bench.sx
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(use sp_bench.sx)
+(def b_any ((w N) (l (L graph)) (szs (L N))) N
+  (if (= w 0) (b_big l) (if (= w 1) (b_baddeg l) (if (= w 2) (b_bad12 l) (if (= w 3) (b_extab l)
+  (if (= w 4) (b_choose l) (if (= w 5) (b_certb l) (if (= w 6) (b_lbvx l) (if (= w 7) (b_nonf l)
+  (if (= w 8) (b_minf l) (if (= w 9) (b_minv l) (if (= w 10) (b_mkfin l) (if (= w 11) (b_shape l szs)
+  (if (= w 12) (b_kept3 l szs) (if (= w 13) (b_cue l szs) (if (= w 14) (b_child l szs) (b_step3 l szs)))))))))))))))))
+(rec b_rep ((k (L N)) (w N) (l (L graph)) (szs (L N))) N 0 (h t) (+ (b_any w l szs) (b_rep t w l szs)))

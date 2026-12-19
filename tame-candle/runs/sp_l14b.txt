@@ -1,0 +1,17 @@
+
+
+let X_KEPT4 = prove
+ (`!g szs vs. x_kept4 (FST (x_minface (x_nonfinals (FST g)) ([],F))) (FST (SND g)) szs (x_certb g vs) (x_lbvx g vs)
+              = x_keptv g szs vs`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[x_kept4; x_keptv] THEN CONV_TAC(DEPTH_CONV let_CONV) THEN
+  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[COND_ID]));;
+
+let KEPT_COVER4 = prove
+ (`!G p g vs. p <= 3 /\ ~finalGraph g /\ x_shapeok g (x_keptv g (upt 3 (SUC (maxGon p))) vs) /\
+              ALL (covered G p)
+                  (FILTER (\c. ~(15 < FST (SND c))) (x_children g (x_keptv g (upt 3 (SUC (maxGon p))) vs)))
+              ==> covered G p g`,
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC KEPT_COVER_VS THEN EXISTS_TAC `vs:num list` THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC FILTER_COVER THEN ASM_REWRITE_TAC[]);;
+
+print_endline "SP_LAYB14_LOADED";;

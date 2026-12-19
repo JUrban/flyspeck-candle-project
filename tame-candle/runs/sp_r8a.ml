@@ -1,0 +1,11 @@
+print_endline "SPMARK start";;
+sp_go8 0 16 (!tg_hints_p0) tg_arch_p0;;
+print_endline "SPMARK run8 2^16 end";;
+sp_go7 0 16 (!tg_hints_p0) tg_arch_p0;;
+print_endline "SPMARK run7 2^16 end";;
+sp_go8 1 15 (!sp_hints_ref_p1) (!sp_arch_ref_p1);;
+print_endline "SPMARK p1 run8 2^15 end";;
+sp_go8 1 17 (!sp_hints_ref_p1) (!sp_arch_ref_p1);;
+print_endline "SPMARK p1 run8 2^17 end";;
+sp_go7 1 17 (!sp_hints_ref_p1) (!sp_arch_ref_p1);;
+print_endline "SPMARK p1 run7 2^17 end";;
