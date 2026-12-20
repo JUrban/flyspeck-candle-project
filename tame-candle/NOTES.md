@@ -461,3 +461,17 @@ with thousands of small sibling subtrees (halving cut, small segments), p = 2 pa
 archive literal (few, long chunks; fixed cut).  The memory guards shed in the order p1 (21 GB), p3 (19), p2 (17).
 Expected ends: p = 3 563,760,178 pops / 29,740 hints; p = 2 1,349,200,701 pops / 302,410 hints (C reference).
 Checkpoints: ckpt/trun7_p3_<k>, ckpt/trun7_p2_<k> every 45 minutes (about 1.3-2 GB each, not deleted by anything).
+
+## 2026-12-20 01:48 UTC  FIRST HOUR OF THE TWO RUNS; CHECKPOINT RESTORE CHECKED
+
+- p = 2: first chunk 4,194,304 pops and 517 hints in 849.3 s = 0.2025 ms per pop, everything included.  Chunk 4
+  used all 2,058 hints given and stopped (ok = 0, no hint left): taken as a valid chunk (RN7_CHUNK_GEN_S), chunk 5
+  went on with 5,140 hints.  No chunk is thrown away for hints any more.
+- p = 3: 0.203 ms per pop over 20 chunks after the first million pops (the burst region at the start: 0.31).
+- p = 1 (plain machine, 4 GB): 0.195 ms per pop.
+- First checkpoint of p = 3: ckpt/trun7_p3_83 (1.3 GB, 88 s).  RESTORE CHECKED: a spare session started from it
+  answers RN7STATE p=3 k=83 hpos=2847 pops=13877488 stack=2511 segs=4, okany=1 halving=1 limit=256 axioms=3,
+  the state of the run after chunk 83.
+- Simulation of p = 3, whole run (ref/simh3.out), with the cost model of the section above: the chosen kind of
+  setting (halving, limit 256, lim 2048) at 2^20 pops per chunk: 1,224 chunks, 3.4% overhead; the run uses 2^22.
+- At these rates: p = 3 about 32 h of stepping, p = 2 about 76 h, plus checkpoints (about 90 s every 45 minutes).
