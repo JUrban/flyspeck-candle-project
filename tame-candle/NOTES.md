@@ -728,3 +728,14 @@ p2 2026-12-20T21:32:58Z chunk 204 pops 338,905,787 of 1,349,200,701.
     2026-12-20T19:48:08Z starting the driver (available 36G)
   (3 starts, 2 stops by its own memory guard (18 GB available, guard 19), each while the parts still filled the
   memory; every restart restores the last checkpoint, so the work since that checkpoint is repeated.)
+- Sequential p = 2 run while the parts ran (all lines of runs/rn7/p2/supervise.log since 11:00 UTC 20 Dec): 3 stops by
+  its own memory guard (guard 17), each followed by a restart from its last checkpoint:
+    2026-12-20T13:06:59Z available 15G < 17: session TP2 and the driver stopped
+    2026-12-20T13:07:00Z driver exit 143 (shed=1)
+    2026-12-20T13:10:20Z starting the driver (available 35G)
+    2026-12-20T13:15:38Z available 16G < 17: session TP2 and the driver stopped
+    2026-12-20T13:15:38Z driver exit 143 (shed=1)
+    2026-12-20T13:20:29Z starting the driver (available 35G)
+    2026-12-20T19:16:24Z available 16G < 17: session TP2 and the driver stopped
+    2026-12-20T19:16:24Z driver exit 143 (shed=1)
+    2026-12-20T19:26:14Z starting the driver (available 34G)
