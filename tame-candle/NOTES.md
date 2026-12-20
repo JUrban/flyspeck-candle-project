@@ -441,3 +441,23 @@ hyps=0 axioms=3 hpos=501 pops=322945 |- covered (garch tri_archive) 0 (Seed 0)):
   206 code equations).
 - bin/rn7_run.py: --blk B --mlim L (block-wise function), --okany, --hint-strings, --halve, --retune.
   bin/rn7_supervise2.sh = rn7_supervise.sh with the session name in SESSION.
+
+## 2026-12-20 01:03 UTC  THE p = 3 AND p = 2 RUNS ARE STARTED (8 GB sessions from trun7_base8)
+
+Three supervised runs beside each other (resume = the same command again; never two supervisors for one run):
+- p = 1: session TC (4 GB, plain machine c_run7, started 19 Dec), runs/rn7/p1.
+- p = 3: session TP3, runs/rn7/p3:
+    SESSION=TP3 MIN_START=30 GUARD=19 bin/rn7_supervise2.sh p3 --p 3 --hints proof/rn_hints3.ml
+      --arch-enc '!rn_arch_enc_p3' --session TP3 --base trun7_base8 --blk 7 --d 15 --mlim 2048 --limit 256 --m 128
+      --halve --okany --give 512 --hint-strings --ckpt-seconds 2700 --chunk-timeout 14400 --min-avail 19
+- p = 2: session TP2, runs/rn7/p2:
+    SESSION=TP2 MIN_START=30 GUARD=17 bin/rn7_supervise2.sh p2 --p 2 --hints proof/rn_hints2.ml
+      --arch-enc '!rn_arch_enc_p2' --session TP2 --base trun7_base8 --blk 7 --d 15 --mlim 2048 --limit 1024 --m 512
+      --retune --okany --give 1024 --hint-strings --ckpt-seconds 2700 --chunk-timeout 14400 --min-avail 17
+A chunk is at most 2^15 blocks of 2^7 steps = 2^22 pops (about 15 minutes); it returns earlier when its stack
+segment is empty, has more than 2048 entries after a block, or the hints given are used up.  Why these values: the
+simulator (ref/sim3.out, simh3.out, simh2.out) and the cost model of the section above; p = 3 has long stretches
+with thousands of small sibling subtrees (halving cut, small segments), p = 2 pays about 4 s per chunk for the Pent
+archive literal (few, long chunks; fixed cut).  The memory guards shed in the order p1 (21 GB), p3 (19), p2 (17).
+Expected ends: p = 3 563,760,178 pops / 29,740 hints; p = 2 1,349,200,701 pops / 302,410 hints (C reference).
+Checkpoints: ckpt/trun7_p3_<k>, ckpt/trun7_p2_<k> every 45 minutes (about 1.3-2 GB each, not deleted by anything).
