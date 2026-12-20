@@ -34,6 +34,15 @@ def read_hints(path):
     return out
 
 
+DIG = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+
+def hint_string(h):
+    """'(k,[a;b;..])' -> 'k:<one character per number>;'  (proof/rn7_hstr.ml)"""
+    k, l = re.match(r'\((\d+),\[([0-9;]*)\]\)$', h).groups()
+    return k + ':' + ''.join(DIG[int(x)] for x in l.split(';') if x) + ';'
+
+
 class Run:
     def __init__(self, a):
         self.a = a
@@ -120,6 +129,18 @@ def main():
     ap.add_argument('--chunk-timeout', type=int, default=1800)
     ap.add_argument('--load', default='', help='comma-separated ML files sent at every driver start (must be safe '
                     'for a session that holds a run, like proof/rn7_fast.ml)')
+    ap.add_argument('--hint-strings', action='store_true', help='hints as one string per chunk (rn7_step_s of '
+                    'proof/rn7_hstr.ml) instead of an ML list literal')
+    ap.add_argument('--okany', action='store_true', help='with --blk: rn7_bounded_s (proof/rn7_opt.ml): a chunk that '
+                    'stops because its hints are used up is a valid chunk; the next one gets more hints')
+    ap.add_argument('--halve', action='store_true', help='cut rule of proof/rn7_opt.ml: a top segment of more than '
+                    '--limit entries is halved until it has at most --limit (sent at every start, like --retune)')
+    ap.add_argument('--retune', action='store_true', help='set the cut parameters --limit/--m of a run that the '
+                    'session already holds (they are otherwise fixed by rn7_start)')
+    ap.add_argument('--blk', type=int, default=-1, help='block-wise run function c_run7w (proof/rn7_bounded.ml, in '
+                    'the base checkpoint trun7_baseb): a block is 2^BLK steps and --d counts BLOCKS')
+    ap.add_argument('--mlim', type=int, default=0, help='with --blk: a chunk returns after the first block that '
+                    'leaves more than MLIM entries in its stack segment (or none, or ok = 0)')
     a = ap.parse_args()
     R = Run(a)
     hints = read_hints(a.hints)
@@ -144,6 +165,19 @@ def main():
         st = R.session_state()
     if st['p'] != a.p:
         R.log('session holds a run with p=%d' % st['p']); sys.exit(2)
+    if a.blk >= 0:       # after rn7_start: rn7_init builds the plain rule
+        fn = 'rn7_bounded_s' if a.okany else 'rn7_bounded'
+        out = R.send('%s %d %d (%s);;' % (fn, a.blk, a.mlim, a.arch_enc), 900, 'bounded')
+        m = re.search(r'RN7BOUNDED b=%d lim=%d p=%d hyps=0( okany=1)?' % (a.blk, a.mlim, a.p), out)
+        if not m or bool(m.group(1)) != a.okany:
+            R.log('%s failed: %r' % (fn, out[-500:])); sys.exit(2)
+        R.log(m.group(0))
+    if a.retune or a.halve:
+        out = R.send('rn7_tune %d %d %s;;' % (a.limit, a.m, 'true' if a.halve else 'false'), 300, 'retune')
+        m = re.search(r'RN7TUNE limit=\d+ m=\d+ halving=\d', out)
+        if not m:
+            R.log('rn7_tune failed: %r' % out[-400:]); sys.exit(2)
+        R.log(m.group(0))
     R.log('session state %s' % st)
     prog = open(R.dir + '/progress.tsv', 'a')
     if prog.tell() == 0:
@@ -159,7 +193,10 @@ def main():
             sys.exit(4)
         hs = hints[st['hpos']:st['hpos'] + give]
         t0 = time.time()
-        out = R.send('rn7_step %d [%s];;' % (a.d, ';'.join(hs)), a.chunk_timeout, 'chunk')
+        if a.hint_strings:
+            out = R.send('rn7_step_s %d "%s";;' % (a.d, ''.join(hint_string(h) for h in hs)), a.chunk_timeout, 'chunk')
+        else:
+            out = R.send('rn7_step %d [%s];;' % (a.d, ';'.join(hs)), a.chunk_timeout, 'chunk')
         dt = time.time() - t0
         m = re.search(r'RN7STATE p=(\d+) k=(\d+) hpos=(\d+) pops=(\d+) stack=(\d+) segs=(\d+)', out)
         res = re.search(r'RNRES k=(\d+) ok=(\d+) pops=(\d+) hints_left=(\d+) top=(\d+)', out)
@@ -173,6 +210,9 @@ def main():
             R.log('chunk %d FAILED: %r' % (st['k'] + 1, out[-600:])); sys.exit(2)
         new = dict(zip(('p', 'k', 'hpos', 'pops', 'stack', 'segs'), map(int, m.groups())))
         used = new['hpos'] - st['hpos']
+        if new['pops'] == st['pops'] and len(hs) == 0:
+            R.log('chunk %d: no pop and no hint left to give: the machine needs a hint that the file does not have' % new['k'])
+            sys.exit(2)
         prog.write('%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%.1f\n' % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                    new['k'], a.d, new['pops'], new['hpos'], new['stack'], new['segs'], len(hs), dt))
         prog.flush()

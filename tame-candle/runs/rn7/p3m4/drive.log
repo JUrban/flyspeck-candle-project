@@ -1,0 +1,18 @@
+2026-12-20T00:12:59Z run p3m4 p=3 d=11 hints 29740 (proof/rn_hints3.ml)
+2026-12-20T00:13:02Z RN7BOUNDED b=7 lim=768 p=0 hyps=0
+2026-12-20T00:13:06Z session state {'p': 3, 'k': 0, 'hpos': 0, 'pops': 0, 'stack': 1, 'segs': 1}
+2026-12-20T00:13:13Z chunk 1 pops 128 (+128) hints 0 (+0) stack 1175 segs 2 6.5 s
+2026-12-20T00:13:53Z chunk 2 pops 149888 (+149760) hints 21 (+21) stack 2662 segs 3 40.7 s
+2026-12-20T00:14:10Z chunk 3 pops 171136 (+21248) hints 21 (+0) stack 4799 segs 4 16.9 s
+2026-12-20T00:14:30Z chunk 4 pops 174080 (+2944) hints 21 (+0) stack 7053 segs 5 19.7 s
+2026-12-20T00:14:39Z chunk 5 pops 182797 (+8717) hints 25 (+4) stack 6669 segs 5 8.8 s
+2026-12-20T00:14:49Z chunk 6 pops 188753 (+5956) hints 25 (+0) stack 6285 segs 5 10.1 s
+2026-12-20T00:15:01Z chunk 7 pops 189137 (+384) hints 25 (+0) stack 7214 segs 6 12.3 s
+2026-12-20T00:15:11Z chunk 8 pops 196431 (+7294) hints 25 (+0) stack 6830 segs 6 10.1 s
+2026-12-20T00:15:21Z chunk 9 pops 197839 (+1408) hints 25 (+0) stack 7281 segs 7 9.6 s
+2026-12-20T00:15:30Z chunk 10 pops 210501 (+12662) hints 29 (+4) stack 6897 segs 6 9.4 s
+2026-12-20T00:15:45Z chunk 11 pops 241535 (+31034) hints 34 (+5) stack 6446 segs 5 15.1 s
+2026-12-20T00:15:57Z chunk 12 pops 244095 (+2560) hints 34 (+0) stack 6844 segs 6 11.7 s
+2026-12-20T00:16:05Z chunk 13 pops 251080 (+6985) hints 34 (+0) stack 6460 segs 5 8.2 s
+2026-12-20T00:16:23Z chunk 14 pops 302293 (+51213) hints 34 (+0) stack 5901 segs 5 18.0 s
+2026-12-20T00:16:23Z max chunks reached

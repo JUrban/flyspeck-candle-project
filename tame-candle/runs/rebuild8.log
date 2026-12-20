@@ -1,0 +1,136 @@
+=== core 00:31:00
+total 1417168
+drwxrwxr-x 1 mptp mptp        242 Dec 20 00:35 .
+drwxrwxr-x 1 mptp mptp         78 Dec 20 00:31 ..
+-rw------- 1 mptp mptp 1451167353 Dec 20 00:35 ckpt_cake_d26a4556-40000-2da0504d7ff9ae.dmtcp
+-rwxrw-r-- 1 mptp mptp       6701 Dec 20 00:35 dmtcp_restart_script_d26a4556-40000-2da0503dbd9bea.sh
+lrwxrwxrwx 1 mptp mptp         53 Dec 20 00:35 dmtcp_restart_script.sh -> dmtcp_restart_script_d26a4556-40000-2da0503dbd9bea.sh
+0
+ckpt tcore8g ok
+live TG ready
+=== defs 00:36:08
+   53.997 #   DEFS_LOADED
+=== mono1 00:36:09
+   54.829 #   MONO1_LOADED
+=== mono2 00:36:10
+   55.530 #   MONO2_LOADED
+=== mono3 00:36:11
+   56.507 #   MONO3_LOADED
+=== mono4 00:36:12
+   57.508 #   MONO4_LOADED
+=== enc 00:36:13
+   58.112 #   ENC_LOADED
+   58.123 # ENC_REFS
+=== tame2a_gen 00:36:13
+   73.450 #   TAME2A_LOADED
+=== tame2b_gen 00:36:29
+   89.182 #   TAME2B_LOADED
+=== hints0 00:36:44
+  108.508 # # # # # # # # # # # # # # HINTS p0 501
+=== drv 00:37:04
+  108.952 # DRV_LOADED
+=== layb1 00:37:04
+  109.677 #   LAYB1_LOADED
+=== layb2 00:37:05
+  110.591 #   LAYB2_LOADED
+=== layb3 00:37:06
+  111.652 #   LAYB3_LOADED
+=== layb3b 00:37:07
+  112.169 #   LAYB3B_LOADED
+=== layb4 00:37:08
+  113.081 #   LAYB4_LOADED
+=== layb5 00:37:08
+  114.497 #   LAYB5_LOADED
+=== layb6 00:37:10
+  114.883 #   LAYB6_LOADED
+=== final0 00:37:10
+  115.277 # FINAL0 terms
+  115.311 # FINAL0 seed
+  116.569 # FINAL0 defs only
+=== layb7 00:37:12
+  117.217 #   LAYB7_LOADED
+=== layb8 00:37:13
+  117.944 #   LAYB8_LOADED
+=== layb9 00:37:13
+  118.601 #   LAYB9_LOADED
+=== tame2c_gen 00:37:14
+  123.237 #   TAME2C_LOADED
+=== layb10 00:37:19
+  124.190 #                           val TABPROP_FROM_RUN = |- forall l. x_tabms l [0; 0; 0] ==> tabprop (LENGTH l + 2): thm
+  124.194 #   LAYB10_LOADED
+=== tab2 00:37:19
+  140.081 # TABPROP |- tabprop 18
+=== layb11 00:37:35
+  140.997 #   LAYB11_LOADED
+=== layb12 00:37:36
+  141.403 #   LAYB12_LOADED
+=== final2 00:37:37
+  141.992 # TGCOVER defs only
+=== rn_lemmas 00:37:37
+  142.525 #   RN_LEMMAS_LOADED axioms=3
+=== rn_driver 00:37:38
+  145.116 #   RN_DRIVER_LOADED
+=== rn_frontier 00:37:40
+  145.731 # RN_FRONTIER_LOADED
+=== rn_sub 00:37:41
+  147.267 #   RN_SUB_LOADED axioms=3
+=== rn_setup_p0 00:37:43
+  147.612 # RN_SETUP_P0_LOADED
+=== rn_arch1s 00:37:43
+  170.537 # # # # # RN_ARCH_LOADED quad_archive 1253
+=== rn_arch3s 00:38:06
+  229.480 # # # # # RN_ARCH_LOADED hex_archive 2373
+=== tame2d_gen 00:39:05
+  232.200 #   TAME2D_LOADED
+=== layb13 00:39:08
+  232.596 #   LAYB13_LOADED
+=== sp_drv 00:39:08
+  232.759 # SP_DRV_LOADED
+=== sp_tame4_gen 00:39:08
+  256.977 #   SP_TAME4_LOADED
+=== sp_layb14 00:39:32
+  258.176 #   SP_LAYB14_LOADED
+=== sp_layb15 00:39:33
+  258.649 #   SP_LAYB15_LOADED axioms=3
+=== sp_final 00:39:34
+  259.318 # SP_FINAL_LOADED
+=== sp_tame5_gen 00:39:35
+  267.649 #   SP_TAME5_LOADED
+=== sp_layb16 00:39:43
+  268.096 #   SP_LAYB16_LOADED axioms=3
+=== sp_tame6_gen 00:39:43
+  278.594 #   SP_TAME6_LOADED
+=== sp_layb17 00:39:54
+  279.332 #   SP_LAYB17_LOADED axioms=3
+=== sp_final6 00:39:55
+  279.856 # SP_FINAL6_LOADED
+=== sp_tame7_gen 00:39:55
+  292.288 #   SP_TAME7_LOADED
+=== sp_layb18 00:40:08
+  293.449 #   SP_LAYB18_LOADED axioms=3
+=== sp_final7 00:40:09
+  293.955 # SP_FINAL7_LOADED
+=== rn7_lemmas 00:40:09
+  294.880 #   RN7_LEMMAS_LOADED axioms=3
+=== rn7_driver 00:40:10
+  297.693 #   RN7_DRIVER_LOADED
+=== rn7_fast 00:40:13
+  298.257 #   RN7FAST on
+  299.306 #   RN7_FAST_LOADED axioms=3
+=== sp_tame11_gen 00:40:15
+  304.494 #   SP_TAME11_LOADED
+=== sp_layb22 00:40:20
+  304.793 #   SP_LAYB22_LOADED axioms=3
+=== rn7_bounded 00:40:20
+  305.222 #   RN7_BOUNDED_LOADED axioms=3
+=== rn7_hstr 00:40:21
+  305.620 #     RN7HSTR ok
+  305.623 # RN7_HSTR_LOADED
+=== rn7_arch 00:40:21
+  305.985 #   RN7_ARCH_LOADED axioms=3
+=== rn7_opt 00:40:21
+  306.616 #   RN7OPT hint encoder on
+  308.233 #   RN7_OPT_LOADED axioms=3
+=== axioms 00:40:24
+  308.391 # REBUILD8 axioms=3
+DONE (session TG left running, no checkpoint) 00:40:24

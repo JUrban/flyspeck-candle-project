@@ -1,0 +1,16 @@
+let t_all = rn7_eqs ();;
+let t_noarch = filter (fun th -> let h = fst (dest_const (fst (strip_comb (lhs (concl th))))) in h <> "c_hex_arch" && h <> "c_tri_arch") t_all;;
+let t_hexonly = filter (fun th -> let h = fst (dest_const (fst (strip_comb (lhs (concl th))))) in h <> "c_tri_arch") t_all;;
+let t_tm = `Cexp_fst (Cexp_pair (Cexp_num 1) (Cexp_num 2))`;;
+let t_tm2 = mk_comb (`Cexp_fst`, rand (concl (!rn_arch_enc_p3)));;
+let t_tm3 = `Cexp_fst (Cexp_fst (c_hex_arch (Cexp_num 0)))`;;
+print_endline ("T0 eqs " ^ string_of_int (length t_all) ^ " " ^ string_of_int (length t_noarch));;
+let t_r = ref TRUTH;;
+t_r := compute t_noarch t_tm;; print_endline "T1 trivial term, no arch equations";;
+t_r := compute t_noarch t_tm;; print_endline "T2 same again";;
+t_r := compute t_hexonly t_tm;; print_endline "T3 trivial term, hex arch equation present";;
+t_r := compute t_all t_tm;; print_endline "T4 trivial term, hex and tri arch equations present";;
+t_r := compute t_noarch t_tm2;; print_endline "T5 fst of the hex archive LITERAL in the term, no arch equations";;
+t_r := compute t_hexonly t_tm3;; print_endline "T6 fst fst of c_hex_arch (numc 0), hex equation";;
+t_r := compute t_hexonly t_tm3;; print_endline "T7 same again";;
+t_r := compute [] t_tm;; print_endline "T8 trivial term, no equations";;

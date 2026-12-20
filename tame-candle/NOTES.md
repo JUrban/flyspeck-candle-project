@@ -383,3 +383,61 @@ WHAT IS NOT DONE / CAVEATS
   thousands of entries; needs 3 small DSL functions, RUN7C_INV by INV7_TRANS, and the chunk lemma with two more
   arguments.
 - Running: runs/rn7/p3test16 = 8 chunks of p = 3 in the 16 GB session (the 4 GB session died in chunk 2).
+- 2026-12-19 21:09 UTC  p = 3 IN THE 16 GB SESSION PASSES where the 4 GB session died (runs/rn7/p3test16, 8 chunks, d = 17):
+  chunk 2 returned a stack of 6,214 entries (the count of SPEED.md) and the run went on; 800,999 pops and 108 hints
+  in 242 s = 0.30 ms per pop -> about 47 h for the 563.8e6 pops of p = 3 in one such session.  Session TF stopped;
+  base checkpoint trun7_base16 is ready:
+    MIN_START=40 GUARD=21 bin/rn7_supervise.sh p3 --p 3 --hints proof/rn_hints3.ml --arch-enc '!rn_arch_enc_p3'
+        --base trun7_base16 --d 18 --limit 1024 --m 512 --give 256 --ckpt-seconds 1800 --chunk-timeout 900
+        --load proof/rn7_fast.ml            (the supervisor's session name is TC: use another work area copy or
+                                             add a --session option to bin/rn7_supervise.sh before running two)
+  NOT STARTED: waits for the user's word (multi-day run).  p = 2 also needs proof/rn_arch2s.ml (Pent, 16,080
+  graphs, never loaded) and, in plain archive mode, passes the whole archive to every call.
+
+## 2026-12-20 00:55 UTC  GO-AHEAD FOR p = 3 AND p = 2; BLOCK-WISE RUN FUNCTION, OVERHEADS, 8 GB BASE
+
+User (20 Dec): start p = 3 and p = 2, one theorem per session; NL follow-up (single-session replay) waits until
+tame is done.
+
+CORRECTION of an earlier claim: "a 16 GB heap is 45% slower" was WRONG.  The same 14 chunks of p = 3 (runs/rn7/p3m4
+4 GB, p3m16 16 GB, identical protocol): 197.1 s against 179.8 s, the big heap is 9% FASTER.  The earlier figure
+compared runs with different per-chunk costs (hint literals).  So the heap size is chosen for safety, not speed.
+
+What was built and measured (all tested on complete p = 0 runs, same RN7RESULT line every time:
+hyps=0 axioms=3 hpos=501 pops=322945 |- covered (garch tri_archive) 0 (Seed 0)):
+- src/sp_tame11.sx -> proof/sp_tame11_gen.ml: x_longer7, x_stop7, x_run7b, x_run7w.  x_run7b = x_run7 in blocks of
+  2^b steps; after a block the run returns when ok = false, the stack segment is empty, or it has more than `lim`
+  entries.  proof/sp_layb22.ml: RUN7B_INV, RUN7W_INV (inv7; the early-return test plays no role).
+  The chunk lemma RN7_CHUNK_GEN is used unchanged with crun := c_run7w BLK LIM, xrun := x_run7w blk lim
+  (proof/rn7_bounded.ml: rn7_bounded b lim arch_enc).  d of rn7_step then counts BLOCKS.
+- proof/sp_layb23.ml: inv7s = inv7 WITHOUT the ok guard (a stopped step returns its stack unchanged): STEP7C_INVS ..
+  RUN7W_INVS, text of sp_layb18/22 with inv7s (script-made).  proof/rn7_lemmas_s.ml: RN7_CHUNK_GEN_S, the result's ok
+  flag arbitrary.  So a chunk that stops because its hints are used up is a VALID chunk; the driver goes on with
+  more hints (rn7_bounded_s, driver flag --okany).  A stop with hints left (a wrong hint) is still a failure.
+- proof/rn7_hstr.ml: hints of a chunk as one string (rn7_step_s).  An ML list literal cost the REPL 17.5 ms per GIVEN
+  hint (fit on the p = 1 run: 44.1 s + 0.0175 s per given + 0.059 s per used hint per 2^18 pops; 16% of its time).
+- proof/rn7_opt.ml: (a) rn7_list_enc, list encodings by halving (the old encoders did one TRANS per element whose
+  middle term holds the rest of the list: quadratic; the Pent archive of 16,080 graphs was still being encoded after
+  50 minutes by rn_def_arch, rn7_def_arch does it in 21 s; fast encoder checked equal to the old one on the Hex
+  archive); quotations moved out of function bodies (a quotation is PARSED at every evaluation: 34 parses = 5 ms per
+  hint); (b) rn7_eqs: only the 127 of 207 code equations that the run function reaches; (c) rn7_cut with
+  rn7_halving: a top segment above the limit is halved until it fits; (d) rn7_arch_fun (archive as a function
+  constant with a code equation) is NOT used: an equation with the Hex archive as right-hand side costs 3.8 s in
+  EVERY compute call (measured, runs/rn7/opt_test4.ml), the literal inside the term 0.46 s.
+- Where a chunk's time goes (runs/rn7/timing_chunk.ml, p = 3, 4 GB): every kernel step compares whole terms; about
+  1 ms per stack entry and pass (an entry of p = 3 is about 5,400 term nodes), about 3 ms per entry given to a chunk
+  and 5 ms per entry returned.  Fixed cost per chunk now about 0.5 s (p = 0), plus the archive literal (Hex 0.5 s,
+  Pent about 3 s + traversals).  So: LONG chunks, small segments at chunk boundaries.
+- ref/sp_sim7.c, ref/sp_sim7h.c (from sp_enum6.c): simulation of the driver's chunk protocol on the pops of machine
+  7 (SIMCFG="b,d,mlim,limit,m[,halve];..").  It reproduces the kernel runs exactly: p0cut 21 chunks, p0bnd 764,
+  p0opt 113 (all three predicted before or checked after the run).  Results: ref/sim{1,2,3}.out (fixed cut),
+  ref/simh{2,3}.out (halving).  p = 3, whole run, fixed cut 1024/512 without early return: 2,268 chunks of 2^18 pops,
+  1.13 million entries in and out (9% overhead), largest returned segment 6,214 entries.  A SINGLE step can push
+  about 2,000 graphs (largest returned segment with lim = 768 and blocks of 32 steps: 2,797).
+- Heap: a 4 GB session survived a returned segment of 2,638 entries with 7,000 entries in frames (p3m4), and died
+  at about 6,000 (p3test).  Runs use 8 GB sessions (9.5 GB resident): runs/rebuild8.sh = from-scratch replay of the
+  development (54 files, 4.5 minutes, 3 axioms) + sp_layb23, rn7_lemmas_s, rn7_opt, the Pent archive
+  (runs/rebuild/rn_arch2f.ml = rn_arch2s.ml with rn7_def_arch): checkpoint trun7_base8 (quad, hex and pent archives,
+  206 code equations).
+- bin/rn7_run.py: --blk B --mlim L (block-wise function), --okany, --hint-strings, --halve, --retune.
+  bin/rn7_supervise2.sh = rn7_supervise.sh with the session name in SESSION.

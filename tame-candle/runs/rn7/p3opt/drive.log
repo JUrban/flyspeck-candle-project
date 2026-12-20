@@ -1,0 +1,45 @@
+2026-12-20T00:36:25Z run p3opt p=3 d=11 hints 29740 (proof/rn_hints3.ml)
+2026-12-20T00:36:26Z RN7BOUNDED b=7 lim=1536 p=0 hyps=0
+2026-12-20T00:36:27Z RN7TUNE limit=64 m=32 halving=1
+2026-12-20T00:36:27Z session state {'p': 3, 'k': 0, 'hpos': 0, 'pops': 0, 'stack': 1, 'segs': 1}
+2026-12-20T00:37:13Z chunk 1 pops 149888 (+149888) hints 21 (+21) stack 2662 segs 6 45.5 s
+2026-12-20T00:37:34Z chunk 2 pops 171136 (+21248) hints 21 (+0) stack 4799 segs 11 21.3 s
+2026-12-20T00:37:54Z chunk 3 pops 174080 (+2944) hints 21 (+0) stack 7053 segs 16 19.9 s
+2026-12-20T00:38:00Z chunk 4 pops 175240 (+1160) hints 23 (+2) stack 6989 segs 15 6.3 s
+2026-12-20T00:38:07Z chunk 5 pops 176630 (+1390) hints 23 (+0) stack 6925 segs 15 6.3 s
+2026-12-20T00:38:13Z chunk 6 pops 177209 (+579) hints 23 (+0) stack 6861 segs 14 6.1 s
+2026-12-20T00:38:20Z chunk 7 pops 177407 (+198) hints 23 (+0) stack 6797 segs 15 7.1 s
+2026-12-20T00:38:27Z chunk 8 pops 181993 (+4586) hints 25 (+2) stack 6733 segs 14 6.9 s
+2026-12-20T00:38:33Z chunk 9 pops 182797 (+804) hints 25 (+0) stack 6669 segs 14 6.7 s
+2026-12-20T00:38:39Z chunk 10 pops 183351 (+554) hints 25 (+0) stack 6605 segs 13 5.7 s
+2026-12-20T00:38:48Z chunk 11 pops 183587 (+236) hints 25 (+0) stack 6541 segs 15 8.6 s
+2026-12-20T00:38:54Z chunk 12 pops 187298 (+3711) hints 25 (+0) stack 6477 segs 14 6.3 s
+2026-12-20T00:38:59Z chunk 13 pops 188094 (+796) hints 25 (+0) stack 6413 segs 14 5.3 s
+2026-12-20T00:39:06Z chunk 14 pops 188435 (+341) hints 25 (+0) stack 6349 segs 13 6.5 s
+2026-12-20T00:39:12Z chunk 15 pops 188753 (+318) hints 25 (+0) stack 6285 segs 14 6.7 s
+2026-12-20T00:39:18Z chunk 16 pops 188909 (+156) hints 25 (+0) stack 6221 segs 13 5.3 s
+2026-12-20T00:39:39Z chunk 17 pops 243925 (+55016) hints 34 (+9) stack 6157 segs 13 21.3 s
+2026-12-20T00:39:56Z chunk 18 pops 285155 (+41230) hints 34 (+0) stack 6093 segs 12 16.9 s
+2026-12-20T00:40:08Z chunk 19 pops 294058 (+8903) hints 34 (+0) stack 6029 segs 15 12.0 s
+2026-12-20T00:40:14Z chunk 20 pops 300348 (+6290) hints 34 (+0) stack 5965 segs 14 6.3 s
+2026-12-20T00:40:21Z chunk 21 pops 302293 (+1945) hints 34 (+0) stack 5901 segs 14 7.1 s
+2026-12-20T00:40:26Z chunk 22 pops 302867 (+574) hints 34 (+0) stack 5837 segs 13 5.1 s
+2026-12-20T00:40:33Z chunk 23 pops 304050 (+1183) hints 34 (+0) stack 5773 segs 14 6.3 s
+2026-12-20T00:40:38Z chunk 24 pops 304865 (+815) hints 34 (+0) stack 5709 segs 13 5.1 s
+2026-12-20T00:40:44Z chunk 25 pops 305820 (+955) hints 34 (+0) stack 5645 segs 13 6.7 s
+2026-12-20T00:40:50Z chunk 26 pops 306303 (+483) hints 34 (+0) stack 5581 segs 12 5.0 s
+2026-12-20T00:40:56Z chunk 27 pops 306799 (+496) hints 34 (+0) stack 5517 segs 14 6.5 s
+2026-12-20T00:41:02Z chunk 28 pops 307105 (+306) hints 34 (+0) stack 5453 segs 13 6.1 s
+2026-12-20T00:41:16Z chunk 29 pops 312097 (+4992) hints 34 (+0) stack 6944 segs 17 13.4 s
+2026-12-20T00:41:21Z chunk 30 pops 312732 (+635) hints 34 (+0) stack 6880 segs 16 5.7 s
+2026-12-20T00:41:27Z chunk 31 pops 313143 (+411) hints 36 (+2) stack 6816 segs 16 5.7 s
+2026-12-20T00:41:32Z chunk 32 pops 313620 (+477) hints 36 (+0) stack 6752 segs 15 5.3 s
+2026-12-20T00:41:38Z chunk 33 pops 313819 (+199) hints 37 (+1) stack 6688 segs 16 6.1 s
+2026-12-20T00:41:45Z chunk 34 pops 322647 (+8828) hints 42 (+5) stack 6624 segs 15 7.1 s
+2026-12-20T00:41:52Z chunk 35 pops 324330 (+1683) hints 42 (+0) stack 6560 segs 15 6.5 s
+2026-12-20T00:41:57Z chunk 36 pops 324816 (+486) hints 42 (+0) stack 6496 segs 14 5.5 s
+2026-12-20T00:42:05Z chunk 37 pops 325281 (+465) hints 42 (+0) stack 6432 segs 17 7.6 s
+2026-12-20T00:42:10Z chunk 38 pops 325506 (+225) hints 42 (+0) stack 6368 segs 16 5.3 s
+2026-12-20T00:42:18Z chunk 39 pops 339531 (+14025) hints 51 (+9) stack 6304 segs 16 8.0 s
+2026-12-20T00:42:23Z chunk 40 pops 343690 (+4159) hints 51 (+0) stack 6240 segs 15 5.1 s
+2026-12-20T00:42:23Z max chunks reached

@@ -1,0 +1,27 @@
+; Typed executable specification, part L (chunked runs, 20 Dec): x_run7b = the machine x_run7 run in BLOCKS with an
+; early return.  Nothing about the step changes.
+;   run7b fuel blk lim st: 2^(length fuel) blocks of 2^(length blk) steps (run7 blk); after every block but the last
+;   the run RETURNS when the machine has stopped (ok = false), the stack is empty, or the stack has more than
+;   (length lim) entries.  So a chunk of a kernel run never returns a stack much above the limit (the result of
+;   Kernel.compute is a term: a stack of thousands of graphs does not fit a 4 GB heap), and it spends nothing after
+;   the stack segment is finished.  Soundness needs nothing about the test: proof/sp_layb22.ml.
+;   run7w = run7b with the block and limit arguments first (the form the chunk lemma RN7_CHUNK_GEN takes).
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(use sp_tame4.sx)
+(use sp_tame5.sx)
+(use sp_tame6.sx)
+(use sp_tame7.sx)
+(rec longer7 ((lim (L N)) (stk (L gt7))) B (not (isnily stk)) (h t)
+  (if (isnily stk) false (longer7 t (tly stk))))
+(def stop7 ((lim (L N)) (st state7)) B
+  (or (not (fst (snd (snd st)))) (or (isnily (fst st)) (longer7 lim (fst st)))))
+(rec run7b ((fuel (L N)) (blk (L N)) (lim (L N)) (st state7) (szs (L N)) (arch (L fgr))) state7
+  (run7 blk st szs arch)
+  (h t)
+  (let ((s1 (run7b t blk lim st szs arch)))
+    (if (stop7 lim s1) s1 (run7b t blk lim s1 szs arch))))
+(def run7w ((blk (L N)) (lim (L N)) (fuel (L N)) (st state7) (szs (L N)) (arch (L fgr))) state7
+  (run7b fuel blk lim st szs arch))
