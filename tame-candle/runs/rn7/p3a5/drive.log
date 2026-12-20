@@ -1,0 +1,25 @@
+2026-12-20T11:12:04Z run p3a5 p=3 d=15 hints 29740 (proof/rn_hints3.ml)
+2026-12-20T11:12:04Z restoring trun7_p3L_link into session TQ35
+2026-12-20T11:12:58Z RN7PARTSTART name=p3a5 j=5 entries=115 hash=357003838
+2026-12-20T11:13:00Z RN7BOUNDED b=7 lim=2048 p=3 hyps=0 okany=1
+2026-12-20T11:13:01Z RN7TUNE limit=256 m=128 halving=1
+2026-12-20T11:13:01Z session state {'p': 3, 'k': 0, 'hpos': 29516, 'pops': 523054220, 'stack': 115, 'segs': 1}
+2026-12-20T11:24:32Z chunk 1 pops 527248524 (+4194304) hints 29516 (+0) stack 549 segs 2 691.5 s
+2026-12-20T11:25:40Z chunk 2 pops 527643191 (+394667) hints 29516 (+0) stack 293 segs 2 68.3 s
+2026-12-20T11:37:20Z chunk 3 pops 531837495 (+4194304) hints 29516 (+0) stack 392 segs 2 700.1 s
+2026-12-20T11:48:36Z chunk 4 pops 536031799 (+4194304) hints 29516 (+0) stack 332 segs 2 675.9 s
+2026-12-20T11:49:36Z chunk 5 pops 536408679 (+376880) hints 29516 (+0) stack 165 segs 1 59.3 s
+2026-12-20T12:00:02Z chunk 6 pops 540602983 (+4194304) hints 29516 (+0) stack 131 segs 1 626.5 s
+2026-12-20T12:01:39Z checkpoint trun7_p3a5_6 ok (97 s)
+2026-12-20T12:12:20Z chunk 7 pops 544797287 (+4194304) hints 29516 (+0) stack 305 segs 2 641.3 s
+2026-12-20T12:12:31Z chunk 8 pops 544862655 (+65368) hints 29516 (+0) stack 177 segs 1 11.0 s
+2026-12-20T12:22:53Z chunk 9 pops 549056959 (+4194304) hints 29519 (+3) stack 567 segs 2 622.0 s
+2026-12-20T12:23:58Z chunk 10 pops 549398899 (+341940) hints 29519 (+0) stack 311 segs 2 64.8 s
+2026-12-20T12:33:32Z chunk 11 pops 552880313 (+3481414) hints 29552 (+33) stack 183 segs 1 574.3 s
+2026-12-20T12:45:34Z chunk 12 pops 557074617 (+4194304) hints 29602 (+50) stack 178 segs 1 721.4 s
+2026-12-20T12:56:28Z chunk 13 pops 561268921 (+4194304) hints 29606 (+4) stack 211 segs 1 654.2 s
+2026-12-20T12:58:03Z checkpoint trun7_p3a5_13 ok (95 s)
+2026-12-20T13:05:03Z chunk 14 pops 563760178 (+2491257) hints 29740 (+134) stack 0 segs 0 420.6 s
+2026-12-20T13:05:04Z RN7PART name=p3a5 j=5 of=5 proved=1 hyps=0 axioms=3 hpos=29740 pops=563760178 hash=357003838 |- cvall7 (\e. covered (garch ARCH) 3 (FST e)) <part 5 of the link>
+2026-12-20T13:05:04Z part end: pops 563760178 hints 29740; reference 563760178 29740: THE SAME
+2026-12-20T13:06:40Z checkpoint trun7_p3a5_14 ok (96 s)

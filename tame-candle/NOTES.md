@@ -589,3 +589,44 @@ when 30 GB are available for two minutes.
   lost: checkpoint trun7_p3_391 (213,202,165 pops).  To resume when the parts are done: remove the STOP file and run
   the p3 supervisor command of the section "THE p = 3 AND p = 2 RUNS ARE STARTED" again.  The sequential p = 2 run
   (session TP2) keeps running.
+
+## 2026-12-20 17:56 UTC  p = 3 IS PROVED BY PARTS (link + 5 part theorems, in 6 checkpoints)
+
+All five parts of the p = 3 link are finished.  Check of the records against each other
+(`python3 -I bin/rn7_parts_verify.py 3 563760178 29740 runs/rn7/p3L trun7_p3L_link p3a1 p3a2 p3a3 p3a4 p3a5`, exit 0):
+    LINK p3L  (checkpoint trun7_p3L_link)
+      RN7LINK parts=5 entries=489 hyps=0 axioms=3 pops=183335332 hpos=17630 from=seed goal=covered (garch hex_archive) 3 (Seed 3)
+      part      j entries       hash    start_pops    hints      end_pops    hints  checks
+      p3a1      1     131  535821504     183335332    17630     183706965    17697  proved, all checks hold
+      p3a2      2      41  759047936     183706965    17697     303708235    26460  proved, all checks hold
+      p3a3      3     197  539721024     303708235    26460     416463247    27587  proved, all checks hold
+      p3a4      4       5  128582402     416463247    27587     523054220    29516  proved, all checks hold
+      p3a5      5     115  357003838     523054220    29516     563760178    29740  proved, all checks hold
+      p3L: 5 of 5 parts proved; chain 183335332/17630 -> 563760178/29740 complete
+    ALL CHECKS HOLD: p = 3 is proved by the link and its parts (theorems in separate sessions)
+What the check covers: the link has no hypotheses and 3 axioms; every part session was restored from the link
+checkpoint, started as part j with the entries and hash of antecedent j, at the reference's pops/hints; its result
+line is RN7PART .. proved=1 hyps=0 axioms=3 (inside the session: the statement of the part theorem is aconv to
+antecedent j of the link theorem the session holds); it ended at the reference's pops/hints; the parts' pop
+ranges follow each other without a gap from the cut (183,335,332) to the end of the run (563,760,178 pops,
+29,740 hints = all hints of proof/rn_hints3.ml).
+So:  covered (garch hex_archive) 3 (Seed 3)  follows by five modus ponens steps from six kernel theorems that live
+in six checkpoints (trun7_p3L_link and the last checkpoint of every part, below).  It is NOT one kernel theorem:
+that is still the job of the sequential p = 3 run (resumed, see below).
+Times (from the parts' own logs):
+    p3a1   11:13:34 -> 11:15:36   0.03 h  pops     371,633  0.328 ms/pop  restores 1  last checkpoint trun7_p3a1_1
+    p3a2   11:07:33 -> 16:54:42   5.79 h  pops 120,001,270  0.174 ms/pop  restores 1  last checkpoint trun7_p3a2_127
+    p3a3   11:09:03 -> 16:31:49   5.38 h  pops 112,755,012  0.172 ms/pop  restores 1  last checkpoint trun7_p3a3_107
+    p3a4   11:10:33 -> 15:55:47   4.75 h  pops 106,590,973  0.161 ms/pop  restores 1  last checkpoint trun7_p3a4_64
+    p3a5   11:12:04 -> 13:05:04   1.88 h  pops  40,705,958  0.167 ms/pop  restores 1  last checkpoint trun7_p3a5_14
+    5 parts: 380,424,846 pops; first start 2026-12-20T11:07:33Z, last end 2026-12-20T16:54:42Z: 5.79 h wall; sum of the parts 17.84 session hours
+- Sequential p = 3 run: a waiter (background task of the session) removes runs/rn7/p3/STOP and starts the p3
+  supervisor again as soon as the pool log shows "started p2a1" (the last queued part; a slot is free from then
+  on).  It continues from trun7_p3_391 (213,202,165 of 563,760,178 pops).  If the session died before that: remove
+  the STOP file by hand and run the supervisor command.
+- New tools: bin/rn7_parts_verify.py (the check above; for p = 2:
+  `python3 -I bin/rn7_parts_verify.py 2 1349200701 302410 runs/rn7/p2L trun7_p2L_link p2a1 p2a2 p2a3 p2a4 p2a5 p2a6 p2a7 p2a8 p2a9@p2a9L@trun7_p2a9_link@p2b1,p2b2,p2b3,p2b4 p2a10 p2a11`),
+  bin/rn7_parts_times.py.  runs/rn7/p2a9L/exact.out = the RN7 lines of the sub-link session's transcript
+  (nlwork/live/old/TL2.1797767138/log): part start as antecedent 9, the chunk of 16,384 steps, the sub-link.
+- Still to do for the parts' results: restore every last part checkpoint once in a spare session and print the
+  part theorem again (as done for the sequential checkpoints) - when memory is free.

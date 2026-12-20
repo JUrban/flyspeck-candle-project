@@ -1,0 +1,13 @@
+{
+ "ckpts": [
+  "trun7_p3a5_6",
+  "trun7_p3a5_13",
+  "trun7_p3a5_14"
+ ],
+ "started": true,
+ "part": "RN7PARTSTART name=p3a5 j=5 entries=115 hash=357003838",
+ "p": 3,
+ "finished": true,
+ "result": "RN7PART name=p3a5 j=5 of=5 proved=1 hyps=0 axioms=3 hpos=29740 pops=563760178 hash=357003838 |- cvall7 (\\e. covered (garch ARCH) 3 (FST e)) <part 5 of the link>",
+ "end_as_reference": true
+}

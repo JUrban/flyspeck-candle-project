@@ -1,0 +1,11 @@
+   57.097 # RN7PARTSTART name=p2a9 j=9 entries=1 hash=458887971
+   57.097 RN7PARTSTATE name=p2a9 j=9 parts=11
+   57.097 RN7STATE p=2 k=0 hpos=265987 pops=943224265 stack=1 segs=1
+   74.606 # RN7BOUNDED b=14 lim=2048 p=2 hyps=0 okany=1
+  106.656 RN7STATE p=2 k=1 hpos=265987 pops=943240649 stack=1009 segs=1
+  106.712 # RN7FRAMES pops=943240649 hpos=265987 sizes=1009
+  132.619 # RN7LINK parts=4 entries=1009 hyps=0 axioms=3 pops=943240649 hpos=265987 from=p2a9 goal=E <part p2a9>
+  133.194 RN7LINKPART j=1 entries=828 hash=710345472
+  133.194 RN7LINKPART j=2 entries=11 hash=296608858
+  133.197 RN7LINKPART j=3 entries=95 hash=779166098
+  133.199 RN7LINKPART j=4 entries=75 hash=824207622

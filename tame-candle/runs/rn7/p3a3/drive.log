@@ -1,0 +1,122 @@
+2026-12-20T11:09:03Z run p3a3 p=3 d=15 hints 29740 (proof/rn_hints3.ml)
+2026-12-20T11:09:03Z restoring trun7_p3L_link into session TQ33
+2026-12-20T11:09:57Z RN7PARTSTART name=p3a3 j=3 entries=197 hash=539721024
+2026-12-20T11:09:59Z RN7BOUNDED b=7 lim=2048 p=3 hyps=0 okany=1
+2026-12-20T11:09:59Z RN7TUNE limit=256 m=128 halving=1
+2026-12-20T11:09:59Z session state {'p': 3, 'k': 0, 'hpos': 26460, 'pops': 303708235, 'stack': 197, 'segs': 1}
+2026-12-20T11:20:58Z chunk 1 pops 307902539 (+4194304) hints 26460 (+0) stack 378 segs 2 658.9 s
+2026-12-20T11:21:37Z chunk 2 pops 308161368 (+258829) hints 26460 (+0) stack 250 segs 1 39.0 s
+2026-12-20T11:32:33Z chunk 3 pops 312355672 (+4194304) hints 26613 (+153) stack 306 segs 2 656.1 s
+2026-12-20T11:44:28Z chunk 4 pops 316549976 (+4194304) hints 26984 (+371) stack 436 segs 3 714.7 s
+2026-12-20T11:44:37Z chunk 5 pops 316594322 (+44346) hints 26984 (+0) stack 308 segs 2 8.9 s
+2026-12-20T11:46:57Z chunk 6 pops 317286711 (+692389) hints 26984 (+0) stack 178 segs 1 140.0 s
+2026-12-20T11:58:56Z chunk 7 pops 321481015 (+4194304) hints 27059 (+75) stack 185 segs 1 718.9 s
+2026-12-20T12:00:30Z checkpoint trun7_p3a3_7 ok (95 s)
+2026-12-20T12:03:57Z chunk 8 pops 322716471 (+1235456) hints 27587 (+528) stack 2068 segs 4 206.6 s
+2026-12-20T12:04:06Z chunk 9 pops 322718007 (+1536) hints 27587 (+0) stack 3984 segs 7 9.3 s
+2026-12-20T12:04:10Z chunk 10 pops 322723923 (+5916) hints 27587 (+0) stack 3728 segs 6 3.9 s
+2026-12-20T12:04:15Z chunk 11 pops 322727881 (+3958) hints 27587 (+0) stack 3472 segs 6 5.1 s
+2026-12-20T12:04:19Z chunk 12 pops 322734991 (+7110) hints 27587 (+0) stack 3216 segs 5 3.9 s
+2026-12-20T12:04:24Z chunk 13 pops 322737113 (+2122) hints 27587 (+0) stack 2960 segs 6 4.9 s
+2026-12-20T12:04:38Z chunk 14 pops 322794605 (+57492) hints 27587 (+0) stack 2704 segs 5 13.5 s
+2026-12-20T12:04:42Z chunk 15 pops 322798819 (+4214) hints 27587 (+0) stack 2448 segs 5 3.9 s
+2026-12-20T12:05:03Z chunk 16 pops 322895157 (+96338) hints 27587 (+0) stack 2192 segs 5 21.5 s
+2026-12-20T12:05:05Z chunk 17 pops 322898605 (+3448) hints 27587 (+0) stack 2064 segs 4 2.0 s
+2026-12-20T12:05:25Z chunk 18 pops 322983547 (+84942) hints 27587 (+0) stack 1812 segs 3 20.4 s
+2026-12-20T12:06:17Z chunk 19 pops 323214311 (+230764) hints 27587 (+0) stack 1556 segs 3 51.5 s
+2026-12-20T12:07:00Z chunk 20 pops 323448069 (+233758) hints 27587 (+0) stack 1300 segs 2 43.1 s
+2026-12-20T12:08:50Z chunk 21 pops 324045337 (+597268) hints 27587 (+0) stack 1044 segs 3 109.8 s
+2026-12-20T12:10:24Z chunk 22 pops 324613059 (+567722) hints 27587 (+0) stack 788 segs 2 94.6 s
+2026-12-20T12:10:32Z chunk 23 pops 324616259 (+3200) hints 27587 (+0) stack 2652 segs 5 8.1 s
+2026-12-20T12:10:39Z chunk 24 pops 324635572 (+19313) hints 27587 (+0) stack 2396 segs 4 6.2 s
+2026-12-20T12:10:45Z chunk 25 pops 324650521 (+14949) hints 27587 (+0) stack 2140 segs 4 6.2 s
+2026-12-20T12:10:48Z chunk 26 pops 324652189 (+1668) hints 27587 (+0) stack 1884 segs 3 2.8 s
+2026-12-20T12:11:05Z chunk 27 pops 324724537 (+72348) hints 27587 (+0) stack 1628 segs 4 17.7 s
+2026-12-20T12:11:25Z chunk 28 pops 324821412 (+96875) hints 27587 (+0) stack 1372 segs 3 20.0 s
+2026-12-20T12:11:46Z chunk 29 pops 324925244 (+103832) hints 27587 (+0) stack 1116 segs 3 20.5 s
+2026-12-20T12:13:03Z chunk 30 pops 325351076 (+425832) hints 27587 (+0) stack 860 segs 3 77.7 s
+2026-12-20T12:14:32Z chunk 31 pops 325857912 (+506836) hints 27587 (+0) stack 732 segs 2 88.1 s
+2026-12-20T12:18:08Z chunk 32 pops 327195966 (+1338054) hints 27587 (+0) stack 532 segs 2 216.3 s
+2026-12-20T12:29:25Z chunk 33 pops 331390270 (+4194304) hints 27587 (+0) stack 605 segs 3 677.0 s
+2026-12-20T12:29:59Z chunk 34 pops 331608249 (+217979) hints 27587 (+0) stack 477 segs 2 34.6 s
+2026-12-20T12:34:35Z chunk 35 pops 333342975 (+1734726) hints 27587 (+0) stack 276 segs 2 275.5 s
+2026-12-20T12:34:49Z chunk 36 pops 333396863 (+53888) hints 27587 (+0) stack 2216 segs 5 14.6 s
+2026-12-20T12:35:01Z chunk 37 pops 333426720 (+29857) hints 27587 (+0) stack 1960 segs 4 11.2 s
+2026-12-20T12:35:16Z chunk 38 pops 333473640 (+46920) hints 27587 (+0) stack 1704 segs 4 15.6 s
+2026-12-20T12:35:22Z chunk 39 pops 333486099 (+12459) hints 27587 (+0) stack 1448 segs 3 6.0 s
+2026-12-20T12:35:58Z chunk 40 pops 333626248 (+140149) hints 27587 (+0) stack 1192 segs 4 36.2 s
+2026-12-20T12:36:07Z chunk 41 pops 333653090 (+26842) hints 27587 (+0) stack 936 segs 3 9.1 s
+2026-12-20T12:38:18Z chunk 42 pops 334323728 (+670638) hints 27587 (+0) stack 680 segs 3 130.2 s
+2026-12-20T12:39:50Z chunk 43 pops 334863906 (+540178) hints 27587 (+0) stack 424 segs 3 91.9 s
+2026-12-20T12:44:32Z chunk 44 pops 336519316 (+1655410) hints 27587 (+0) stack 296 segs 2 282.3 s
+2026-12-20T12:55:55Z chunk 45 pops 340713620 (+4194304) hints 27587 (+0) stack 595 segs 3 683.2 s
+2026-12-20T12:57:32Z checkpoint trun7_p3a3_45 ok (97 s)
+2026-12-20T12:57:44Z chunk 46 pops 340764432 (+50812) hints 27587 (+0) stack 467 segs 3 12.5 s
+2026-12-20T12:58:56Z chunk 47 pops 341152624 (+388192) hints 27587 (+0) stack 339 segs 2 71.4 s
+2026-12-20T13:10:01Z chunk 48 pops 345346928 (+4194304) hints 27587 (+0) stack 269 segs 2 665.0 s
+2026-12-20T13:11:01Z chunk 49 pops 345712543 (+365615) hints 27587 (+0) stack 148 segs 1 60.7 s
+2026-12-20T13:22:24Z chunk 50 pops 349906847 (+4194304) hints 27587 (+0) stack 241 segs 1 682.3 s
+2026-12-20T13:33:37Z chunk 51 pops 354101151 (+4194304) hints 27587 (+0) stack 334 segs 2 673.4 s
+2026-12-20T13:35:54Z chunk 52 pops 355023756 (+922605) hints 27587 (+0) stack 206 segs 1 136.8 s
+2026-12-20T13:46:30Z chunk 53 pops 359218060 (+4194304) hints 27587 (+0) stack 257 segs 2 636.4 s
+2026-12-20T13:48:07Z checkpoint trun7_p3a3_53 ok (97 s)
+2026-12-20T13:49:51Z chunk 54 pops 359794981 (+576921) hints 27587 (+0) stack 129 segs 1 104.0 s
+2026-12-20T14:00:48Z chunk 55 pops 363989285 (+4194304) hints 27587 (+0) stack 140 segs 1 657.2 s
+2026-12-20T14:11:45Z chunk 56 pops 368183589 (+4194304) hints 27587 (+0) stack 236 segs 1 656.9 s
+2026-12-20T14:22:49Z chunk 57 pops 372377893 (+4194304) hints 27587 (+0) stack 144 segs 1 663.6 s
+2026-12-20T14:25:33Z chunk 58 pops 373413285 (+1035392) hints 27587 (+0) stack 2055 segs 4 164.4 s
+2026-12-20T14:25:42Z chunk 59 pops 373414693 (+1408) hints 27587 (+0) stack 3984 segs 7 8.7 s
+2026-12-20T14:25:46Z chunk 60 pops 373420652 (+5959) hints 27587 (+0) stack 3728 segs 6 3.6 s
+2026-12-20T14:25:53Z chunk 61 pops 373424641 (+3989) hints 27587 (+0) stack 3472 segs 6 7.2 s
+2026-12-20T14:25:59Z chunk 62 pops 373430518 (+5877) hints 27587 (+0) stack 3216 segs 5 6.2 s
+2026-12-20T14:26:04Z chunk 63 pops 373433864 (+3346) hints 27587 (+0) stack 2960 segs 6 5.3 s
+2026-12-20T14:26:20Z chunk 64 pops 373491212 (+57348) hints 27587 (+0) stack 2704 segs 5 15.6 s
+2026-12-20T14:26:25Z chunk 65 pops 373495552 (+4340) hints 27587 (+0) stack 2448 segs 5 4.7 s
+2026-12-20T14:26:48Z chunk 66 pops 373591802 (+96250) hints 27587 (+0) stack 2192 segs 5 23.3 s
+2026-12-20T14:26:51Z chunk 67 pops 373595360 (+3558) hints 27587 (+0) stack 2064 segs 5 2.6 s
+2026-12-20T14:27:07Z chunk 68 pops 373676104 (+80744) hints 27587 (+0) stack 1936 segs 4 16.7 s
+2026-12-20T14:27:10Z chunk 69 pops 373680328 (+4224) hints 27587 (+0) stack 1799 segs 3 3.2 s
+2026-12-20T14:28:11Z chunk 70 pops 373983575 (+303247) hints 27587 (+0) stack 1543 segs 3 60.7 s
+2026-12-20T14:28:50Z chunk 71 pops 374144870 (+161295) hints 27587 (+0) stack 1287 segs 2 38.9 s
+2026-12-20T14:31:00Z chunk 72 pops 374742456 (+597586) hints 27587 (+0) stack 1031 segs 3 129.7 s
+2026-12-20T14:32:49Z chunk 73 pops 375310674 (+568218) hints 27587 (+0) stack 775 segs 2 109.5 s
+2026-12-20T14:32:58Z chunk 74 pops 375312978 (+2304) hints 27587 (+0) stack 2642 segs 5 8.7 s
+2026-12-20T14:33:07Z chunk 75 pops 375332343 (+19365) hints 27587 (+0) stack 2386 segs 4 8.5 s
+2026-12-20T14:33:14Z chunk 76 pops 375347292 (+14949) hints 27587 (+0) stack 2130 segs 4 7.2 s
+2026-12-20T14:34:39Z checkpoint trun7_p3a3_76 ok (86 s)
+2026-12-20T14:34:54Z chunk 77 pops 375386599 (+39307) hints 27587 (+0) stack 1874 segs 3 15.0 s
+2026-12-20T14:35:06Z chunk 78 pops 375421434 (+34835) hints 27587 (+0) stack 1618 segs 4 11.2 s
+2026-12-20T14:35:29Z chunk 79 pops 375518233 (+96799) hints 27587 (+0) stack 1362 segs 3 23.6 s
+2026-12-20T14:35:55Z chunk 80 pops 375622153 (+103920) hints 27587 (+0) stack 1106 segs 3 26.1 s
+2026-12-20T14:37:26Z chunk 81 pops 376048096 (+425943) hints 27587 (+0) stack 850 segs 3 90.3 s
+2026-12-20T14:39:09Z chunk 82 pops 376554779 (+506683) hints 27587 (+0) stack 722 segs 2 103.2 s
+2026-12-20T14:42:57Z chunk 83 pops 377893046 (+1338267) hints 27587 (+0) stack 519 segs 2 228.5 s
+2026-12-20T14:54:18Z chunk 84 pops 382087350 (+4194304) hints 27587 (+0) stack 590 segs 3 681.1 s
+2026-12-20T14:54:53Z chunk 85 pops 382305199 (+217849) hints 27587 (+0) stack 462 segs 2 34.7 s
+2026-12-20T14:59:44Z chunk 86 pops 384039761 (+1734562) hints 27587 (+0) stack 263 segs 2 291.0 s
+2026-12-20T15:00:00Z chunk 87 pops 384093649 (+53888) hints 27587 (+0) stack 2207 segs 5 15.9 s
+2026-12-20T15:00:08Z chunk 88 pops 384123516 (+29867) hints 27587 (+0) stack 1951 segs 4 8.1 s
+2026-12-20T15:00:24Z chunk 89 pops 384170859 (+47343) hints 27587 (+0) stack 1695 segs 4 16.1 s
+2026-12-20T15:00:29Z chunk 90 pops 384182921 (+12062) hints 27587 (+0) stack 1439 segs 3 5.4 s
+2026-12-20T15:01:06Z chunk 91 pops 384323066 (+140145) hints 27587 (+0) stack 1183 segs 4 36.9 s
+2026-12-20T15:01:14Z chunk 92 pops 384349860 (+26794) hints 27587 (+0) stack 927 segs 3 7.7 s
+2026-12-20T15:03:23Z chunk 93 pops 385057102 (+707242) hints 27587 (+0) stack 671 segs 3 129.4 s
+2026-12-20T15:04:48Z chunk 94 pops 385560765 (+503663) hints 27587 (+0) stack 415 segs 3 84.4 s
+2026-12-20T15:09:25Z chunk 95 pops 387221839 (+1661074) hints 27587 (+0) stack 287 segs 2 277.9 s
+2026-12-20T15:20:34Z chunk 96 pops 391416143 (+4194304) hints 27587 (+0) stack 578 segs 3 668.9 s
+2026-12-20T15:22:12Z checkpoint trun7_p3a3_96 ok (98 s)
+2026-12-20T15:22:25Z chunk 97 pops 391469741 (+53598) hints 27587 (+0) stack 450 segs 3 12.7 s
+2026-12-20T15:23:25Z chunk 98 pops 391857662 (+387921) hints 27587 (+0) stack 322 segs 2 59.8 s
+2026-12-20T15:34:54Z chunk 99 pops 396051966 (+4194304) hints 27587 (+0) stack 490 segs 3 689.8 s
+2026-12-20T15:35:00Z chunk 100 pops 396065433 (+13467) hints 27587 (+0) stack 362 segs 2 5.5 s
+2026-12-20T15:36:22Z chunk 101 pops 396445054 (+379621) hints 27587 (+0) stack 135 segs 1 82.0 s
+2026-12-20T15:48:04Z chunk 102 pops 400639358 (+4194304) hints 27587 (+0) stack 173 segs 1 702.3 s
+2026-12-20T15:59:05Z chunk 103 pops 404833662 (+4194304) hints 27587 (+0) stack 257 segs 2 660.3 s
+2026-12-20T16:09:55Z chunk 104 pops 409027966 (+4194304) hints 27587 (+0) stack 305 segs 2 650.6 s
+2026-12-20T16:11:39Z checkpoint trun7_p3a3_104 ok (104 s)
+2026-12-20T16:15:23Z chunk 105 pops 410375442 (+1347476) hints 27587 (+0) stack 129 segs 1 223.5 s
+2026-12-20T16:26:39Z chunk 106 pops 414569746 (+4194304) hints 27587 (+0) stack 127 segs 1 676.0 s
+2026-12-20T16:31:49Z chunk 107 pops 416463247 (+1893501) hints 27587 (+0) stack 0 segs 0 310.6 s
+2026-12-20T16:31:49Z RN7PART name=p3a3 j=3 of=5 proved=1 hyps=0 axioms=3 hpos=27587 pops=416463247 hash=539721024 |- cvall7 (\e. covered (garch ARCH) 3 (FST e)) <part 3 of the link>
+2026-12-20T16:31:49Z part end: pops 416463247 hints 27587; reference 416463247 27587: THE SAME
+2026-12-20T16:33:22Z checkpoint trun7_p3a3_107 ok (93 s)

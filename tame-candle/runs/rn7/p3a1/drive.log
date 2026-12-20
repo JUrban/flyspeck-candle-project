@@ -1,0 +1,10 @@
+2026-12-20T11:13:34Z run p3a1 p=3 d=15 hints 29740 (proof/rn_hints3.ml)
+2026-12-20T11:13:34Z restoring trun7_p3L_link into session TQ31
+2026-12-20T11:14:29Z RN7PARTSTART name=p3a1 j=1 entries=131 hash=535821504
+2026-12-20T11:14:31Z RN7BOUNDED b=7 lim=2048 p=3 hyps=0 okany=1
+2026-12-20T11:14:31Z RN7TUNE limit=256 m=128 halving=1
+2026-12-20T11:14:31Z session state {'p': 3, 'k': 0, 'hpos': 17630, 'pops': 183335332, 'stack': 131, 'segs': 1}
+2026-12-20T11:15:36Z chunk 1 pops 183706965 (+371633) hints 17697 (+67) stack 0 segs 0 65.1 s
+2026-12-20T11:15:36Z RN7PART name=p3a1 j=1 of=5 proved=1 hyps=0 axioms=3 hpos=17697 pops=183706965 hash=535821504 |- cvall7 (\e. covered (garch ARCH) 3 (FST e)) <part 1 of the link>
+2026-12-20T11:15:36Z part end: pops 183706965 hints 17697; reference 183706965 17697: THE SAME
+2026-12-20T11:17:08Z checkpoint trun7_p3a1_1 ok (92 s)
