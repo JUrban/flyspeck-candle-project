@@ -1,0 +1,112 @@
+{
+ "q": 4271,
+ "n0": 180154,
+ "h0": 151,
+ "stack": 58,
+ "floor": 3,
+ "held": 55,
+ "frames": [
+  16,
+  39
+ ],
+ "total_pops": 94291,
+ "parts": [
+  {
+   "j": 1,
+   "from": 0,
+   "to": 16,
+   "n": 16,
+   "pops": 184,
+   "hints": 0,
+   "start_pops": 180154,
+   "start_hints": 151,
+   "end_pops": 180338,
+   "end_hints": 151,
+   "heavy": false,
+   "sub": 0
+  },
+  {
+   "j": 2,
+   "from": 16,
+   "to": 43,
+   "n": 27,
+   "pops": 8408,
+   "hints": 0,
+   "start_pops": 180338,
+   "start_hints": 151,
+   "end_pops": 188746,
+   "end_hints": 151,
+   "heavy": false,
+   "sub": 0
+  },
+  {
+   "j": 3,
+   "from": 43,
+   "to": 44,
+   "n": 1,
+   "pops": 35820,
+   "hints": 88,
+   "start_pops": 188746,
+   "start_hints": 151,
+   "end_pops": 224566,
+   "end_hints": 239,
+   "heavy": true,
+   "sub": 4671
+  },
+  {
+   "j": 4,
+   "from": 44,
+   "to": 46,
+   "n": 2,
+   "pops": 214,
+   "hints": 0,
+   "start_pops": 224566,
+   "start_hints": 239,
+   "end_pops": 224780,
+   "end_hints": 239,
+   "heavy": false,
+   "sub": 0
+  },
+  {
+   "j": 5,
+   "from": 46,
+   "to": 47,
+   "n": 1,
+   "pops": 34799,
+   "hints": 192,
+   "start_pops": 224780,
+   "start_hints": 239,
+   "end_pops": 259579,
+   "end_hints": 431,
+   "heavy": true,
+   "sub": 6339
+  },
+  {
+   "j": 6,
+   "from": 47,
+   "to": 55,
+   "n": 8,
+   "pops": 14866,
+   "hints": 20,
+   "start_pops": 259579,
+   "start_hints": 431,
+   "end_pops": 274445,
+   "end_hints": 451,
+   "heavy": false,
+   "sub": 0
+  }
+ ],
+ "sizes": [
+  [
+   16
+  ],
+  [
+   27,
+   1,
+   2,
+   1,
+   8
+  ]
+ ],
+ "make_link": "rn7_make_link [[16]; [27; 1; 2; 1; 8]];;"
+}

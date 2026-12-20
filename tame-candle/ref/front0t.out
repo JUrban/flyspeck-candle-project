@@ -1,0 +1,81 @@
+prefix: new_pops=4096 old_pops=5411
+prefix6: step6_pops=4096 step4_pops=4642 old_pops=6141 hints_consumed_before=0
+prefix: new_pops=8192 old_pops=10880
+prefix6: step6_pops=8192 step4_pops=9383 old_pops=12391 hints_consumed_before=0
+prefix: new_pops=16384 old_pops=21097
+prefix6: step6_pops=16384 step4_pops=19522 old_pops=24784 hints_consumed_before=0
+prefix: new_pops=32768 old_pops=42167
+prefix6: step6_pops=32768 step4_pops=38998 old_pops=49782 hints_consumed_before=0
+prefix: new_pops=65536 old_pops=82393
+prefix6: step6_pops=65536 step4_pops=80018 old_pops=99004 hints_consumed_before=0
+FQ 0 84841 59 0
+FR 0 58 84851 0
+FR 0 57 84897 0
+FR 0 56 84930 0
+FR 0 55 84942 0
+FR 0 54 84947 0
+FR 0 53 85746 1
+FR 0 52 85754 1
+FR 0 51 85806 1
+FR 0 50 85977 1
+FR 0 49 86006 1
+FR 0 48 86014 1
+FR 0 47 86015 1
+FR 0 46 86017 1
+FR 0 45 86019 1
+FR 0 44 86021 1
+FR 0 43 86066 1
+FR 0 42 86093 1
+FR 0 41 92246 15
+FR 0 40 92250 15
+FR 0 39 92257 15
+FR 0 38 92440 15
+FR 0 37 92593 15
+FR 0 36 92606 15
+FR 0 35 96410 18
+FR 0 34 96457 18
+FR 0 33 96588 18
+FR 0 32 97045 18
+FR 0 31 97487 18
+FR 0 30 97488 18
+FR 0 29 97505 18
+FR 0 28 97701 18
+FR 0 27 97906 18
+FR 0 26 98262 18
+FR 0 25 98311 18
+prefix: new_pops=131072 old_pops=162110
+FR 0 24 107574 34
+FR 0 23 107747 34
+FR 0 22 108350 34
+FR 0 21 108619 34
+FR 0 20 108721 34
+FR 0 19 108722 34
+FR 0 18 108724 34
+FR 0 17 108855 34
+FR 0 16 109194 34
+prefix6: step6_pops=131072 step4_pops=161996 old_pops=200636 hints_consumed_before=66
+FR 0 15 154696 122
+FR 0 14 154770 122
+FR 0 13 155405 122
+FR 0 12 156167 122
+FR 0 11 176600 151
+FR 0 10 177052 151
+FR 0 9 178226 151
+FR 0 8 178728 151
+FR 0 7 178729 151
+FR 0 6 179432 151
+FR 0 5 180025 151
+FR 0 4 180026 151
+prefix: new_pops=262144 old_pops=320864
+prefix6: step6_pops=262144 step4_pops=328451 old_pops=399394 hints_consumed_before=431
+FR 0 3 274445 451
+FR 0 2 322943 501
+FR 0 1 322944 501
+FR 0 0 322945 501
+FEND pops=322945 hints=501 depth=0
+SIM final b=6 d=9 mlim=64 limit=16 m=8 halve=1 pops=322945 chunks=113 full=0 over=21 empty=92 sum_in=1498 sum_out=1497 max_out=84 max_segs=4 splits=91 split_work=3615 pop_work=2023
+certifying: nodes_with_certificate=126368 certificate_checks=132809 direct=0 faces_in_certificates=2008463 max_faces_in_certificate=24 final_bound_failures=6441 skipped_patterns=404517 generated_patterns=563394 | FAILURES certificate=0 bound_mismatch=0 model=0 final_face_size=0
+pops_of_the_worklist_machine=488424
+pops: old_machine=488424 x_step4/5=406245 x_step6=322945
+kinds: children_over_15_vertices=82179 children_degree_pruned=83300 visited_nonfinal_lb_pruned=126368 visited_nonfinal_expanded=185894 newv0=302529 newv1=185894 newv2=0 newv3=0 newv4plus=0
+p=0 visited=312763 final_visits=501 next_tame0_children=488423 retained_children=312762 max_frontier=98 max_vertices=16 max_faces=27 max_face_length=14 max_degree=9

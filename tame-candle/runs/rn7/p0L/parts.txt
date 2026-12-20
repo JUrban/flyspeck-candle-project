@@ -1,0 +1,6 @@
+p0La1 TQ1 --part p0La1 --part-j 1 --part-pops 84841 --part-hpos 0 --part-end-pops 86066 --part-end-hpos 1
+p0La2 TQ2 --part p0La2 --part-j 2 --part-pops 86066 --part-hpos 1 --part-end-pops 107747 --part-end-hpos 34
+p0La3 TQ3 --part p0La3 --part-j 3 --part-pops 107747 --part-hpos 34 --part-end-pops 156167 --part-end-hpos 122
+p0La4 TQ4 --part p0La4 --part-j 4 --part-pops 156167 --part-hpos 122 --part-end-pops 180026 --part-end-hpos 151
+p0La5 TQ5 --part p0La5 --part-j 5 --part-pops 180026 --part-hpos 151 --part-end-pops 274445 --part-end-hpos 451
+p0La6 TQ6 --part p0La6 --part-j 6 --part-pops 274445 --part-hpos 451 --part-end-pops 322945 --part-end-hpos 501

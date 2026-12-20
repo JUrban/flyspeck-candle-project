@@ -495,3 +495,92 @@ Checkpoints: ckpt/trun7_p3_<k>, ckpt/trun7_p2_<k> every 45 minutes (about 1.3-2 
   from it prints both theorems (runs/rn7/final_check.ml).  Session TC is stopped.
 - To do the same at the end of p = 3 and p = 2: send proof/rn7_final.ml and `rn7_classify ();;` to the session,
   checkpoint it as trun7_p<k>_final, check the restore.
+
+## 2026-12-20 11:47 UTC  PARALLEL PARTS: p = 3 AND p = 2 CUT AT A CHECKPOINT AND RUN IN CLONED SESSIONS
+
+The user asked (20 Dec): "if there is enough ram you could parallelize the p=2 run more?".  Done for p = 2 and p = 3,
+without touching the two sequential runs (they keep going as the one-session results; under memory pressure they are
+the first to be stopped by their supervisors and resume by themselves when memory is free again).
+
+METHOD (proof/rn7_slice.ml; no new axiom, no new definition, no new lemma: only the frame rules of rn7_driver.ml).
+The machine works its stack top-down and never looks below the entry it works on, so consecutive stack entries can
+be run on their own.  From ONE checkpoint of a run:
+1. LINK.  A clone of the checkpoint cuts the stack into K consecutive parts (`rn7_make_link [[n1; ..; nK]]`, one
+   list per frame) and proves, with E s = cvall7 (\e. covered (garch ARCH) p (FST e)) s for the cval literal s,
+       |- E part_1 ==> E part_2 ==> ... ==> E part_K ==> covered (garch ARCH) p (Seed p)       (no hypotheses)
+   The session is checkpointed: the LINK CHECKPOINT.
+2. PARTS.  Every part runs in its own clone of the link checkpoint (`rn7_part_start NAME j pops hpos`: the part is
+   the only frame, with the identity as its up theorem) with the same driver, run function and chunk rule as the
+   sequential run.  A finished part leaves |- E part_j (no hypotheses); `rn7_part_finish ()` checks that this is
+   literally antecedent j of the link that the same session holds (aconv), and prints RN7PART .. proved=1.
+3. The statement of the run follows from the link and the K part theorems by K modus ponens steps ACROSS sessions
+   (K + 1 kernel theorems in K + 1 checkpoints) - the same kind of evidence as the NL records.  The one-session
+   theorem still comes from the sequential run.
+4. A part that is one heavy entry is CUT AGAIN: its clone runs one chunk of exactly 2^14 steps (bin/rn7_exact.py:
+   rn7_bounded_s 14 2048, one block, so no early return) and is cut the same way: sub-link
+       |- E sub_1 ==> ... ==> E sub_r ==> E <the heavy part>.
+The hints and counters of a part are DATA from the C reference: ref/sp_front7b.c (FRONT=N) lists, for the stack
+after N pops, the pop count and hint count at which every entry is finished (and the same for the frontier 2^14
+pops into every heavy entry, recursively).  A part session counts in the whole run's numbers (pop counter and hint
+position set at its start), so its end is compared with the reference: every finished part so far ended at exactly
+the reference's pop count and hint count.  A wrong offset makes a chunk fail (ok = 0 with hints left), never a
+wrong theorem.
+Checks of the reference against the kernel runs before cutting: p = 2 after 144,213,513 pops: stack 786, hints
+73,017; after 159,725,405: 973, 76,179; p = 3 after 166,422,722: 1,006, 17,288; after 183,335,332: 489, 17,630 -
+all equal to the rows of the sequential runs' progress.tsv; totals at the end of the passes 1,349,200,701 /
+302,410 (p = 2) and 563,760,178 / 29,740 (p = 3).
+
+TESTS on p = 0 (same morning, production settings: block-wise function, stop-tolerant rule, hint strings):
+- runs/rn7/p0L: a run stopped after 45 chunks (84,841 pops, stack 59 in 4 frames), link with 6 parts
+  (`rn7_make_link [[16]; [20]; [11]; [8; 1; 3]];;`), parts p0La1..6 each in its own clone: 6 of 6 proved and ended as the reference.
+- second level: part 5 (one entry, 94,419 pops) after one exact chunk of 128 steps (stack 55), sub-link with
+  6 parts (`rn7_make_link [[16]; [27; 1; 2; 1; 8]];;`), parts p0Ly1..6: 6 of 6 proved and ended as the reference.
+  (These six ran one after the other in ONE session: the first version of the scheduler did not pass the session
+  name to the driver.  Found at the first p = 3 launch, where five drivers met that p = 0 session and stopped at
+  once with "session holds a run with p=0"; fixed in bin/rn7_pool.py, records in runs/rn7/old_failed_1.)
+
+p = 3: link checkpoint trun7_p3L_link, made from trun7_p3_331 (183,335,332 pops, 489 entries in frames 131 + 358;
+380,424,846 pops left; largest entry 85,603,451).
+    RN7LINK parts=5 entries=489 hyps=0 axioms=3 pops=183335332 hpos=17630 from=seed goal=covered (garch hex_archive) 3 (Seed 3)
+    p3a1   entries    0..130  ( 131)  pops     371,633  from   183,335,332 to   183,706,965  hints   17630..17697  
+    p3a2   entries  131..171  (  41)  pops 120,001,270  from   183,706,965 to   303,708,235  hints   17697..26460  
+    p3a3   entries  172..368  ( 197)  pops 112,755,012  from   303,708,235 to   416,463,247  hints   26460..27587  
+    p3a4   entries  369..373  (   5)  pops 106,590,973  from   416,463,247 to   523,054,220  hints   27587..29516  
+    p3a5   entries  374..488  ( 115)  pops  40,705,958  from   523,054,220 to   563,760,178  hints   29516..29740  
+
+p = 2: link checkpoint trun7_p2L_link, made from trun7_p2_109 (159,725,405 pops, 973 entries in one frame;
+1,189,475,296 pops left; the top 816 entries hold 3.1% of it, one entry 20.0%).
+    RN7LINK parts=11 entries=973 hyps=0 axioms=3 pops=159725405 hpos=76179 from=seed goal=covered (garch pent_archive) 2 (Seed 2)
+    p2a1   entries    0..815  ( 816)  pops  36,450,735  from   159,725,405 to   196,176,140  hints   76179..81555  
+    p2a2   entries  816..816  (   1)  pops 126,455,175  from   196,176,140 to   322,631,315  hints   81555..145719 
+    p2a3   entries  817..857  (  41)  pops 126,493,104  from   322,631,315 to   449,124,419  hints  145719..169080 
+    p2a4   entries  858..891  (  34)  pops 117,323,806  from   449,124,419 to   566,448,225  hints  169080..216981 
+    p2a5   entries  892..896  (   5)  pops 126,818,377  from   566,448,225 to   693,266,602  hints  216981..231845 
+    p2a6   entries  897..939  (  43)  pops 112,233,627  from   693,266,602 to   805,500,229  hints  231845..265987 
+    p2a7   entries  940..941  (   2)  pops  71,362,448  from   805,500,229 to   876,862,677  hints  265987..265987 
+    p2a8   entries  942..942  (   1)  pops  66,361,588  from   876,862,677 to   943,224,265  hints  265987..265987 
+    p2a9   entries  943..943  (   1)  pops 237,853,740  from   943,224,265 to 1,181,078,005  hints  265987..288526   CUT AGAIN (below)
+    p2a10  entries  944..952  (   9)  pops  77,598,568  from 1,181,078,005 to 1,258,676,573  hints  288526..288526 
+    p2a11  entries  953..972  (  20)  pops  90,524,128  from 1,258,676,573 to 1,349,200,701  hints  288526..302410 
+  part p2a9 cut again: sub-link checkpoint trun7_p2a9_link = the part after one chunk of 16,384 steps (943,240,649
+  pops, 1,009 entries, as the reference's sub-frontier):
+    RN7LINK parts=4 entries=1009 hyps=0 axioms=3 pops=943240649 hpos=265987 from=p2a9 goal=E <part p2a9>
+    p2b1   entries    0..827  ( 828)  pops  52,285,538  from   943,240,649 to   995,526,187  hints  265987..272033 
+    p2b2   entries  828..838  (  11)  pops  60,775,023  from   995,526,187 to 1,056,301,210  hints  272033..279516 
+    p2b3   entries  839..933  (  95)  pops  64,592,705  from 1,056,301,210 to 1,120,893,915  hints  279516..286626 
+    p2b4   entries  934..1008 (  75)  pops  60,184,090  from 1,120,893,915 to 1,181,078,005  hints  286626..288526 
+Leaf parts: p = 3 5 (largest 120,001,270 pops), p = 2 14 (largest 126,818,377).
+
+RUNNING THEM: bin/rn7_pool.py runs/rn7/parts/jobs.txt 9 34 (one line per part: run, session, GUARD, MIN_START,
+driver options; largest first; at most 9 at a time and a new one only with 34 GB available).  Each part is a normal
+supervised run (bin/rn7_supervise3.sh + bin/rn7_run2.py --part ..): checkpoints trun7_<part>_<k> every 45 minutes,
+resumes from them; a finished part's session is stopped, its last checkpoint holds the theorem.
+    python3 -I bin/rn7_parts_status.py runs/rn7/parts/jobs.txt       # state, rate and expected end of every part
+RESUME after a crash of everything: the same pool command again (finished parts are skipped).
+Files: proof/rn7_slice.ml, bin/rn7_run2.py, bin/rn7_supervise3.sh, bin/rn7_pool.py, bin/rn7_parts_plan.py,
+bin/rn7_parts_cmds.py, bin/rn7_exact.py, bin/rn7_parts_status.py, ref/sp_front7.c, ref/sp_front7b.c; listings
+ref/front2.out, front2b.out, front3.out, front3b.out; plans and link outputs in runs/rn7/p3L, p2L, p2a9L.
+Memory: every clone of an 8 GB session is 9.2 GB resident.  With nine parts and the two sequential sessions about
+36 GB were left available at 11:46 UTC; the sequential p = 3 session was stopped by its supervisor at 11:43:05
+(17 GB available while a link session was also up), 25 s after its checkpoint trun7_p3_391; it resumes by itself
+when 30 GB are available for two minutes.

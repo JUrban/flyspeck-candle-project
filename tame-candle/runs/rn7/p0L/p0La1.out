@@ -1,0 +1,10 @@
+2026-12-20T10:28:59Z run p0La1 p=0 d=9 hints 501 (proof/hints0.ml)
+2026-12-20T10:28:59Z restoring trun7_p0L_link into session TQ1
+2026-12-20T10:29:49Z RN7PARTSTART name=p0La1 j=1 entries=16 hash=552007172
+2026-12-20T10:29:50Z RN7BOUNDED b=6 lim=64 p=0 hyps=0 okany=1
+2026-12-20T10:29:50Z RN7TUNE limit=16 m=8 halving=1
+2026-12-20T10:29:50Z session state {'p': 0, 'k': 0, 'hpos': 0, 'pops': 84841, 'stack': 16, 'segs': 1}
+2026-12-20T10:29:51Z chunk 1 pops 86066 (+1225) hints 1 (+1) stack 0 segs 0 0.5 s
+2026-12-20T10:29:51Z RN7PART name=p0La1 j=1 of=6 proved=1 hyps=0 axioms=3 hpos=1 pops=86066 hash=552007172 |- cvall7 (\e. covered (garch ARCH) 0 (FST e)) <part 1 of the link>
+2026-12-20T10:29:51Z part end: pops 86066 hints 1; reference 86066 1: THE SAME
+2026-12-20T10:31:17Z checkpoint trun7_p0La1_1 ok (85 s)

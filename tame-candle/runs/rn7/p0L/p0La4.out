@@ -1,0 +1,26 @@
+2026-12-20T10:31:42Z run p0La4 p=0 d=9 hints 501 (proof/hints0.ml)
+2026-12-20T10:31:42Z restoring trun7_p0L_link into session TQ4
+2026-12-20T10:32:33Z RN7PARTSTART name=p0La4 j=4 entries=8 hash=754379403
+2026-12-20T10:32:34Z RN7BOUNDED b=6 lim=64 p=0 hyps=0 okany=1
+2026-12-20T10:32:35Z RN7TUNE limit=16 m=8 halving=1
+2026-12-20T10:32:35Z session state {'p': 0, 'k': 0, 'hpos': 122, 'pops': 156167, 'stack': 8, 'segs': 1}
+2026-12-20T10:32:35Z chunk 1 pops 156231 (+64) hints 122 (+0) stack 77 segs 3 0.5 s
+2026-12-20T10:32:35Z chunk 2 pops 156278 (+47) hints 122 (+0) stack 61 segs 2 0.3 s
+2026-12-20T10:32:35Z chunk 3 pops 156449 (+171) hints 122 (+0) stack 45 segs 2 0.3 s
+2026-12-20T10:32:36Z chunk 4 pops 157456 (+1007) hints 122 (+0) stack 29 segs 2 0.5 s
+2026-12-20T10:32:36Z chunk 5 pops 158510 (+1054) hints 122 (+0) stack 21 segs 2 0.5 s
+2026-12-20T10:32:38Z chunk 6 pops 161971 (+3461) hints 124 (+2) stack 67 segs 3 1.3 s
+2026-12-20T10:32:38Z chunk 7 pops 162097 (+126) hints 125 (+1) stack 51 segs 3 0.5 s
+2026-12-20T10:32:39Z chunk 8 pops 162558 (+461) hints 131 (+6) stack 53 segs 4 0.5 s
+2026-12-20T10:32:39Z chunk 9 pops 162705 (+147) hints 133 (+2) stack 45 segs 3 0.3 s
+2026-12-20T10:32:39Z chunk 10 pops 163568 (+863) hints 135 (+2) stack 35 segs 3 0.5 s
+2026-12-20T10:32:40Z chunk 11 pops 164686 (+1118) hints 136 (+1) stack 27 segs 2 0.5 s
+2026-12-20T10:32:44Z chunk 12 pops 171399 (+6713) hints 142 (+6) stack 56 segs 3 4.0 s
+2026-12-20T10:32:44Z chunk 13 pops 171586 (+187) hints 147 (+5) stack 40 segs 3 0.5 s
+2026-12-20T10:32:45Z chunk 14 pops 171802 (+216) hints 149 (+2) stack 32 segs 3 0.5 s
+2026-12-20T10:32:45Z chunk 15 pops 172617 (+815) hints 149 (+0) stack 24 segs 2 0.5 s
+2026-12-20T10:32:46Z chunk 16 pops 174012 (+1395) hints 150 (+1) stack 13 segs 1 0.7 s
+2026-12-20T10:32:48Z chunk 17 pops 180026 (+6014) hints 151 (+1) stack 0 segs 0 1.7 s
+2026-12-20T10:32:48Z RN7PART name=p0La4 j=4 of=6 proved=1 hyps=0 axioms=3 hpos=151 pops=180026 hash=754379403 |- cvall7 (\e. covered (garch ARCH) 0 (FST e)) <part 4 of the link>
+2026-12-20T10:32:48Z part end: pops 180026 hints 151; reference 180026 151: THE SAME
+2026-12-20T10:34:18Z checkpoint trun7_p0La4_17 ok (91 s)

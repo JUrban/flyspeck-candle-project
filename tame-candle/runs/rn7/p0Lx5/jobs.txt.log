@@ -1,0 +1,14 @@
+2026-12-20T10:41:48Z pool start: runs/rn7/p0Lx5/jobs.txt maxpar 3 start_avail 30
+2026-12-20T10:41:48Z started p0Ly1 in session TR1 (available 111 GB); running 1
+2026-12-20T10:43:18Z started p0Ly2 in session TR2 (available 103 GB); running 2
+2026-12-20T10:44:48Z started p0Ly3 in session TR3 (available 91 GB); running 3
+2026-12-20T10:46:38Z finished p0Ly1 (session TR1 stopped); running 2
+2026-12-20T10:46:38Z started p0Ly4 in session TR4 (available 92 GB); running 3
+2026-12-20T10:48:08Z finished p0Ly2 (session TR2 stopped); running 2
+2026-12-20T10:48:08Z started p0Ly5 in session TR5 (available 93 GB); running 3
+2026-12-20T10:49:58Z finished p0Ly3 (session TR3 stopped); running 2
+2026-12-20T10:49:58Z started p0Ly6 in session TR6 (available 93 GB); running 3
+2026-12-20T10:51:28Z finished p0Ly4 (session TR4 stopped); running 2
+2026-12-20T10:53:18Z finished p0Ly5 (session TR5 stopped); running 1
+2026-12-20T10:54:58Z finished p0Ly6 (session TR6 stopped); running 0
+2026-12-20T10:54:58Z pool end: finished 6, failed 0 []

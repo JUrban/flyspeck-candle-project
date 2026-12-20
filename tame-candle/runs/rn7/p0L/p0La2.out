@@ -1,0 +1,18 @@
+2026-12-20T10:28:59Z run p0La2 p=0 d=9 hints 501 (proof/hints0.ml)
+2026-12-20T10:28:59Z restoring trun7_p0L_link into session TQ2
+2026-12-20T10:29:49Z RN7PARTSTART name=p0La2 j=2 entries=20 hash=42034971
+2026-12-20T10:29:50Z RN7BOUNDED b=6 lim=64 p=0 hyps=0 okany=1
+2026-12-20T10:29:50Z RN7TUNE limit=16 m=8 halving=1
+2026-12-20T10:29:50Z session state {'p': 0, 'k': 0, 'hpos': 1, 'pops': 86066, 'stack': 20, 'segs': 2}
+2026-12-20T10:29:51Z chunk 1 pops 86849 (+783) hints 3 (+2) stack 48 segs 3 0.5 s
+2026-12-20T10:29:51Z chunk 2 pops 87062 (+213) hints 5 (+2) stack 32 segs 3 0.3 s
+2026-12-20T10:29:52Z chunk 3 pops 89008 (+1946) hints 11 (+6) stack 37 segs 3 0.7 s
+2026-12-20T10:29:52Z chunk 4 pops 89547 (+539) hints 14 (+3) stack 24 segs 2 0.3 s
+2026-12-20T10:29:54Z chunk 5 pops 96410 (+6863) hints 18 (+4) stack 12 segs 1 1.7 s
+2026-12-20T10:29:57Z chunk 6 pops 104673 (+8263) hints 32 (+14) stack 35 segs 2 3.6 s
+2026-12-20T10:29:58Z chunk 7 pops 104916 (+243) hints 33 (+1) stack 19 segs 2 0.7 s
+2026-12-20T10:29:59Z chunk 8 pops 105536 (+620) hints 33 (+0) stack 11 segs 1 0.7 s
+2026-12-20T10:30:00Z chunk 9 pops 107747 (+2211) hints 34 (+1) stack 0 segs 0 1.1 s
+2026-12-20T10:30:00Z RN7PART name=p0La2 j=2 of=6 proved=1 hyps=0 axioms=3 hpos=34 pops=107747 hash=42034971 |- cvall7 (\e. covered (garch ARCH) 0 (FST e)) <part 2 of the link>
+2026-12-20T10:30:00Z part end: pops 107747 hints 34; reference 107747 34: THE SAME
+2026-12-20T10:31:33Z checkpoint trun7_p0La2_9 ok (93 s)

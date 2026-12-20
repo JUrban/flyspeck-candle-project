@@ -1,0 +1,44 @@
+2026-12-20T10:28:59Z run p0La3 p=0 d=9 hints 501 (proof/hints0.ml)
+2026-12-20T10:28:59Z restoring trun7_p0L_link into session TQ3
+2026-12-20T10:29:49Z RN7PARTSTART name=p0La3 j=3 entries=11 hash=15171040
+2026-12-20T10:29:50Z RN7BOUNDED b=6 lim=64 p=0 hyps=0 okany=1
+2026-12-20T10:29:50Z RN7TUNE limit=16 m=8 halving=1
+2026-12-20T10:29:50Z session state {'p': 0, 'k': 0, 'hpos': 34, 'pops': 107747, 'stack': 11, 'segs': 1}
+2026-12-20T10:29:51Z chunk 1 pops 110371 (+2624) hints 34 (+0) stack 69 segs 3 0.7 s
+2026-12-20T10:29:51Z chunk 2 pops 110458 (+87) hints 34 (+0) stack 53 segs 2 0.2 s
+2026-12-20T10:29:51Z chunk 3 pops 110647 (+189) hints 34 (+0) stack 37 segs 2 0.3 s
+2026-12-20T10:29:52Z chunk 4 pops 111474 (+827) hints 34 (+0) stack 21 segs 2 0.5 s
+2026-12-20T10:29:53Z chunk 5 pops 117929 (+6455) hints 36 (+2) stack 67 segs 3 1.7 s
+2026-12-20T10:29:54Z chunk 6 pops 118064 (+135) hints 38 (+2) stack 51 segs 3 0.3 s
+2026-12-20T10:29:54Z chunk 7 pops 118873 (+809) hints 38 (+0) stack 35 segs 3 0.5 s
+2026-12-20T10:29:55Z chunk 8 pops 119764 (+891) hints 38 (+0) stack 27 segs 2 0.5 s
+2026-12-20T10:29:56Z chunk 9 pops 121308 (+1544) hints 44 (+6) stack 56 segs 3 1.3 s
+2026-12-20T10:29:56Z chunk 10 pops 121575 (+267) hints 48 (+4) stack 40 segs 3 0.3 s
+2026-12-20T10:29:57Z chunk 11 pops 122388 (+813) hints 50 (+2) stack 32 segs 3 0.5 s
+2026-12-20T10:29:57Z chunk 12 pops 123186 (+798) hints 51 (+1) stack 24 segs 2 0.3 s
+2026-12-20T10:29:57Z chunk 13 pops 124763 (+1577) hints 52 (+1) stack 13 segs 1 0.5 s
+2026-12-20T10:29:58Z chunk 14 pops 125851 (+1088) hints 52 (+0) stack 71 segs 3 0.5 s
+2026-12-20T10:29:58Z chunk 15 pops 126105 (+254) hints 52 (+0) stack 55 segs 2 0.5 s
+2026-12-20T10:29:59Z chunk 16 pops 126875 (+770) hints 52 (+0) stack 39 segs 2 0.7 s
+2026-12-20T10:30:00Z chunk 17 pops 128899 (+2024) hints 54 (+2) stack 67 segs 3 1.1 s
+2026-12-20T10:30:00Z chunk 18 pops 128965 (+66) hints 56 (+2) stack 51 segs 3 0.5 s
+2026-12-20T10:30:01Z chunk 19 pops 129074 (+109) hints 56 (+0) stack 43 segs 3 0.3 s
+2026-12-20T10:30:01Z chunk 20 pops 129541 (+467) hints 62 (+6) stack 46 segs 3 0.5 s
+2026-12-20T10:30:02Z chunk 21 pops 130094 (+553) hints 65 (+3) stack 35 segs 2 0.5 s
+2026-12-20T10:30:03Z chunk 22 pops 130911 (+817) hints 66 (+1) stack 23 segs 2 1.1 s
+2026-12-20T10:30:04Z chunk 23 pops 134542 (+3631) hints 80 (+14) stack 52 segs 3 1.5 s
+2026-12-20T10:30:05Z chunk 24 pops 134931 (+389) hints 86 (+6) stack 36 segs 3 0.5 s
+2026-12-20T10:30:05Z chunk 25 pops 136113 (+1182) hints 95 (+9) stack 28 segs 2 0.7 s
+2026-12-20T10:30:08Z chunk 26 pops 143513 (+7400) hints 110 (+15) stack 15 segs 1 2.5 s
+2026-12-20T10:30:09Z chunk 27 pops 145881 (+2368) hints 110 (+0) stack 65 segs 3 1.3 s
+2026-12-20T10:30:10Z chunk 28 pops 146021 (+140) hints 110 (+0) stack 49 segs 2 1.3 s
+2026-12-20T10:30:11Z chunk 29 pops 146560 (+539) hints 110 (+0) stack 33 segs 2 0.5 s
+2026-12-20T10:30:12Z chunk 30 pops 147110 (+550) hints 112 (+2) stack 54 segs 3 0.7 s
+2026-12-20T10:30:12Z chunk 31 pops 147364 (+254) hints 117 (+5) stack 38 segs 3 0.5 s
+2026-12-20T10:30:12Z chunk 32 pops 148017 (+653) hints 119 (+2) stack 30 segs 2 0.5 s
+2026-12-20T10:30:13Z chunk 33 pops 149290 (+1273) hints 120 (+1) stack 17 segs 2 0.7 s
+2026-12-20T10:30:14Z chunk 34 pops 152735 (+3445) hints 122 (+2) stack 9 segs 1 1.1 s
+2026-12-20T10:30:15Z chunk 35 pops 156167 (+3432) hints 122 (+0) stack 0 segs 0 0.9 s
+2026-12-20T10:30:15Z RN7PART name=p0La3 j=3 of=6 proved=1 hyps=0 axioms=3 hpos=122 pops=156167 hash=15171040 |- cvall7 (\e. covered (garch ARCH) 0 (FST e)) <part 3 of the link>
+2026-12-20T10:30:15Z part end: pops 156167 hints 122; reference 156167 122: THE SAME
+2026-12-20T10:31:42Z checkpoint trun7_p0La3_35 ok (86 s)

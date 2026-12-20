@@ -1,0 +1,97 @@
+{
+ "q": 0,
+ "n0": 183335332,
+ "h0": 17630,
+ "stack": 489,
+ "floor": 0,
+ "held": 489,
+ "frames": [
+  131,
+  358
+ ],
+ "total_pops": 380424846,
+ "parts": [
+  {
+   "j": 1,
+   "from": 0,
+   "to": 131,
+   "n": 131,
+   "pops": 371633,
+   "hints": 67,
+   "start_pops": 183335332,
+   "start_hints": 17630,
+   "end_pops": 183706965,
+   "end_hints": 17697,
+   "heavy": false,
+   "sub": 0
+  },
+  {
+   "j": 2,
+   "from": 131,
+   "to": 172,
+   "n": 41,
+   "pops": 120001270,
+   "hints": 8763,
+   "start_pops": 183706965,
+   "start_hints": 17697,
+   "end_pops": 303708235,
+   "end_hints": 26460,
+   "heavy": false,
+   "sub": 0
+  },
+  {
+   "j": 3,
+   "from": 172,
+   "to": 369,
+   "n": 197,
+   "pops": 112755012,
+   "hints": 1127,
+   "start_pops": 303708235,
+   "start_hints": 26460,
+   "end_pops": 416463247,
+   "end_hints": 27587,
+   "heavy": false,
+   "sub": 0
+  },
+  {
+   "j": 4,
+   "from": 369,
+   "to": 374,
+   "n": 5,
+   "pops": 106590973,
+   "hints": 1929,
+   "start_pops": 416463247,
+   "start_hints": 27587,
+   "end_pops": 523054220,
+   "end_hints": 29516,
+   "heavy": false,
+   "sub": 0
+  },
+  {
+   "j": 5,
+   "from": 374,
+   "to": 489,
+   "n": 115,
+   "pops": 40705958,
+   "hints": 224,
+   "start_pops": 523054220,
+   "start_hints": 29516,
+   "end_pops": 563760178,
+   "end_hints": 29740,
+   "heavy": false,
+   "sub": 0
+  }
+ ],
+ "sizes": [
+  [
+   131
+  ],
+  [
+   41,
+   197,
+   5,
+   115
+  ]
+ ],
+ "make_link": "rn7_make_link [[131]; [41; 197; 5; 115]];;"
+}

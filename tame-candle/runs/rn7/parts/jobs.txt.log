@@ -1,0 +1,12 @@
+2026-12-20T11:05:33Z pool start: runs/rn7/parts/jobs.txt maxpar 9 start_avail 34
+2026-12-20T11:05:33Z started p3a2 in session TQ32 (available 92 GB); running 1
+2026-12-20T11:07:03Z started p3a3 in session TQ33 (available 95 GB); running 2
+2026-12-20T11:08:33Z started p3a4 in session TQ34 (available 84 GB); running 3
+2026-12-20T11:10:03Z started p3a5 in session TQ35 (available 76 GB); running 4
+2026-12-20T11:11:33Z started p3a1 in session TQ31 (available 65 GB); running 5
+2026-12-20T11:17:34Z finished p3a1 (session TQ31 stopped); running 4
+2026-12-20T11:35:44Z started p2a5 in session TQ25 (available 71 GB); running 5
+2026-12-20T11:37:14Z started p2a3 in session TQ23 (available 70 GB); running 6
+2026-12-20T11:38:44Z started p2a2 in session TQ22 (available 54 GB); running 7
+2026-12-20T11:40:14Z started p2a4 in session TQ24 (available 44 GB); running 8
+2026-12-20T11:46:05Z started p2a6 in session TQ26 (available 35 GB); running 9

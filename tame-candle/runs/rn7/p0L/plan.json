@@ -1,0 +1,110 @@
+{
+ "n0": 84841,
+ "h0": 0,
+ "stack": 59,
+ "held": 59,
+ "frames": [
+  16,
+  20,
+  11,
+  12
+ ],
+ "total_pops": 238104,
+ "parts": [
+  {
+   "j": 1,
+   "from": 0,
+   "to": 16,
+   "n": 16,
+   "pops": 1225,
+   "hints": 1,
+   "start_pops": 84841,
+   "start_hints": 0,
+   "end_pops": 86066,
+   "end_hints": 1,
+   "largest": 799
+  },
+  {
+   "j": 2,
+   "from": 16,
+   "to": 36,
+   "n": 20,
+   "pops": 21681,
+   "hints": 33,
+   "start_pops": 86066,
+   "start_hints": 1,
+   "end_pops": 107747,
+   "end_hints": 34,
+   "largest": 9263
+  },
+  {
+   "j": 3,
+   "from": 36,
+   "to": 47,
+   "n": 11,
+   "pops": 48420,
+   "hints": 88,
+   "start_pops": 107747,
+   "start_hints": 34,
+   "end_pops": 156167,
+   "end_hints": 122,
+   "largest": 45502
+  },
+  {
+   "j": 4,
+   "from": 47,
+   "to": 55,
+   "n": 8,
+   "pops": 23859,
+   "hints": 29,
+   "start_pops": 156167,
+   "start_hints": 122,
+   "end_pops": 180026,
+   "end_hints": 151,
+   "largest": 20433
+  },
+  {
+   "j": 5,
+   "from": 55,
+   "to": 56,
+   "n": 1,
+   "pops": 94419,
+   "hints": 300,
+   "start_pops": 180026,
+   "start_hints": 151,
+   "end_pops": 274445,
+   "end_hints": 451,
+   "largest": 94419
+  },
+  {
+   "j": 6,
+   "from": 56,
+   "to": 59,
+   "n": 3,
+   "pops": 48500,
+   "hints": 50,
+   "start_pops": 274445,
+   "start_hints": 451,
+   "end_pops": 322945,
+   "end_hints": 501,
+   "largest": 48498
+  }
+ ],
+ "sizes": [
+  [
+   16
+  ],
+  [
+   20
+  ],
+  [
+   11
+  ],
+  [
+   8,
+   1,
+   3
+  ]
+ ],
+ "make_link": "rn7_make_link [[16]; [20]; [11]; [8; 1; 3]];;"
+}
