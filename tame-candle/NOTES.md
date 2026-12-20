@@ -475,3 +475,23 @@ Checkpoints: ckpt/trun7_p3_<k>, ckpt/trun7_p2_<k> every 45 minutes (about 1.3-2 
 - Simulation of p = 3, whole run (ref/simh3.out), with the cost model of the section above: the chosen kind of
   setting (halving, limit 256, lim 2048) at 2^20 pops per chunk: 1,224 chunks, 3.4% overhead; the run uses 2^22.
 - At these rates: p = 3 about 32 h of stepping, p = 2 about 76 h, plus checkpoints (about 90 s every 45 minutes).
+
+## 2026-12-20 02:33 UTC  p = 1 IS PROVED (the quadrilateral case)
+
+    RN7RESULT hyps=0 axioms=3 hpos=29318 pops=135774924 |- covered (garch quad_archive) 1 (Seed 1)
+    RN7TAME   hyps=0 axioms=3 |- !g. g IN planeGraphsP 1 /\ tame g ==> (?y. MEM y quad_archive /\ iso_fgraph (fgraph g) y)
+
+- runs/rn7/p1 (session TC, 4 GB, plain machine c_run7, chunks of 2^18 pops): 518 chunks, last result 2026-12-20T02:29:41Z.
+  135,774,924 pops = the C reference's count for this machine; 29,318 of 29,318 hints consumed; quad_archive = the
+  1,253 archive graphs the hints point to (a defined constant).  The three axioms are the standard ones (infinity,
+  choice, eta), printed by the session (runs/rn7/p1_check.ml).
+- Time: 8.11 h from the last (re)start of the driver (2026-12-19T18:23:15Z) to the result; sum of the chunk times of all 524 rows of
+  progress.tsv 8.38 h (rows of chunks that were run again after a memory shed included); 32 checkpoints, 1640 s;
+  1 memory shed under the supervisor (18:13 UTC; two earlier attempts on 19 Dec were shed before their first
+  checkpoint, section "supervised run"), 2 chunks repeated for lack of hints.
+- proof/rn7_final.ml: CLASSIFYP |- covered (garch arch) p (Seed p) ==> !g. g IN planeGraphsP p /\ tame g ==> ?y. MEM y
+  arch /\ iso_fgraph (fgraph g) y  (CLASSIFY0 of layb6.ml for any p) and rn7_classify (): the second line above.
+- Checkpoint trun7_p1_final = the session after rn7_finish and rn7_classify.  RESTORE CHECKED: a spare session started
+  from it prints both theorems (runs/rn7/final_check.ml).  Session TC is stopped.
+- To do the same at the end of p = 3 and p = 2: send proof/rn7_final.ml and `rn7_classify ();;` to the session,
+  checkpoint it as trun7_p<k>_final, check the restore.

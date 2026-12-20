@@ -1,0 +1,259 @@
+prefix: new_pops=4096 old_pops=8288
+prefix6: step6_pops=4096 step4_pops=4572 old_pops=9002 hints_consumed_before=0
+prefix: new_pops=8192 old_pops=15378
+prefix6: step6_pops=8192 step4_pops=9153 old_pops=16955 hints_consumed_before=0
+prefix: new_pops=16384 old_pops=30192
+prefix6: step6_pops=16384 step4_pops=18198 old_pops=33274 hints_consumed_before=0
+prefix: new_pops=32768 old_pops=60121
+prefix6: step6_pops=32768 step4_pops=37156 old_pops=66921 hints_consumed_before=1
+prefix: new_pops=65536 old_pops=112369
+prefix6: step6_pops=65536 step4_pops=74928 old_pops=128014 hints_consumed_before=2
+prefix: new_pops=131072 old_pops=215036
+prefix6: step6_pops=131072 step4_pops=154865 old_pops=249463 hints_consumed_before=10
+prefix: new_pops=262144 old_pops=421849
+prefix6: step6_pops=262144 step4_pops=307905 old_pops=499388 hints_consumed_before=26
+prefix: new_pops=524288 old_pops=851411
+prefix6: step6_pops=524288 step4_pops=612782 old_pops=985806 hints_consumed_before=60
+prefix: new_pops=1048576 old_pops=1628861
+prefix6: step6_pops=1048576 step4_pops=1243888 old_pops=1905103 hints_consumed_before=113
+prefix: new_pops=2097152 old_pops=3165006
+prefix6: step6_pops=2097152 step4_pops=2505969 old_pops=3743727 hints_consumed_before=290
+prefix: new_pops=4194304 old_pops=6048907
+prefix6: step6_pops=4194304 step4_pops=5145419 old_pops=7309294 hints_consumed_before=517
+prefix: new_pops=8388608 old_pops=12253562
+prefix6: step6_pops=8388608 step4_pops=10632275 old_pops=16626792 hints_consumed_before=3575
+prefix: new_pops=16777216 old_pops=27978607
+prefix6: step6_pops=16777216 step4_pops=22598605 old_pops=37812448 hints_consumed_before=12380
+SIM prefix b=0 d=18 mlim=0 limit=1024 m=512 halve=0 pops=16777216 chunks=64 full=63 over=0 empty=1 sum_in=32199 sum_out=32891 max_out=1205 max_segs=2 splits=2 split_work=2237 pop_work=520
+SIM prefix b=0 d=20 mlim=0 limit=1024 m=512 halve=0 pops=16777216 chunks=16 full=16 over=0 empty=0 sum_in=8496 sum_out=9188 max_out=1205 max_segs=1 splits=1 split_work=1205 pop_work=0
+SIM prefix b=7 d=13 mlim=2048 limit=1024 m=512 halve=0 pops=16777216 chunks=16 full=16 over=0 empty=0 sum_in=8496 sum_out=9188 max_out=1205 max_segs=1 splits=1 split_work=1205 pop_work=0
+SIM prefix b=7 d=11 mlim=1024 limit=32 m=0 halve=1 pops=16777216 chunks=454 full=32 over=6 empty=416 sum_in=13539 sum_out=14318 max_out=1216 max_segs=14 splits=424 split_work=60090 pop_work=32670
+SIM prefix b=7 d=11 mlim=2048 limit=32 m=0 halve=1 pops=16777216 chunks=372 full=35 over=0 empty=337 sum_in=10987 sum_out=11779 max_out=1154 max_segs=13 splits=345 split_work=45829 pop_work=26172
+SIM prefix b=7 d=12 mlim=1024 limit=32 m=0 halve=1 pops=16777216 chunks=299 full=15 over=5 empty=279 sum_in=9139 sum_out=10356 max_out=1244 max_segs=11 splits=286 split_work=44970 pop_work=23896
+SIM prefix b=7 d=12 mlim=2048 limit=32 m=0 halve=1 pops=16777216 chunks=190 full=18 over=0 empty=172 sum_in=5704 sum_out=6896 max_out=1134 max_segs=10 splits=179 split_work=25448 pop_work=13359
+SIM prefix b=7 d=13 mlim=1024 limit=32 m=0 halve=1 pops=16777216 chunks=275 full=5 over=7 empty=263 sum_in=8540 sum_out=9320 max_out=1227 max_segs=11 splits=268 split_work=44551 pop_work=23162
+SIM prefix b=7 d=13 mlim=2048 limit=32 m=0 halve=1 pops=16777216 chunks=89 full=8 over=0 empty=81 sum_in=2701 sum_out=3484 max_out=1246 max_segs=8 splits=85 split_work=12701 pop_work=6445
+SIM prefix b=7 d=11 mlim=1024 limit=64 m=0 halve=1 pops=16777216 chunks=265 full=35 over=6 empty=224 sum_in=14700 sum_out=15476 max_out=1251 max_segs=11 splits=230 split_work=51479 pop_work=28878
+SIM prefix b=7 d=11 mlim=2048 limit=64 m=0 halve=1 pops=16777216 chunks=215 full=40 over=0 empty=175 sum_in=11794 sum_out=13001 max_out=1282 max_segs=10 splits=183 split_work=37141 pop_work=20957
+SIM prefix b=7 d=12 mlim=1024 limit=64 m=0 halve=1 pops=16777216 chunks=192 full=18 over=6 empty=168 sum_in=11156 sum_out=11941 max_out=1243 max_segs=8 splits=172 split_work=42324 pop_work=23170
+SIM prefix b=7 d=12 mlim=2048 limit=64 m=0 halve=1 pops=16777216 chunks=125 full=20 over=0 empty=105 sum_in=6954 sum_out=7728 max_out=1032 max_segs=7 splits=109 split_work=23145 pop_work=12706
+SIM prefix b=7 d=13 mlim=1024 limit=64 m=0 halve=1 pops=16777216 chunks=178 full=5 over=9 empty=164 sum_in=10803 sum_out=11597 max_out=1262 max_segs=9 splits=169 split_work=45945 pop_work=24062
+SIM prefix b=7 d=13 mlim=2048 limit=64 m=0 halve=1 pops=16777216 chunks=55 full=10 over=0 empty=45 sum_in=3108 sum_out=3885 max_out=1317 max_segs=7 splits=51 split_work=12583 pop_work=6781
+SIM prefix b=7 d=11 mlim=1024 limit=128 m=0 halve=1 pops=16777216 chunks=185 full=42 over=7 empty=136 sum_in=18498 sum_out=19292 max_out=1255 max_segs=8 splits=141 split_work=47299 pop_work=26792
+SIM prefix b=7 d=11 mlim=2048 limit=128 m=0 halve=1 pops=16777216 chunks=148 full=45 over=0 empty=103 sum_in=14620 sum_out=15748 max_out=1151 max_segs=7 splits=109 split_work=34726 pop_work=19901
+SIM prefix b=7 d=12 mlim=1024 limit=128 m=0 halve=1 pops=16777216 chunks=107 full=18 over=7 empty=82 sum_in=11455 sum_out=12167 max_out=1305 max_segs=7 splits=85 split_work=33517 pop_work=18404
+SIM prefix b=7 d=12 mlim=2048 limit=128 m=0 halve=1 pops=16777216 chunks=73 full=23 over=0 empty=50 sum_in=7484 sum_out=8244 max_out=1150 max_segs=7 splits=54 split_work=18501 pop_work=10252
+SIM prefix b=7 d=13 mlim=1024 limit=128 m=0 halve=1 pops=16777216 chunks=92 full=7 over=8 empty=77 sum_in=10273 sum_out=11043 max_out=1246 max_segs=6 splits=81 split_work=33199 pop_work=17964
+SIM prefix b=7 d=13 mlim=2048 limit=128 m=0 halve=1 pops=16777216 chunks=42 full=8 over=1 empty=33 sum_in=4557 sum_out=5341 max_out=2069 max_segs=5 splits=36 split_work=14948 pop_work=7699
+SIM prefix b=7 d=11 mlim=1024 limit=256 m=0 halve=1 pops=16777216 chunks=113 full=44 over=8 empty=61 sum_in=20178 sum_out=20896 max_out=1310 max_segs=6 splits=64 split_work=32858 pop_work=18059
+SIM prefix b=7 d=11 mlim=2048 limit=256 m=0 halve=1 pops=16777216 chunks=101 full=52 over=0 empty=49 sum_in=16466 sum_out=17187 max_out=1276 max_segs=5 splits=52 split_work=23744 pop_work=14190
+SIM prefix b=7 d=12 mlim=1024 limit=256 m=0 halve=1 pops=16777216 chunks=76 full=19 over=9 empty=48 sum_in=14445 sum_out=15159 max_out=1310 max_segs=6 splits=51 split_work=28996 pop_work=15481
+SIM prefix b=7 d=12 mlim=2048 limit=256 m=0 halve=1 pops=16777216 chunks=53 full=25 over=0 empty=28 sum_in=9003 sum_out=9736 max_out=1148 max_segs=5 splits=31 split_work=14754 pop_work=8004
+SIM prefix b=7 d=13 mlim=1024 limit=256 m=0 halve=1 pops=16777216 chunks=63 full=7 over=10 empty=46 sum_in=12649 sum_out=13362 max_out=1257 max_segs=5 splits=49 split_work=29999 pop_work=16485
+SIM prefix b=7 d=13 mlim=2048 limit=256 m=0 halve=1 pops=16777216 chunks=31 full=13 over=1 empty=17 sum_in=5793 sum_out=6508 max_out=2079 max_segs=4 splits=19 split_work=11112 pop_work=5660
+prefix: new_pops=33554432 old_pops=55510090
+prefix6: step6_pops=33554432 step4_pops=45701206 old_pops=75017493 hints_consumed_before=20550
+SIM prefix b=0 d=18 mlim=0 limit=1024 m=512 halve=0 pops=33554432 chunks=132 full=125 over=0 empty=7 sum_in=63289 sum_out=64077 max_out=1408 max_segs=2 splits=8 split_work=9634 pop_work=4749
+SIM prefix b=0 d=20 mlim=0 limit=1024 m=512 halve=0 pops=33554432 chunks=33 full=30 over=0 empty=3 sum_in=19424 sum_out=20248 max_out=1386 max_segs=1 splits=4 split_work=5285 pop_work=2412
+SIM prefix b=7 d=13 mlim=2048 limit=1024 m=512 halve=0 pops=33554432 chunks=40 full=29 over=2 empty=9 sum_in=19054 sum_out=19053 max_out=2077 max_segs=2 splits=9 split_work=12976 pop_work=8368
+SIM prefix b=7 d=11 mlim=1024 limit=32 m=0 halve=1 pops=33554432 chunks=1355 full=45 over=27 empty=1283 sum_in=41342 sum_out=42419 max_out=1609 max_segs=14 splits=1289 split_work=203229 pop_work=110647
+SIM prefix b=7 d=11 mlim=2048 limit=32 m=0 halve=1 pops=33554432 chunks=850 full=64 over=0 empty=786 sum_in=25421 sum_out=26481 max_out=1212 max_segs=14 splits=791 split_work=110963 pop_work=63566
+SIM prefix b=7 d=12 mlim=1024 limit=32 m=0 halve=1 pops=33554432 chunks=1116 full=16 over=26 empty=1074 sum_in=34495 sum_out=35558 max_out=1591 max_segs=12 splits=1079 split_work=179554 pop_work=97530
+SIM prefix b=7 d=12 mlim=2048 limit=32 m=0 halve=1 pops=33554432 chunks=413 full=34 over=0 empty=379 sum_in=12272 sum_out=13416 max_out=1134 max_segs=10 splits=384 split_work=52217 pop_work=28640
+SIM prefix b=7 d=13 mlim=1024 limit=32 m=0 halve=1 pops=33554432 chunks=1075 full=6 over=28 empty=1041 sum_in=33538 sum_out=34594 max_out=1590 max_segs=11 splits=1046 split_work=178085 pop_work=95284
+SIM prefix b=7 d=13 mlim=2048 limit=32 m=0 halve=1 pops=33554432 chunks=228 full=17 over=0 empty=211 sum_in=6845 sum_out=7271 max_out=1246 max_segs=8 splits=215 split_work=30437 pop_work=17322
+SIM prefix b=7 d=11 mlim=1024 limit=64 m=0 halve=1 pops=33554432 chunks=747 full=51 over=27 empty=669 sum_in=43398 sum_out=44425 max_out=1530 max_segs=11 splits=675 split_work=170416 pop_work=95116
+SIM prefix b=7 d=11 mlim=2048 limit=64 m=0 halve=1 pops=33554432 chunks=485 full=73 over=0 empty=412 sum_in=27075 sum_out=28148 max_out=1282 max_segs=10 splits=417 split_work=89594 pop_work=52360
+SIM prefix b=7 d=12 mlim=1024 limit=64 m=0 halve=1 pops=33554432 chunks=621 full=20 over=28 empty=573 sum_in=37151 sum_out=38176 max_out=1609 max_segs=10 splits=577 split_work=155090 pop_work=84656
+SIM prefix b=7 d=12 mlim=2048 limit=64 m=0 halve=1 pops=33554432 chunks=255 full=36 over=0 empty=219 sum_in=14330 sum_out=15477 max_out=1111 max_segs=7 splits=223 split_work=49142 pop_work=27674
+SIM prefix b=7 d=13 mlim=1024 limit=64 m=0 halve=1 pops=33554432 chunks=589 full=6 over=30 empty=553 sum_in=35830 sum_out=36860 max_out=1627 max_segs=10 splits=558 split_work=155005 pop_work=83574
+SIM prefix b=7 d=13 mlim=2048 limit=64 m=0 halve=1 pops=33554432 chunks=121 full=19 over=0 empty=102 sum_in=6757 sum_out=7158 max_out=1317 max_segs=7 splits=105 split_work=23727 pop_work=13789
+SIM prefix b=7 d=11 mlim=1024 limit=128 m=0 halve=1 pops=33554432 chunks=466 full=64 over=29 empty=373 sum_in=49991 sum_out=51053 max_out=1604 max_segs=8 splits=378 split_work=146997 pop_work=83342
+SIM prefix b=7 d=11 mlim=2048 limit=128 m=0 halve=1 pops=33554432 chunks=304 full=82 over=0 empty=222 sum_in=30770 sum_out=31731 max_out=1262 max_segs=7 splits=227 split_work=75176 pop_work=43878
+SIM prefix b=7 d=12 mlim=1024 limit=128 m=0 halve=1 pops=33554432 chunks=343 full=23 over=29 empty=291 sum_in=38594 sum_out=39557 max_out=1658 max_segs=7 splits=295 split_work=124559 pop_work=69387
+SIM prefix b=7 d=12 mlim=2048 limit=128 m=0 halve=1 pops=33554432 chunks=154 full=42 over=0 empty=112 sum_in=15730 sum_out=16820 max_out=1150 max_segs=7 splits=116 split_work=39079 pop_work=22500
+SIM prefix b=7 d=13 mlim=1024 limit=128 m=0 halve=1 pops=33554432 chunks=313 full=8 over=29 empty=276 sum_in=35873 sum_out=36933 max_out=1629 max_segs=7 splits=280 split_work=121930 pop_work=68261
+SIM prefix b=7 d=13 mlim=2048 limit=128 m=0 halve=1 pops=33554432 chunks=94 full=18 over=1 empty=75 sum_in=9854 sum_out=10893 max_out=2069 max_segs=6 splits=78 split_work=29948 pop_work=16556
+SIM prefix b=7 d=11 mlim=1024 limit=256 m=0 halve=1 pops=33554432 chunks=289 full=68 over=33 empty=188 sum_in=55089 sum_out=56219 max_out=1633 max_segs=6 splits=192 split_work=113080 pop_work=63693
+SIM prefix b=7 d=11 mlim=2048 limit=256 m=0 halve=1 pops=33554432 chunks=212 full=99 over=0 empty=113 sum_in=36243 sum_out=37370 max_out=1276 max_segs=5 splits=117 split_work=56881 pop_work=34377
+SIM prefix b=7 d=12 mlim=1024 limit=256 m=0 halve=1 pops=33554432 chunks=231 full=26 over=34 empty=171 sum_in=46530 sum_out=47461 max_out=1632 max_segs=6 splits=174 split_work=108565 pop_work=61681
+SIM prefix b=7 d=12 mlim=2048 limit=256 m=0 halve=1 pops=33554432 chunks=107 full=50 over=0 empty=57 sum_in=18464 sum_out=19423 max_out=1148 max_segs=5 splits=60 split_work=28998 pop_work=16774
+SIM prefix b=7 d=13 mlim=1024 limit=256 m=0 halve=1 pops=33554432 chunks=204 full=9 over=35 empty=160 sum_in=42516 sum_out=43482 max_out=1593 max_segs=6 splits=163 split_work=104213 pop_work=58574
+SIM prefix b=7 d=13 mlim=2048 limit=256 m=0 halve=1 pops=33554432 chunks=56 full=24 over=1 empty=31 sum_in=9953 sum_out=10284 max_out=2079 max_segs=4 splits=33 split_work=17031 pop_work=9787
+prefix: new_pops=67108864 old_pops=110110447
+prefix6: step6_pops=67108864 step4_pops=93078599 old_pops=150939492 hints_consumed_before=40729
+SIM prefix b=0 d=18 mlim=0 limit=1024 m=512 halve=0 pops=67108864 chunks=272 full=241 over=0 empty=31 sum_in=137430 sum_out=137429 max_out=1971 max_segs=2 splits=31 split_work=40095 pop_work=24223
+SIM prefix b=0 d=20 mlim=0 limit=1024 m=512 halve=0 pops=67108864 chunks=72 full=58 over=0 empty=14 sum_in=39200 sum_out=39729 max_out=1812 max_segs=2 splits=15 split_work=18842 pop_work=10632
+SIM prefix b=7 d=13 mlim=2048 limit=1024 m=512 halve=0 pops=67108864 chunks=84 full=56 over=6 empty=22 sum_in=41615 sum_out=42152 max_out=2250 max_segs=2 splits=23 split_work=34753 pop_work=22439
+SIM prefix b=7 d=11 mlim=1024 limit=32 m=0 halve=1 pops=67108864 chunks=2841 full=84 over=59 empty=2698 sum_in=86864 sum_out=87471 max_out=1609 max_segs=14 splits=2704 split_work=426921 pop_work=233305
+SIM prefix b=7 d=11 mlim=2048 limit=32 m=0 halve=1 pops=67108864 chunks=1694 full=125 over=0 empty=1569 sum_in=50423 sum_out=51046 max_out=1545 max_segs=14 splits=1577 split_work=219849 pop_work=127129
+SIM prefix b=7 d=12 mlim=1024 limit=32 m=0 halve=1 pops=67108864 chunks=2396 full=23 over=58 empty=2315 sum_in=74193 sum_out=74815 max_out=1591 max_segs=12 splits=2320 split_work=386515 pop_work=210852
+SIM prefix b=7 d=12 mlim=2048 limit=32 m=0 halve=1 pops=67108864 chunks=888 full=65 over=0 empty=823 sum_in=26520 sum_out=27119 max_out=1235 max_segs=10 splits=828 split_work=114923 pop_work=65427
+SIM prefix b=7 d=13 mlim=1024 limit=32 m=0 halve=1 pops=67108864 chunks=2301 full=9 over=60 empty=2232 sum_in=71659 sum_out=72281 max_out=1590 max_segs=13 splits=2239 split_work=378214 pop_work=204295
+SIM prefix b=7 d=13 mlim=2048 limit=32 m=0 halve=1 pops=67108864 chunks=496 full=33 over=0 empty=463 sum_in=14953 sum_out=15495 max_out=1307 max_segs=10 splits=468 split_work=67470 pop_work=38479
+SIM prefix b=7 d=11 mlim=1024 limit=64 m=0 halve=1 pops=67108864 chunks=1582 full=98 over=59 empty=1425 sum_in=92288 sum_out=92859 max_out=1553 max_segs=12 splits=1431 split_work=362283 pop_work=202447
+SIM prefix b=7 d=11 mlim=2048 limit=64 m=0 halve=1 pops=67108864 chunks=981 full=151 over=0 empty=830 sum_in=54551 sum_out=55164 max_out=1477 max_segs=10 splits=837 split_work=177096 pop_work=105602
+SIM prefix b=7 d=12 mlim=1024 limit=64 m=0 halve=1 pops=67108864 chunks=1305 full=33 over=60 empty=1212 sum_in=78319 sum_out=78929 max_out=1609 max_segs=10 splits=1217 split_work=327951 pop_work=180044
+SIM prefix b=7 d=12 mlim=2048 limit=64 m=0 halve=1 pops=67108864 chunks=529 full=69 over=0 empty=460 sum_in=29777 sum_out=30378 max_out=1263 max_segs=7 splits=464 split_work=102690 pop_work=59752
+SIM prefix b=7 d=13 mlim=1024 limit=64 m=0 halve=1 pops=67108864 chunks=1258 full=9 over=64 empty=1185 sum_in=76600 sum_out=77215 max_out=1627 max_segs=10 splits=1190 split_work=329034 pop_work=179170
+SIM prefix b=7 d=13 mlim=2048 limit=64 m=0 halve=1 pops=67108864 chunks=263 full=36 over=0 empty=227 sum_in=14719 sum_out=15219 max_out=1317 max_segs=8 splits=231 split_work=51515 pop_work=30214
+SIM prefix b=7 d=11 mlim=1024 limit=128 m=0 halve=1 pops=67108864 chunks=999 full=123 over=66 empty=810 sum_in=107648 sum_out=108188 max_out=1604 max_segs=9 splits=814 split_work=317573 pop_work=180392
+SIM prefix b=7 d=11 mlim=2048 limit=128 m=0 halve=1 pops=67108864 chunks=621 full=164 over=0 empty=457 sum_in=61988 sum_out=62588 max_out=1557 max_segs=8 splits=462 split_work=150049 pop_work=89608
+SIM prefix b=7 d=12 mlim=1024 limit=128 m=0 halve=1 pops=67108864 chunks=741 full=38 over=63 empty=640 sum_in=83156 sum_out=83726 max_out=1658 max_segs=7 splits=644 split_work=270295 pop_work=152732
+SIM prefix b=7 d=12 mlim=2048 limit=128 m=0 halve=1 pops=67108864 chunks=332 full=81 over=0 empty=251 sum_in=33892 sum_out=34486 max_out=1330 max_segs=7 splits=255 split_work=85873 pop_work=51614
+SIM prefix b=7 d=13 mlim=1024 limit=128 m=0 halve=1 pops=67108864 chunks=712 full=12 over=67 empty=633 sum_in=82023 sum_out=82607 max_out=1629 max_segs=7 splits=637 split_work=275164 pop_work=154195
+SIM prefix b=7 d=13 mlim=2048 limit=128 m=0 halve=1 pops=67108864 chunks=178 full=37 over=1 empty=140 sum_in=18194 sum_out=18724 max_out=2069 max_segs=6 splits=144 split_work=50949 pop_work=29426
+SIM prefix b=7 d=11 mlim=1024 limit=256 m=0 halve=1 pops=67108864 chunks=616 full=136 over=72 empty=408 sum_in=117902 sum_out=118509 max_out=1633 max_segs=6 splits=411 split_work=242745 pop_work=138585
+SIM prefix b=7 d=11 mlim=2048 limit=256 m=0 halve=1 pops=67108864 chunks=426 full=194 over=0 empty=232 sum_in=73433 sum_out=73866 max_out=1499 max_segs=5 splits=234 split_work=112435 pop_work=70273
+SIM prefix b=7 d=12 mlim=1024 limit=256 m=0 halve=1 pops=67108864 chunks=481 full=46 over=72 empty=363 sum_in=96569 sum_out=97175 max_out=1632 max_segs=6 splits=366 split_work=226965 pop_work=130230
+SIM prefix b=7 d=12 mlim=2048 limit=256 m=0 halve=1 pops=67108864 chunks=221 full=94 over=0 empty=127 sum_in=38944 sum_out=39357 max_out=1562 max_segs=5 splits=129 split_work=62430 pop_work=38080
+SIM prefix b=7 d=13 mlim=1024 limit=256 m=0 halve=1 pops=67108864 chunks=448 full=14 over=76 empty=358 sum_in=92655 sum_out=93156 max_out=1593 max_segs=6 splits=361 split_work=228438 pop_work=130272
+SIM prefix b=7 d=13 mlim=2048 limit=256 m=0 halve=1 pops=67108864 chunks=114 full=48 over=1 empty=65 sum_in=20940 sum_out=21436 max_out=2079 max_segs=5 splits=68 split_work=35142 pop_work=20565
+prefix: new_pops=134217728 old_pops=212638342
+prefix6: step6_pops=134217728 step4_pops=187165954 old_pops=291889538 hints_consumed_before=69610
+SIM prefix b=0 d=18 mlim=0 limit=1024 m=512 halve=0 pops=134217728 chunks=549 full=482 over=0 empty=67 sum_in=297933 sum_out=297932 max_out=2215 max_segs=2 splits=67 split_work=89321 pop_work=55017
+SIM prefix b=0 d=20 mlim=0 limit=1024 m=512 halve=0 pops=134217728 chunks=146 full=118 over=0 empty=28 sum_in=84863 sum_out=84862 max_out=1812 max_segs=2 splits=28 split_work=35053 pop_work=20717
+SIM prefix b=7 d=13 mlim=2048 limit=1024 m=512 halve=0 pops=134217728 chunks=176 full=108 over=14 empty=54 sum_in=93382 sum_out=93381 max_out=2296 max_segs=2 splits=54 split_work=84126 pop_work=56478
+SIM prefix b=7 d=11 mlim=1024 limit=32 m=0 halve=1 pops=134217728 chunks=5844 full=166 over=120 empty=5558 sum_in=178673 sum_out=179077 max_out=2006 max_segs=16 splits=5564 split_work=883519 pop_work=484330
+SIM prefix b=7 d=11 mlim=2048 limit=32 m=0 halve=1 pops=134217728 chunks=3290 full=251 over=1 empty=3038 sum_in=97487 sum_out=97892 max_out=2053 max_segs=14 splits=3044 split_work=419417 pop_work=242003
+SIM prefix b=7 d=12 mlim=1024 limit=32 m=0 halve=1 pops=134217728 chunks=5109 full=51 over=124 empty=4934 sum_in=158101 sum_out=158488 max_out=2016 max_segs=13 splits=4937 split_work=822218 pop_work=447846
+SIM prefix b=7 d=12 mlim=2048 limit=32 m=0 halve=1 pops=134217728 chunks=1719 full=124 over=1 empty=1594 sum_in=51261 sum_out=51652 max_out=2063 max_segs=10 splits=1598 split_work=222296 pop_work=126352
+SIM prefix b=7 d=13 mlim=1024 limit=32 m=0 halve=1 pops=134217728 chunks=4860 full=16 over=125 empty=4719 sum_in=151364 sum_out=151758 max_out=2007 max_segs=14 splits=4723 split_work=800901 pop_work=434330
+SIM prefix b=7 d=13 mlim=2048 limit=32 m=0 halve=1 pops=134217728 chunks=1070 full=68 over=1 empty=1001 sum_in=32171 sum_out=32568 max_out=2076 max_segs=10 splits=1005 split_work=147530 pop_work=83500
+SIM prefix b=7 d=11 mlim=1024 limit=64 m=0 halve=1 pops=134217728 chunks=3270 full=191 over=125 empty=2954 sum_in=191248 sum_out=191655 max_out=1995 max_segs=12 splits=2959 split_work=756483 pop_work=422123
+SIM prefix b=7 d=11 mlim=2048 limit=64 m=0 halve=1 pops=134217728 chunks=1934 full=300 over=1 empty=1633 sum_in=106650 sum_out=107026 max_out=2078 max_segs=11 splits=1637 split_work=347209 pop_work=207824
+SIM prefix b=7 d=12 mlim=1024 limit=64 m=0 halve=1 pops=134217728 chunks=2757 full=62 over=128 empty=2567 sum_in=165458 sum_out=165846 max_out=2004 max_segs=10 splits=2570 split_work=696675 pop_work=383838
+SIM prefix b=7 d=12 mlim=2048 limit=64 m=0 halve=1 pops=134217728 chunks=1036 full=141 over=1 empty=894 sum_in=57828 sum_out=58212 max_out=2052 max_segs=8 splits=897 split_work=195053 pop_work=114636
+SIM prefix b=7 d=13 mlim=1024 limit=64 m=0 halve=1 pops=134217728 chunks=2660 full=17 over=134 empty=2509 sum_in=161187 sum_out=161540 max_out=2018 max_segs=11 splits=2513 split_work=695178 pop_work=381288
+SIM prefix b=7 d=13 mlim=2048 limit=64 m=0 halve=1 pops=134217728 chunks=619 full=75 over=1 empty=543 sum_in=34783 sum_out=35139 max_out=2085 max_segs=8 splits=547 split_work=126426 pop_work=73717
+SIM prefix b=7 d=11 mlim=1024 limit=128 m=0 halve=1 pops=134217728 chunks=2015 full=235 over=137 empty=1643 sum_in=217997 sum_out=218355 max_out=2004 max_segs=9 splits=1646 split_work=652759 pop_work=372400
+SIM prefix b=7 d=11 mlim=2048 limit=128 m=0 halve=1 pops=134217728 chunks=1210 full=324 over=1 empty=885 sum_in=119718 sum_out=120094 max_out=2100 max_segs=8 splits=888 split_work=287064 pop_work=172191
+SIM prefix b=7 d=12 mlim=1024 limit=128 m=0 halve=1 pops=134217728 chunks=1569 full=72 over=135 empty=1362 sum_in=177514 sum_out=177867 max_out=2052 max_segs=7 splits=1364 split_work=578252 pop_work=325418
+SIM prefix b=7 d=12 mlim=2048 limit=128 m=0 halve=1 pops=134217728 chunks=661 full=163 over=2 empty=496 sum_in=67087 sum_out=67442 max_out=2086 max_segs=7 splits=498 split_work=169602 pop_work=101790
+SIM prefix b=7 d=13 mlim=1024 limit=128 m=0 halve=1 pops=134217728 chunks=1523 full=25 over=144 empty=1354 sum_in=175542 sum_out=175930 max_out=1787 max_segs=8 splits=1357 split_work=588513 pop_work=329756
+SIM prefix b=7 d=13 mlim=2048 limit=128 m=0 halve=1 pops=134217728 chunks=377 full=82 over=2 empty=293 sum_in=38030 sum_out=38421 max_out=2069 max_segs=6 splits=296 split_work=103708 pop_work=61012
+SIM prefix b=7 d=11 mlim=1024 limit=256 m=0 halve=1 pops=134217728 chunks=1306 full=258 over=161 empty=887 sum_in=252167 sum_out=252461 max_out=2006 max_segs=6 splits=889 split_work=537314 pop_work=310075
+SIM prefix b=7 d=11 mlim=2048 limit=256 m=0 halve=1 pops=134217728 chunks=848 full=395 over=1 empty=452 sum_in=144975 sum_out=145287 max_out=2091 max_segs=5 splits=454 split_work=216714 pop_work=134097
+SIM prefix b=7 d=12 mlim=1024 limit=256 m=0 halve=1 pops=134217728 chunks=1050 full=88 over=159 empty=803 sum_in=212759 sum_out=213003 max_out=2051 max_segs=6 splits=804 split_work=502135 pop_work=287746
+SIM prefix b=7 d=12 mlim=2048 limit=256 m=0 halve=1 pops=134217728 chunks=451 full=184 over=2 empty=265 sum_in=80275 sum_out=80519 max_out=2057 max_segs=5 splits=266 split_work=131854 pop_work=80537
+SIM prefix b=7 d=13 mlim=1024 limit=256 m=0 halve=1 pops=134217728 chunks=947 full=28 over=160 empty=759 sum_in=196486 sum_out=196802 max_out=2122 max_segs=6 splits=761 split_work=484622 pop_work=276305
+SIM prefix b=7 d=13 mlim=2048 limit=256 m=0 halve=1 pops=134217728 chunks=247 full=95 over=3 empty=149 sum_in=46000 sum_out=46355 max_out=2111 max_segs=5 splits=151 split_work=81729 pop_work=47581
+prefix: new_pops=268435456 old_pops=410918998
+prefix6: step6_pops=268435456 step4_pops=373060180 old_pops=570200806 hints_consumed_before=124741
+SIM prefix b=0 d=18 mlim=0 limit=1024 m=512 halve=0 pops=268435456 chunks=1101 full=964 over=0 empty=137 sum_in=615687 sum_out=615686 max_out=2215 max_segs=2 splits=137 split_work=181192 pop_work=111048
+SIM prefix b=0 d=20 mlim=0 limit=1024 m=512 halve=0 pops=268435456 chunks=288 full=238 over=0 empty=50 sum_in=169357 sum_out=169356 max_out=1879 max_segs=2 splits=50 split_work=64169 pop_work=38569
+SIM prefix b=7 d=13 mlim=2048 limit=1024 m=512 halve=0 pops=268435456 chunks=349 full=220 over=27 empty=102 sum_in=191511 sum_out=191510 max_out=2383 max_segs=2 splits=102 split_work=159813 pop_work=107589
+SIM prefix b=7 d=11 mlim=1024 limit=32 m=0 halve=1 pops=268435456 chunks=12622 full=290 over=275 empty=12057 sum_in=386852 sum_out=387061 max_out=2196 max_segs=16 splits=12059 split_work=1941889 pop_work=1061951
+SIM prefix b=7 d=11 mlim=2048 limit=32 m=0 halve=1 pops=268435456 chunks=6305 full=510 over=4 empty=5791 sum_in=185780 sum_out=185989 max_out=2196 max_segs=14 splits=5793 split_work=787124 pop_work=454354
+SIM prefix b=7 d=12 mlim=1024 limit=32 m=0 halve=1 pops=268435456 chunks=11460 full=91 over=283 empty=11086 sum_in=355329 sum_out=355554 max_out=2197 max_segs=15 splits=11089 split_work=1856521 pop_work=1008439
+SIM prefix b=7 d=12 mlim=2048 limit=32 m=0 halve=1 pops=268435456 chunks=3468 full=243 over=4 empty=3221 sum_in=103585 sum_out=103810 max_out=2197 max_segs=12 splits=3224 split_work=449568 pop_work=254958
+SIM prefix b=7 d=13 mlim=1024 limit=32 m=0 halve=1 pops=268435456 chunks=11041 full=28 over=285 empty=10728 sum_in=343563 sum_out=343772 max_out=2197 max_segs=14 splits=10731 split_work=1822948 pop_work=988034
+SIM prefix b=7 d=13 mlim=2048 limit=32 m=0 halve=1 pops=268435456 chunks=2224 full=137 over=4 empty=2083 sum_in=66920 sum_out=67136 max_out=2197 max_segs=11 splits=2086 split_work=311338 pop_work=176145
+SIM prefix b=7 d=11 mlim=1024 limit=64 m=0 halve=1 pops=268435456 chunks=7075 full=342 over=289 empty=6444 sum_in=415605 sum_out=415816 max_out=2228 max_segs=12 splits=6446 split_work=1679628 pop_work=935448
+SIM prefix b=7 d=11 mlim=2048 limit=64 m=0 halve=1 pops=268435456 chunks=3774 full=592 over=4 empty=3178 sum_in=206890 sum_out=207101 max_out=2228 max_segs=11 splits=3180 split_work=671021 pop_work=400761
+SIM prefix b=7 d=12 mlim=1024 limit=64 m=0 halve=1 pops=268435456 chunks=6242 full=110 over=295 empty=5837 sum_in=375055 sum_out=375280 max_out=2189 max_segs=10 splits=5839 split_work=1593488 pop_work=879598
+SIM prefix b=7 d=12 mlim=2048 limit=64 m=0 halve=1 pops=268435456 chunks=2094 full=275 over=4 empty=1815 sum_in=117152 sum_out=117377 max_out=2174 max_segs=9 splits=1817 split_work=398365 pop_work=233307
+SIM prefix b=7 d=13 mlim=1024 limit=64 m=0 halve=1 pops=268435456 chunks=5956 full=32 over=301 empty=5623 sum_in=360665 sum_out=360874 max_out=2018 max_segs=11 splits=5625 split_work=1557439 pop_work=855821
+SIM prefix b=7 d=13 mlim=2048 limit=64 m=0 halve=1 pops=268435456 chunks=1238 full=148 over=4 empty=1086 sum_in=69800 sum_out=70016 max_out=2187 max_segs=8 splits=1088 split_work=254603 pop_work=147506
+SIM prefix b=7 d=11 mlim=1024 limit=128 m=0 halve=1 pops=268435456 chunks=4209 full=429 over=306 empty=3474 sum_in=459621 sum_out=459840 max_out=2203 max_segs=9 splits=3476 split_work=1406441 pop_work=799501
+SIM prefix b=7 d=11 mlim=2048 limit=128 m=0 halve=1 pops=268435456 chunks=2437 full=660 over=4 empty=1773 sum_in=239487 sum_out=239702 max_out=2203 max_segs=8 splits=1775 split_work=571961 pop_work=345377
+SIM prefix b=7 d=12 mlim=1024 limit=128 m=0 halve=1 pops=268435456 chunks=3491 full=128 over=308 empty=3055 sum_in=397444 sum_out=397669 max_out=2172 max_segs=8 splits=3057 split_work=1311089 pop_work=738639
+SIM prefix b=7 d=12 mlim=2048 limit=128 m=0 halve=1 pops=268435456 chunks=1326 full=319 over=5 empty=1002 sum_in=134818 sum_out=135043 max_out=2179 max_segs=7 splits=1004 split_work=342693 pop_work=204675
+SIM prefix b=7 d=13 mlim=1024 limit=128 m=0 halve=1 pops=268435456 chunks=3360 full=41 over=320 empty=2999 sum_in=388183 sum_out=388392 max_out=2198 max_segs=8 splits=3001 split_work=1310483 pop_work=735041
+SIM prefix b=7 d=13 mlim=2048 limit=128 m=0 halve=1 pops=268435456 chunks=760 full=164 over=5 empty=591 sum_in=77309 sum_out=77525 max_out=2193 max_segs=6 splits=593 split_work=211013 pop_work=124716
+SIM prefix b=7 d=11 mlim=1024 limit=256 m=0 halve=1 pops=268435456 chunks=2759 full=494 over=353 empty=1912 sum_in=538187 sum_out=538336 max_out=2219 max_segs=6 splits=1913 split_work=1170061 pop_work=675191
+SIM prefix b=7 d=11 mlim=2048 limit=256 m=0 halve=1 pops=268435456 chunks=1706 full=783 over=4 empty=919 sum_in=294310 sum_out=294666 max_out=2229 max_segs=5 splits=921 split_work=452268 pop_work=278087
+SIM prefix b=7 d=12 mlim=1024 limit=256 m=0 halve=1 pops=268435456 chunks=2251 full=158 over=351 empty=1742 sum_in=459730 sum_out=459890 max_out=2185 max_segs=6 splits=1743 split_work=1100010 pop_work=631113
+SIM prefix b=7 d=12 mlim=2048 limit=256 m=0 halve=1 pops=268435456 chunks=940 full=371 over=5 empty=564 sum_in=166151 sum_out=166312 max_out=2175 max_segs=5 splits=565 split_work=281539 pop_work=172577
+SIM prefix b=7 d=13 mlim=1024 limit=256 m=0 halve=1 pops=268435456 chunks=2091 full=43 over=358 empty=1690 sum_in=437342 sum_out=437485 max_out=2190 max_segs=6 splits=1691 split_work=1088511 pop_work=624239
+SIM prefix b=7 d=13 mlim=2048 limit=256 m=0 halve=1 pops=268435456 chunks=508 full=186 over=6 empty=316 sum_in=93854 sum_out=94006 max_out=2198 max_segs=5 splits=317 split_work=172872 pop_work=103215
+prefix: new_pops=536870912 old_pops=810986155
+prefix6: step6_pops=536870912 step4_pops=743377793 old_pops=1102138956 hints_consumed_before=208080
+SIM prefix b=0 d=18 mlim=0 limit=1024 m=512 halve=0 pops=536870912 chunks=2184 full=1943 over=0 empty=241 sum_in=1189991 sum_out=1189990 max_out=2439 max_segs=2 splits=241 split_work=319588 pop_work=196196
+SIM prefix b=0 d=20 mlim=0 limit=1024 m=512 halve=0 pops=536870912 chunks=566 full=485 over=0 empty=81 sum_in=329615 sum_out=329614 max_out=1998 max_segs=2 splits=81 split_work=104895 pop_work=63423
+SIM prefix b=7 d=13 mlim=2048 limit=1024 m=512 halve=0 pops=536870912 chunks=687 full=446 over=50 empty=191 sum_in=373181 sum_out=373180 max_out=2471 max_segs=2 splits=191 split_work=300890 pop_work=203098
+SIM prefix b=7 d=11 mlim=1024 limit=32 m=0 halve=1 pops=536870912 chunks=25026 full=604 over=543 empty=23879 sum_in=766590 sum_out=766904 max_out=2358 max_segs=16 splits=23884 split_work=3847016 pop_work=2103901
+SIM prefix b=7 d=11 mlim=2048 limit=32 m=0 halve=1 pops=536870912 chunks=11937 full=1051 over=9 empty=10877 sum_in=349734 sum_out=350036 max_out=2350 max_segs=14 splits=10882 split_work=1447715 pop_work=834500
+SIM prefix b=7 d=12 mlim=1024 limit=32 m=0 halve=1 pops=536870912 chunks=22679 full=203 over=558 empty=21918 sum_in=702867 sum_out=703176 max_out=2344 max_segs=15 splits=21922 split_work=3663801 pop_work=1988611
+SIM prefix b=7 d=12 mlim=2048 limit=32 m=0 halve=1 pops=536870912 chunks=6565 full=493 over=8 empty=6064 sum_in=194935 sum_out=195234 max_out=2347 max_segs=12 splits=6068 split_work=836329 pop_work=476701
+SIM prefix b=7 d=13 mlim=1024 limit=32 m=0 halve=1 pops=536870912 chunks=21737 full=60 over=561 empty=21116 sum_in=676670 sum_out=676979 max_out=2365 max_segs=14 splits=21120 split_work=3588803 pop_work=1944349
+SIM prefix b=7 d=13 mlim=2048 limit=32 m=0 halve=1 pops=536870912 chunks=4363 full=268 over=8 empty=4087 sum_in=131497 sum_out=131807 max_out=2365 max_segs=11 splits=4091 split_work=605359 pop_work=343048
+SIM prefix b=7 d=11 mlim=1024 limit=64 m=0 halve=1 pops=536870912 chunks=13968 full=709 over=570 empty=12689 sum_in=820238 sum_out=820555 max_out=2355 max_segs=12 splits=12693 split_work=3307895 pop_work=1838713
+SIM prefix b=7 d=11 mlim=2048 limit=64 m=0 halve=1 pops=536870912 chunks=7222 full=1201 over=10 empty=6011 sum_in=391222 sum_out=391495 max_out=2336 max_segs=11 splits=6015 split_work=1243618 pop_work=737168
+SIM prefix b=7 d=12 mlim=1024 limit=64 m=0 halve=1 pops=536870912 chunks=12343 full=241 over=582 empty=11520 sum_in=739760 sum_out=740069 max_out=2364 max_segs=10 splits=11523 split_work=3133555 pop_work=1728317
+SIM prefix b=7 d=12 mlim=2048 limit=64 m=0 halve=1 pops=536870912 chunks=4020 full=557 over=10 empty=3453 sum_in=223778 sum_out=224077 max_out=2364 max_segs=9 splits=3456 split_work=754319 pop_work=442499
+SIM prefix b=7 d=13 mlim=1024 limit=64 m=0 halve=1 pops=536870912 chunks=11785 full=65 over=595 empty=11125 sum_in=714191 sum_out=714500 max_out=2363 max_segs=11 splits=11128 split_work=3083349 pop_work=1692031
+SIM prefix b=7 d=13 mlim=2048 limit=64 m=0 halve=1 pops=536870912 chunks=2454 full=284 over=10 empty=2160 sum_in=138755 sum_out=139013 max_out=2370 max_segs=9 splits=2163 split_work=509670 pop_work=296291
+SIM prefix b=7 d=11 mlim=1024 limit=128 m=0 halve=1 pops=536870912 chunks=8224 full=861 over=596 empty=6767 sum_in=896773 sum_out=897032 max_out=2379 max_segs=9 splits=6770 split_work=2738513 pop_work=1555021
+SIM prefix b=7 d=11 mlim=2048 limit=128 m=0 halve=1 pops=536870912 chunks=4728 full=1336 over=11 empty=3381 sum_in=459361 sum_out=459648 max_out=2394 max_segs=8 splits=3384 split_work=1067513 pop_work=642393
+SIM prefix b=7 d=12 mlim=1024 limit=128 m=0 halve=1 pops=536870912 chunks=6944 full=282 over=612 empty=6050 sum_in=790798 sum_out=791054 max_out=2362 max_segs=8 splits=6053 split_work=2592450 pop_work=1455617
+SIM prefix b=7 d=12 mlim=2048 limit=128 m=0 halve=1 pops=536870912 chunks=2613 full=642 over=11 empty=1960 sum_in=262928 sum_out=263201 max_out=2369 max_segs=7 splits=1963 split_work=663663 pop_work=398045
+SIM prefix b=7 d=13 mlim=1024 limit=128 m=0 halve=1 pops=536870912 chunks=6518 full=79 over=620 empty=5819 sum_in=752431 sum_out=752748 max_out=2377 max_segs=8 splits=5822 split_work=2538160 pop_work=1419634
+SIM prefix b=7 d=13 mlim=2048 limit=128 m=0 halve=1 pops=536870912 chunks=1494 full=322 over=10 empty=1162 sum_in=153242 sum_out=153446 max_out=2370 max_segs=7 splits=1164 split_work=412432 pop_work=243075
+SIM prefix b=7 d=11 mlim=1024 limit=256 m=0 halve=1 pops=536870912 chunks=5373 full=1022 over=686 empty=3665 sum_in=1051186 sum_out=1051444 max_out=2355 max_segs=6 splits=3666 split_work=2249903 pop_work=1296300
+SIM prefix b=7 d=11 mlim=2048 limit=256 m=0 halve=1 pops=536870912 chunks=3356 full=1569 over=10 empty=1777 sum_in=578019 sum_out=578304 max_out=2353 max_segs=5 splits=1779 split_work=866856 pop_work=531210
+SIM prefix b=7 d=12 mlim=1024 limit=256 m=0 halve=1 pops=536870912 chunks=4421 full=340 over=688 empty=3393 sum_in=903837 sum_out=904095 max_out=2461 max_segs=6 splits=3394 split_work=2146754 pop_work=1230911
+SIM prefix b=7 d=12 mlim=2048 limit=256 m=0 halve=1 pops=536870912 chunks=1834 full=747 over=12 empty=1075 sum_in=324554 sum_out=324763 max_out=2343 max_segs=5 splits=1076 split_work=546454 pop_work=332228
+SIM prefix b=7 d=13 mlim=1024 limit=256 m=0 halve=1 pops=536870912 chunks=4032 full=98 over=688 empty=3246 sum_in=843855 sum_out=844142 max_out=2463 max_segs=6 splits=3247 split_work=2092999 pop_work=1198503
+SIM prefix b=7 d=13 mlim=2048 limit=256 m=0 halve=1 pops=536870912 chunks=1013 full=369 over=14 empty=630 sum_in=186337 sum_out=186637 max_out=2467 max_segs=5 splits=632 split_work=347586 pop_work=206101
+prefix: new_pops=1073741824 old_pops=1572473514
+prefix6: step6_pops=1073741824 step4_pops=1459300561 old_pops=2116283238 hints_consumed_before=280139
+SIM prefix b=0 d=18 mlim=0 limit=1024 m=512 halve=0 pops=1073741824 chunks=4315 full=3928 over=0 empty=387 sum_in=2216112 sum_out=2216111 max_out=2481 max_segs=2 splits=387 split_work=511841 pop_work=313697
+SIM prefix b=0 d=20 mlim=0 limit=1024 m=512 halve=0 pops=1073741824 chunks=1119 full=976 over=0 empty=143 sum_in=618245 sum_out=618244 max_out=2171 max_segs=2 splits=143 split_work=187154 pop_work=113938
+SIM prefix b=7 d=13 mlim=2048 limit=1024 m=512 halve=0 pops=1073741824 chunks=1340 full=906 over=94 empty=340 sum_in=696175 sum_out=696174 max_out=2616 max_segs=2 splits=340 split_work=548549 pop_work=374469
+SIM prefix b=7 d=11 mlim=1024 limit=32 m=0 halve=1 pops=1073741824 chunks=43828 full=1345 over=908 empty=41575 sum_in=1335158 sum_out=1335413 max_out=2573 max_segs=16 splits=41580 split_work=6605637 pop_work=3625237
+SIM prefix b=7 d=11 mlim=2048 limit=32 m=0 halve=1 pops=1073741824 chunks=22567 full=2125 over=21 empty=20421 sum_in=657087 sum_out=657398 max_out=2573 max_segs=14 splits=20426 split_work=2673375 pop_work=1542983
+SIM prefix b=7 d=12 mlim=1024 limit=32 m=0 halve=1 pops=1073741824 chunks=38605 full=494 over=921 empty=37190 sum_in=1192604 sum_out=1192913 max_out=2566 max_segs=15 splits=37195 split_work=6178970 pop_work=3367156
+SIM prefix b=7 d=12 mlim=2048 limit=32 m=0 halve=1 pops=1073741824 chunks=12975 full=1022 over=20 empty=11933 sum_in=383280 sum_out=383587 max_out=2566 max_segs=12 splits=11938 split_work=1644474 pop_work=941222
+SIM prefix b=7 d=13 mlim=1024 limit=32 m=0 halve=1 pops=1073741824 chunks=36766 full=156 over=933 empty=35677 sum_in=1143459 sum_out=1143702 max_out=2568 max_segs=14 splits=35681 split_work=6059124 pop_work=3290912
+SIM prefix b=7 d=13 mlim=2048 limit=32 m=0 halve=1 pops=1073741824 chunks=7990 full=528 over=20 empty=7442 sum_in=239344 sum_out=239587 max_out=2568 max_segs=11 splits=7446 split_work=1084962 pop_work=615006
+SIM prefix b=7 d=11 mlim=1024 limit=64 m=0 halve=1 pops=1073741824 chunks=24860 full=1579 over=960 empty=22321 sum_in=1444314 sum_out=1444603 max_out=2568 max_segs=12 splits=22325 split_work=5719353 pop_work=3190551
+SIM prefix b=7 d=11 mlim=2048 limit=64 m=0 halve=1 pops=1073741824 chunks=13572 full=2393 over=22 empty=11157 sum_in=727934 sum_out=728227 max_out=2568 max_segs=11 splits=11161 split_work=2267931 pop_work=1345557
+SIM prefix b=7 d=12 mlim=1024 limit=64 m=0 halve=1 pops=1073741824 chunks=21446 full=579 over=980 empty=19887 sum_in=1279520 sum_out=1279827 max_out=2567 max_segs=11 splits=19890 split_work=5372881 pop_work=2971389
+SIM prefix b=7 d=12 mlim=2048 limit=64 m=0 halve=1 pops=1073741824 chunks=7774 full=1135 over=24 empty=6615 sum_in=430086 sum_out=430330 max_out=2565 max_segs=9 splits=6617 split_work=1445161 pop_work=843412
+SIM prefix b=7 d=13 mlim=1024 limit=64 m=0 halve=1 pops=1073741824 chunks=20084 full=168 over=998 empty=18918 sum_in=1215105 sum_out=1215374 max_out=2363 max_segs=11 splits=18920 split_work=5235015 pop_work=2876089
+SIM prefix b=7 d=13 mlim=2048 limit=64 m=0 halve=1 pops=1073741824 chunks=4645 full=570 over=22 empty=4053 sum_in=261407 sum_out=261621 max_out=2572 max_segs=9 splits=4055 split_work=945453 pop_work=548566
+SIM prefix b=7 d=11 mlim=1024 limit=128 m=0 halve=1 pops=1073741824 chunks=14755 full=1901 over=1001 empty=11853 sum_in=1583962 sum_out=1584193 max_out=2616 max_segs=9 splits=11855 split_work=4710784 pop_work=2681048
+SIM prefix b=7 d=11 mlim=2048 limit=128 m=0 halve=1 pops=1073741824 chunks=8967 full=2717 over=25 empty=6225 sum_in=859458 sum_out=859694 max_out=2549 max_segs=8 splits=6227 split_work=1934243 pop_work=1164982
+SIM prefix b=7 d=12 mlim=1024 limit=128 m=0 halve=1 pops=1073741824 chunks=12149 full=695 over=1026 empty=10428 sum_in=1367587 sum_out=1367853 max_out=2560 max_segs=8 splits=10430 split_work=4421121 pop_work=2489398
+SIM prefix b=7 d=12 mlim=2048 limit=128 m=0 halve=1 pops=1073741824 chunks=5019 full=1319 over=26 empty=3674 sum_in=500918 sum_out=501136 max_out=2616 max_segs=7 splits=3676 split_work=1236088 pop_work=737117
+SIM prefix b=7 d=13 mlim=1024 limit=128 m=0 halve=1 pops=1073741824 chunks=11153 full=208 over=1038 empty=9907 sum_in=1281680 sum_out=1281924 max_out=2377 max_segs=9 splits=9909 split_work=4305665 pop_work=2413388
+SIM prefix b=7 d=13 mlim=2048 limit=128 m=0 halve=1 pops=1073741824 chunks=2888 full=648 over=25 empty=2215 sum_in=295347 sum_out=295495 max_out=2625 max_segs=7 splits=2216 split_work=788576 pop_work=461771
+SIM prefix b=7 d=11 mlim=1024 limit=256 m=0 halve=1 pops=1073741824 chunks=9765 full=2290 over=1146 empty=6329 sum_in=1876609 sum_out=1876887 max_out=2355 max_segs=6 splits=6331 split_work=3840424 pop_work=2216465
+SIM prefix b=7 d=11 mlim=2048 limit=256 m=0 halve=1 pops=1073741824 chunks=6405 full=3177 over=24 empty=3204 sum_in=1093630 sum_out=1093942 max_out=2622 max_segs=5 splits=3206 split_work=1555077 pop_work=950348
+SIM prefix b=7 d=12 mlim=1024 limit=256 m=0 halve=1 pops=1073741824 chunks=7795 full=825 over=1162 empty=5808 sum_in=1586514 sum_out=1586645 max_out=2461 max_segs=6 splits=5809 split_work=3669046 pop_work=2108082
+SIM prefix b=7 d=12 mlim=2048 limit=256 m=0 halve=1 pops=1073741824 chunks=3502 full=1520 over=28 empty=1954 sum_in=616907 sum_out=617189 max_out=2619 max_segs=5 splits=1956 split_work=998115 pop_work=603720
+SIM prefix b=7 d=13 mlim=1024 limit=256 m=0 halve=1 pops=1073741824 chunks=6956 full=253 over=1167 empty=5536 sum_in=1452787 sum_out=1452916 max_out=2627 max_segs=6 splits=5537 split_work=3563424 pop_work=2040222
+SIM prefix b=7 d=13 mlim=2048 limit=256 m=0 halve=1 pops=1073741824 chunks=1971 full=753 over=28 empty=1190 sum_in=356858 sum_out=357006 max_out=2627 max_segs=5 splits=1191 split_work=646864 pop_work=383675
+SIM final b=0 d=18 mlim=0 limit=1024 m=512 halve=0 pops=1349200701 chunks=5391 full=4962 over=0 empty=429 sum_in=2683955 sum_out=2683954 max_out=2481 max_segs=2 splits=428 split_work=565067 pop_work=345931
+SIM final b=0 d=20 mlim=0 limit=1024 m=512 halve=0 pops=1349200701 chunks=1396 full=1231 over=0 empty=165 sum_in=746085 sum_out=746084 max_out=2171 max_segs=2 splits=164 split_work=214428 pop_work=130460
+SIM final b=7 d=13 mlim=2048 limit=1024 m=512 halve=0 pops=1349200701 chunks=1637 full=1151 over=104 empty=382 sum_in=829086 sum_out=829085 max_out=2692 max_segs=2 splits=381 split_work=614694 pop_work=419622
+SIM final b=7 d=11 mlim=1024 limit=32 m=0 halve=1 pops=1349200701 chunks=51560 full=1774 over=1035 empty=48751 sum_in=1565951 sum_out=1565950 max_out=2687 max_segs=16 splits=48750 split_work=7685122 pop_work=4227010
+SIM final b=7 d=11 mlim=2048 limit=32 m=0 halve=1 pops=1349200701 chunks=27389 full=2677 over=25 empty=24687 sum_in=794659 sum_out=794658 max_out=2687 max_segs=14 splits=24686 split_work=3193226 pop_work=1847466
+SIM final b=7 d=12 mlim=1024 limit=32 m=0 halve=1 pops=1349200701 chunks=44939 full=691 over=1047 empty=43201 sum_in=1385530 sum_out=1385529 max_out=2695 max_segs=15 splits=43200 split_work=7148180 pop_work=3905108
+SIM final b=7 d=12 mlim=2048 limit=32 m=0 halve=1 pops=1349200701 chunks=15927 full=1308 over=24 empty=14595 sum_in=468902 sum_out=468901 max_out=2695 max_segs=12 splits=14594 split_work=1990222 pop_work=1141678
+SIM final b=7 d=13 mlim=1024 limit=32 m=0 halve=1 pops=1349200701 chunks=42336 full=214 over=1063 empty=41059 sum_in=1315650 sum_out=1315649 max_out=2669 max_segs=14 splits=41058 split_work=6969053 pop_work=3790717
+SIM final b=7 d=13 mlim=2048 limit=32 m=0 halve=1 pops=1349200701 chunks=9596 full=655 over=24 empty=8917 sum_in=286917 sum_out=286916 max_out=2665 max_segs=11 splits=8916 split_work=1290130 pop_work=732658
+SIM final b=7 d=11 mlim=1024 limit=64 m=0 halve=1 pops=1349200701 chunks=29378 full=2089 over=1091 empty=26198 sum_in=1697099 sum_out=1697098 max_out=2689 max_segs=12 splits=26197 split_work=6647307 pop_work=3717579
+SIM final b=7 d=11 mlim=2048 limit=64 m=0 halve=1 pops=1349200701 chunks=16532 full=3012 over=27 empty=13493 sum_in=880965 sum_out=880964 max_out=2689 max_segs=11 splits=13492 split_work=2700971 pop_work=1605291
+SIM final b=7 d=12 mlim=1024 limit=64 m=0 halve=1 pops=1349200701 chunks=25023 full=799 over=1113 empty=23111 sum_in=1488002 sum_out=1488001 max_out=2686 max_segs=11 splits=23110 split_work=6214585 pop_work=3447321
+SIM final b=7 d=12 mlim=2048 limit=64 m=0 halve=1 pops=1349200701 chunks=9583 full=1449 over=29 empty=8105 sum_in=527198 sum_out=527197 max_out=2690 max_segs=9 splits=8104 split_work=1756057 pop_work=1027641
+SIM final b=7 d=13 mlim=1024 limit=64 m=0 halve=1 pops=1349200701 chunks=23057 full=237 over=1131 empty=21689 sum_in=1392804 sum_out=1392803 max_out=2680 max_segs=11 splits=21688 split_work=5999670 pop_work=3302998
+SIM final b=7 d=13 mlim=2048 limit=64 m=0 halve=1 pops=1349200701 chunks=5649 full=713 over=27 empty=4909 sum_in=316396 sum_out=316395 max_out=2699 max_segs=9 splits=4908 split_work=1134339 pop_work=659683
+SIM final b=7 d=11 mlim=1024 limit=128 m=0 halve=1 pops=1349200701 chunks=17541 full=2516 over=1136 empty=13889 sum_in=1866198 sum_out=1866197 max_out=2695 max_segs=9 splits=13888 split_work=5463904 pop_work=3118176
+SIM final b=7 d=11 mlim=2048 limit=128 m=0 halve=1 pops=1349200701 chunks=10979 full=3444 over=30 empty=7505 sum_in=1044605 sum_out=1044604 max_out=2687 max_segs=8 splits=7504 split_work=2305388 pop_work=1390828
+SIM final b=7 d=12 mlim=1024 limit=128 m=0 halve=1 pops=1349200701 chunks=14202 full=953 over=1163 empty=12086 sum_in=1588372 sum_out=1588371 max_out=2560 max_segs=8 splits=12085 split_work=5095384 pop_work=2878232
+SIM final b=7 d=12 mlim=2048 limit=128 m=0 halve=1 pops=1349200701 chunks=6204 full=1691 over=31 empty=4482 sum_in=613720 sum_out=613719 max_out=2689 max_segs=7 splits=4481 split_work=1486644 pop_work=886644
+SIM final b=7 d=13 mlim=1024 limit=128 m=0 halve=1 pops=1349200701 chunks=12855 full=304 over=1173 empty=11378 sum_in=1472551 sum_out=1472550 max_out=2688 max_segs=9 splits=11377 split_work=4936583 pop_work=2774279
+SIM final b=7 d=13 mlim=2048 limit=128 m=0 halve=1 pops=1349200701 chunks=3508 full=813 over=30 empty=2665 sum_in=355401 sum_out=355400 max_out=2689 max_segs=7 splits=2664 split_work=940094 pop_work=552126
+SIM final b=7 d=11 mlim=1024 limit=256 m=0 halve=1 pops=1349200701 chunks=11671 full=3019 over=1294 empty=7358 sum_in=2218572 sum_out=2218571 max_out=2678 max_segs=6 splits=7357 split_work=4431985 pop_work=2564081
+SIM final b=7 d=11 mlim=2048 limit=256 m=0 halve=1 pops=1349200701 chunks=7910 full=4028 over=30 empty=3852 sum_in=1338265 sum_out=1338264 max_out=2698 max_segs=5 splits=3851 split_work=1846494 pop_work=1127006
+SIM final b=7 d=12 mlim=1024 limit=256 m=0 halve=1 pops=1349200701 chunks=9113 full=1134 over=1314 empty=6665 sum_in=1841941 sum_out=1841940 max_out=2688 max_segs=6 splits=6664 split_work=4204474 pop_work=2421818
+SIM final b=7 d=12 mlim=2048 limit=256 m=0 halve=1 pops=1349200701 chunks=4298 full=1942 over=34 empty=2322 sum_in=749627 sum_out=749626 max_out=2697 max_segs=5 splits=2321 split_work=1172127 pop_work=708383
+SIM final b=7 d=13 mlim=1024 limit=256 m=0 halve=1 pops=1349200701 chunks=8036 full=376 over=1319 empty=6341 sum_in=1671024 sum_out=1671023 max_out=2681 max_segs=6 splits=6340 split_work=4088089 pop_work=2348057
+SIM final b=7 d=13 mlim=2048 limit=256 m=0 halve=1 pops=1349200701 chunks=2414 full=952 over=34 empty=1428 sum_in=434090 sum_out=434089 max_out=2682 max_segs=5 splits=1427 split_work=768408 pop_work=456088
+certifying: nodes_with_certificate=1316845468 certificate_checks=1322519627 direct=0 faces_in_certificates=5667695587 max_faces_in_certificate=22 final_bound_failures=5674159 skipped_patterns=26627572843 generated_patterns=2877350373 | FAILURES certificate=0 bound_mismatch=0 model=0 final_face_size=0
+pops_of_the_worklist_machine=2612584165
+pops: old_machine=2612584165 x_step4/5=1821224566 x_step6=1349200701
+kinds: children_over_15_vertices=791359599 children_degree_pruned=392749715 visited_nonfinal_lb_pruned=641643327 visited_nonfinal_expanded=683593163 newv0=1257974510 newv1=1170108472 newv2=176110160 newv3=8391022 newv4plus=0
+p=2 visited=1325538900 final_visits=302410 next_tame0_children=2612584164 retained_children=1325538899 max_frontier=3514 max_vertices=18 max_faces=26 max_face_length=16 max_degree=9
