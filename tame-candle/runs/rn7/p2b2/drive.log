@@ -1,0 +1,41 @@
+2026-12-20T18:01:50Z run p2b2 p=2 d=15 hints 302410 (proof/rn_hints2.ml)
+2026-12-20T18:01:50Z restoring trun7_p2a9_link into session TQ292
+2026-12-20T18:02:44Z RN7PARTSTART name=p2b2 j=2 entries=11 hash=296608858
+2026-12-20T18:03:07Z RN7BOUNDED b=7 lim=2048 p=2 hyps=0 okany=1
+2026-12-20T18:03:08Z RN7TUNE limit=1024 m=512 halving=0
+2026-12-20T18:03:08Z session state {'p': 2, 'k': 0, 'hpos': 272033, 'pops': 995526187, 'stack': 11, 'segs': 1}
+2026-12-20T18:10:19Z chunk 1 pops 997525904 (+1999717) hints 273057 (+1024) stack 1175 segs 2 430.8 s
+2026-12-20T18:11:26Z chunk 2 pops 997809902 (+283998) hints 273177 (+120) stack 663 segs 1 67.8 s
+2026-12-20T18:24:00Z chunk 3 pops 1002004206 (+4194304) hints 274085 (+908) stack 622 segs 1 754.1 s
+2026-12-20T18:36:27Z chunk 4 pops 1006198510 (+4194304) hints 275059 (+974) stack 629 segs 1 746.7 s
+2026-12-20T18:49:31Z chunk 5 pops 1010392814 (+4194304) hints 275941 (+882) stack 394 segs 1 783.7 s
+2026-12-20T18:51:05Z checkpoint trun7_p2b2_5 ok (95 s)
+2026-12-20T19:00:50Z chunk 6 pops 1013594862 (+3202048) hints 276288 (+347) stack 2070 segs 2 584.3 s
+2026-12-20T19:01:05Z chunk 7 pops 1013604979 (+10117) hints 276289 (+1) stack 1558 segs 2 15.1 s
+2026-12-20T19:01:39Z chunk 8 pops 1013710837 (+105858) hints 276300 (+11) stack 1046 segs 2 34.4 s
+2026-12-20T19:05:33Z chunk 9 pops 1014999283 (+1288446) hints 276444 (+144) stack 534 segs 1 233.7 s
+2026-12-20T19:17:19Z chunk 10 pops 1019193587 (+4194304) hints 276757 (+313) stack 208 segs 1 706.1 s
+2026-12-20T19:29:49Z chunk 11 pops 1023387891 (+4194304) hints 277630 (+873) stack 432 segs 1 750.1 s
+2026-12-20T19:42:03Z chunk 12 pops 1027582195 (+4194304) hints 278056 (+426) stack 360 segs 1 733.9 s
+2026-12-20T19:43:44Z checkpoint trun7_p2b2_12 ok (101 s)
+2026-12-20T19:45:20Z chunk 13 pops 1028044147 (+461952) hints 278056 (+0) stack 2089 segs 2 95.5 s
+2026-12-20T19:45:33Z chunk 14 pops 1028055292 (+11145) hints 278056 (+0) stack 1577 segs 2 12.9 s
+2026-12-20T19:46:14Z chunk 15 pops 1028193000 (+137708) hints 278074 (+18) stack 1065 segs 2 41.2 s
+2026-12-20T19:49:53Z chunk 16 pops 1029448430 (+1255430) hints 278268 (+194) stack 553 segs 1 219.1 s
+2026-12-20T20:01:06Z chunk 17 pops 1033642734 (+4194304) hints 278548 (+280) stack 170 segs 1 673.4 s
+2026-12-20T20:12:29Z chunk 18 pops 1037837038 (+4194304) hints 278877 (+329) stack 169 segs 1 682.6 s
+2026-12-20T20:24:37Z chunk 19 pops 1042031342 (+4194304) hints 279136 (+259) stack 184 segs 1 727.7 s
+2026-12-20T20:32:56Z chunk 20 pops 1044910830 (+2879488) hints 279136 (+0) stack 2311 segs 2 499.8 s
+2026-12-20T20:34:24Z checkpoint trun7_p2b2_20 ok (88 s)
+2026-12-20T20:34:45Z chunk 21 pops 1044948927 (+38097) hints 279138 (+2) stack 1799 segs 2 21.0 s
+2026-12-20T20:35:36Z chunk 22 pops 1045181797 (+232870) hints 279155 (+17) stack 1287 segs 2 50.7 s
+2026-12-20T20:38:01Z chunk 23 pops 1046016982 (+835185) hints 279191 (+36) stack 775 segs 1 145.5 s
+2026-12-20T20:38:22Z chunk 24 pops 1046066646 (+49664) hints 279192 (+1) stack 2075 segs 2 20.6 s
+2026-12-20T20:38:37Z chunk 25 pops 1046095677 (+29031) hints 279199 (+7) stack 1563 segs 2 14.8 s
+2026-12-20T20:39:13Z chunk 26 pops 1046226558 (+130881) hints 279225 (+26) stack 1051 segs 2 36.8 s
+2026-12-20T20:45:49Z chunk 27 pops 1048613628 (+2387070) hints 279325 (+100) stack 539 segs 1 396.0 s
+2026-12-20T20:57:06Z chunk 28 pops 1052807932 (+4194304) hints 279510 (+185) stack 447 segs 1 676.0 s
+2026-12-20T21:06:31Z chunk 29 pops 1056301210 (+3493278) hints 279516 (+6) stack 0 segs 0 565.9 s
+2026-12-20T21:06:32Z RN7PART name=p2b2 j=2 of=4 proved=1 hyps=0 axioms=3 hpos=279516 pops=1056301210 hash=296608858 |- cvall7 (\e. covered (garch ARCH) 2 (FST e)) <part 2 of the link>
+2026-12-20T21:06:32Z part end: pops 1056301210 hints 279516; reference 1056301210 279516: THE SAME
+2026-12-20T21:08:06Z checkpoint trun7_p2b2_29 ok (94 s)

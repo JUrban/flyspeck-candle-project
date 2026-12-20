@@ -1,0 +1,2 @@
+   53.319 #                                           RN7RECHECKLINK held_by=p2b2 unfinished=0 parts=4 hyps=0 axioms=3 goal_is_own_part=- hashes=710345472,296608858,779166098,824207622 goal=E<hash=458887971>
+   53.320 RN7RECHECK name=p2b2 j=2 of=4 hyps=0 is_antecedent=1 hash=296608858 pops=1056301210 hpos=279516

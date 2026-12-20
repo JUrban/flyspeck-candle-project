@@ -1,0 +1,40 @@
+   71.458        (pairc (numc 6)
+   71.458        (pairc (numc 5)
+   71.458        (pairc (numc 4)
+   71.458        (pairc (numc 3)
+   71.458        (pairc (numc 2)
+   71.458        (pairc (numc 1) (pairc (numc 0) (numc 0))))))))
+   71.458       (numc 0))
+   71.458      (pairc
+   71.458       (pairc
+   71.458        (pairc (numc 0)
+   71.458        (pairc (numc 4)
+   71.458        (pairc (numc 5) (pairc (numc 6) (numc 0)))))
+   71.458       (numc 1)) (numc 0)))
+   71.458     (pairc
+   71.458      (pairc
+   71.458       (pairc
+   71.458        (pairc (numc 6)
+   71.458        (pairc (numc 5)
+   71.458        (pairc (numc 4)
+   71.458        (pairc (numc 3)
+   71.458        (pairc (numc 2)
+   71.458        (pairc (numc 1) (pairc (numc 0) (numc 0))))))))
+   71.458       (numc 0))
+   71.458      (pairc
+   71.458       (pairc
+   71.458        (pairc (numc 0)
+   71.458        (pairc (numc 4)
+   71.458        (pairc (numc 5) (pairc (numc 6) (numc 0)))))
+   71.458       (numc 1)) (numc 0))) (numc 0))))))))
+   71.458    (pairc (numc 0)
+   71.458    (pairc (numc 0)
+   71.458    (pairc (numc 0)
+   71.458    (pairc (numc 0)
+   71.458    (pairc (numc 0)
+   71.458    (pairc (numc 1) (pairc (numc 1) (numc 0)))))))))))
+   71.458   (pairc (numc 0) (numc 6877))) (numc 0))`: term
+   71.464 # val rc_islink = true: bool
+   71.476 #       val rc_goal_str = "E<hash=458887971>": string
+   71.565 #             RN7RECHECKLINK held_by=p2a9 unfinished=1 parts=4 hyps=0 axioms=3 goal_is_own_part=1 hashes=710345472,296608858,779166098,824207622 goal=E<hash=458887971>
+   71.651 #               RN7RECHECK none (not a finished part session)

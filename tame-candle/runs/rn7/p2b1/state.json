@@ -1,0 +1,14 @@
+{
+ "ckpts": [
+  "trun7_p2b1_15",
+  "trun7_p2b1_26",
+  "trun7_p2b1_42",
+  "trun7_p2b1_44"
+ ],
+ "started": true,
+ "part": "RN7PARTSTART name=p2b1 j=1 entries=828 hash=710345472",
+ "p": 2,
+ "finished": true,
+ "result": "RN7PART name=p2b1 j=1 of=4 proved=1 hyps=0 axioms=3 hpos=272033 pops=995526187 hash=710345472 |- cvall7 (\\e. covered (garch ARCH) 2 (FST e)) <part 1 of the link>",
+ "end_as_reference": true
+}

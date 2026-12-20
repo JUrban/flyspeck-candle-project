@@ -1,0 +1,2 @@
+   55.580 #                                           RN7RECHECKLINK held_by=p2a2 unfinished=0 parts=11 hyps=0 axioms=3 goal_is_own_part=- hashes=606295536,401362547,6091357,986507141,355795974,512207889,611680824,347379669,458887971,887530424,740127648 goal=covered (garch pent_archive) 2 (Seed 2)
+   55.580 RN7RECHECK name=p2a2 j=2 of=11 hyps=0 is_antecedent=1 hash=401362547 pops=322631315 hpos=145719

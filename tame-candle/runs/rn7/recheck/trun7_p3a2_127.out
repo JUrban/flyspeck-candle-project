@@ -1,0 +1,2 @@
+   53.360 #                                           RN7RECHECKLINK held_by=p3a2 unfinished=0 parts=5 hyps=0 axioms=3 goal_is_own_part=- hashes=535821504,759047936,539721024,128582402,357003838 goal=covered (garch hex_archive) 3 (Seed 3)
+   53.361 RN7RECHECK name=p3a2 j=2 of=5 hyps=0 is_antecedent=1 hash=759047936 pops=303708235 hpos=26460

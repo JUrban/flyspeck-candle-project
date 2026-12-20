@@ -1,0 +1,30 @@
+   50.363 # MARK live-ready-RC
+   50.367 # MARK live-ready-RC
+   50.372 # MARK live-ready-RC
+   50.377 # MARK live-ready-RC
+   50.381 # MARK live-ready-RC
+   50.386 # MARK live-ready-RC
+   50.391 # MARK live-ready-RC
+   50.395 # MARK live-ready-RC
+   50.400 # MARK live-ready-RC
+   50.405 # MARK live-ready-RC
+   50.410 # MARK live-ready-RC
+   50.414 # MARK live-ready-RC
+   50.418 # MARK live-ready-RC
+   50.423 # MARK live-ready-RC
+   50.427 # MARK live-ready-RC
+   50.432 # MARK live-ready-RC
+   50.437 # MARK live-ready-RC
+   50.441 # MARK live-ready-RC
+   50.446 # MARK live-ready-RC
+   50.450 # MARK live-ready-RC
+   50.455 # MARK live-ready-RC
+   50.460 # MARK live-ready-RC
+   50.464 # MARK live-ready-RC
+   50.469 # MARK live-ready-RC
+   50.473 # MARK live-ready-RC
+   50.478 # MARK live-ready-RC
+   50.483 # MARK live-ready-RC
+   50.488 # MARK live-ready-RC
+   53.215 #                                           RN7RECHECKLINK held_by=p2a1 unfinished=0 parts=11 hyps=0 axioms=3 goal_is_own_part=- hashes=606295536,401362547,6091357,986507141,355795974,512207889,611680824,347379669,458887971,887530424,740127648 goal=covered (garch pent_archive) 2 (Seed 2)
+   53.279 RN7RECHECK name=p2a1 j=1 of=11 hyps=0 is_antecedent=1 hash=606295536 pops=196176140 hpos=81555

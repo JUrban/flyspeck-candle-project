@@ -1,0 +1,7 @@
+   52.404 # MARK live-ready-RC
+   52.407 # MARK live-ready-RC
+   52.409 # MARK live-ready-RC
+   52.412 # MARK live-ready-RC
+   52.414 # MARK live-ready-RC
+   54.216 #                                           RN7RECHECKLINK held_by=p2a6 unfinished=0 parts=11 hyps=0 axioms=3 goal_is_own_part=- hashes=606295536,401362547,6091357,986507141,355795974,512207889,611680824,347379669,458887971,887530424,740127648 goal=covered (garch pent_archive) 2 (Seed 2)
+   54.217 RN7RECHECK name=p2a6 j=6 of=11 hyps=0 is_antecedent=1 hash=512207889 pops=805500229 hpos=265987

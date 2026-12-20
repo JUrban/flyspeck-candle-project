@@ -628,5 +628,103 @@ Times (from the parts' own logs):
   `python3 -I bin/rn7_parts_verify.py 2 1349200701 302410 runs/rn7/p2L trun7_p2L_link p2a1 p2a2 p2a3 p2a4 p2a5 p2a6 p2a7 p2a8 p2a9@p2a9L@trun7_p2a9_link@p2b1,p2b2,p2b3,p2b4 p2a10 p2a11`),
   bin/rn7_parts_times.py.  runs/rn7/p2a9L/exact.out = the RN7 lines of the sub-link session's transcript
   (nlwork/live/old/TL2.1797767138/log): part start as antecedent 9, the chunk of 16,384 steps, the sub-link.
-- Still to do for the parts' results: restore every last part checkpoint once in a spare session and print the
-  part theorem again (as done for the sequential checkpoints) - when memory is free.
+- The restore check of every last part checkpoint is in the next section (done for p = 3 and p = 2 together).
+
+## 2026-12-20 21:34 UTC  p = 2 IS PROVED BY PARTS (link + sub-link + 14 part theorems); ALL PART CHECKPOINTS RESTORE-CHECKED
+
+The pool ended: `2026-12-20T21:10:22Z pool end: finished 19, failed 0 []`.
+Check of the records against each other (bin/rn7_parts_verify.py, command in the section before; exit 0):
+    LINK p2L  (checkpoint trun7_p2L_link)
+      RN7LINK parts=11 entries=973 hyps=0 axioms=3 pops=159725405 hpos=76179 from=seed goal=covered (garch pent_archive) 2 (Seed 2)
+      part      j entries       hash    start_pops    hints      end_pops    hints  checks
+      p2a1      1     816  606295536     159725405    76179     196176140    81555  proved, all checks hold
+      p2a2      2       1  401362547     196176140    81555     322631315   145719  proved, all checks hold
+      p2a3      3      41    6091357     322631315   145719     449124419   169080  proved, all checks hold
+      p2a4      4      34  986507141     449124419   169080     566448225   216981  proved, all checks hold
+      p2a5      5       5  355795974     566448225   216981     693266602   231845  proved, all checks hold
+      p2a6      6      43  512207889     693266602   231845     805500229   265987  proved, all checks hold
+      p2a7      7       2  611680824     805500229   265987     876862677   265987  proved, all checks hold
+      p2a8      8       1  347379669     876862677   265987     943224265   265987  proved, all checks hold
+      p2a9      9       1  458887971     943224265   265987    1181078005   288526  HEAVY: one chunk of 16384 steps, then cut again (below)
+    LINK p2a9 cut again  (checkpoint trun7_p2a9_link)
+      RN7LINK parts=4 entries=1009 hyps=0 axioms=3 pops=943240649 hpos=265987 from=p2a9 goal=E <part p2a9>
+      part      j entries       hash    start_pops    hints      end_pops    hints  checks
+      p2b1      1     828  710345472     943240649   265987     995526187   272033  proved, all checks hold
+      p2b2      2      11  296608858     995526187   272033    1056301210   279516  proved, all checks hold
+      p2b3      3      95  779166098    1056301210   279516    1120893915   286626  proved, all checks hold
+      p2b4      4      75  824207622    1120893915   286626    1181078005   288526  proved, all checks hold
+      p2a9 cut again: 4 of 4 parts proved; chain 943240649/265987 -> 1181078005/288526 complete
+      p2a10    10       9  887530424    1181078005   288526    1258676573   288526  proved, all checks hold
+      p2a11    11      20  740127648    1258676573   288526    1349200701   302410  proved, all checks hold
+      p2L: 11 of 11 parts proved; chain 159725405/76179 -> 1349200701/302410 complete
+    ALL CHECKS HOLD: p = 2 is proved by the link and its parts (theorems in separate sessions)
+The heavy entry (part 9, 237,853,740 pops) is covered by its own session's chunk of exactly 16,384 steps and the
+sub-link  |- E p2b1 ==> E p2b2 ==> E p2b3 ==> E p2b4 ==> E <part 9>  (checkpoint trun7_p2a9_link).
+So:  covered (garch pent_archive) 2 (Seed 2)  follows by modus ponens from 16 kernel theorems in 16 checkpoints:
+the link, the sub-link and 14 part theorems.  NOT one kernel theorem: that stays the sequential p = 2 run's job.
+Times (from the parts' own logs; no part session was ever stopped by its memory guard):
+    p2a1   18:22:51 -> 20:17:41   1.91 h  pops  36,450,735  0.189 ms/pop  restores 1  last checkpoint trun7_p2a1_19
+    p2a2   11:40:45 -> 18:39:08   6.97 h  pops 126,455,175  0.199 ms/pop  restores 1  last checkpoint trun7_p2a2_37
+    p2a3   11:39:14 -> 18:18:52   6.66 h  pops 126,493,104  0.190 ms/pop  restores 1  last checkpoint trun7_p2a3_75
+    p2a4   11:42:15 -> 18:00:07   6.30 h  pops 117,323,806  0.193 ms/pop  restores 1  last checkpoint trun7_p2a4_33
+    p2a5   11:37:45 -> 18:11:16   6.56 h  pops 126,818,377  0.186 ms/pop  restores 1  last checkpoint trun7_p2a5_86
+    p2a6   11:48:05 -> 17:40:15   5.87 h  pops 112,233,627  0.188 ms/pop  restores 1  last checkpoint trun7_p2a6_41
+    p2a7   16:35:54 -> 20:14:52   3.65 h  pops  71,362,448  0.184 ms/pop  restores 1  last checkpoint trun7_p2a7_18
+    p2a8   16:58:56 -> 20:22:09   3.39 h  pops  66,361,588  0.184 ms/pop  restores 1  last checkpoint trun7_p2a8_16
+    p2b1   18:20:51 -> 21:08:14   2.79 h  pops  52,285,538  0.192 ms/pop  restores 1  last checkpoint trun7_p2b1_44
+    p2b2   18:01:50 -> 21:06:32   3.08 h  pops  60,775,023  0.182 ms/pop  restores 1  last checkpoint trun7_p2b2_29
+    p2b3   17:44:39 -> 20:53:04   3.14 h  pops  64,592,705  0.175 ms/pop  restores 1  last checkpoint trun7_p2b3_19
+    p2b4   18:04:09 -> 20:56:08   2.87 h  pops  60,184,090  0.171 ms/pop  restores 1  last checkpoint trun7_p2b4_31
+    p2a10  15:59:51 -> 19:43:41   3.73 h  pops  77,598,568  0.173 ms/pop  restores 1  last checkpoint trun7_p2a10_20
+    p2a11  13:12:21 -> 17:57:40   4.76 h  pops  90,524,128  0.189 ms/pop  restores 1  last checkpoint trun7_p2a11_39
+    14 parts: 1,189,458,912 pops; first start 2026-12-20T11:37:45Z, last end 2026-12-20T21:08:14Z: 9.51 h wall; sum of the parts 61.67 session hours
+(+ the 16,384 steps of the heavy entry's first chunk = 1,189,475,296 pops, the work below the cut.)
+
+RESTORE CHECK of every link and last part checkpoint (bin/rn7_parts_recheck.py: one spare session at a time,
+runs/rn7/recheck/recheck.ml; outputs runs/rn7/recheck/<checkpoint>.out; summary by bin/rn7_parts_recheck_sum.py,
+exit 0).  Each restored part session still holds its part theorem (no hypotheses, aconv to antecedent j of the
+link it holds - tested again in the session) and the link with the same antecedent hashes and goal as the link
+checkpoint; the sub-link's goal is aconv to the part that its session was started as (part 9 of the p = 2 link,
+hash 458887971 in both link outputs):
+    link trun7_p3L_link (5 antecedents)
+      trun7_p3L_link     link checkpoint: held by seed, goal covered (garch hex_archive) 3 (Seed 3): ok
+      trun7_p3a1_1       part p3a1   j=1: hyps=0 is_antecedent=1 hash=535821504 end pops=183706965 hints=17697; holds the link (same 5 hashes, goal covered (garch hex_archive) 3 (Seed 3)): ok
+      trun7_p3a2_127     part p3a2   j=2: hyps=0 is_antecedent=1 hash=759047936 end pops=303708235 hints=26460; holds the link (same 5 hashes, goal covered (garch hex_archive) 3 (Seed 3)): ok
+      trun7_p3a3_107     part p3a3   j=3: hyps=0 is_antecedent=1 hash=539721024 end pops=416463247 hints=27587; holds the link (same 5 hashes, goal covered (garch hex_archive) 3 (Seed 3)): ok
+      trun7_p3a4_64      part p3a4   j=4: hyps=0 is_antecedent=1 hash=128582402 end pops=523054220 hints=29516; holds the link (same 5 hashes, goal covered (garch hex_archive) 3 (Seed 3)): ok
+      trun7_p3a5_14      part p3a5   j=5: hyps=0 is_antecedent=1 hash=357003838 end pops=563760178 hints=29740; holds the link (same 5 hashes, goal covered (garch hex_archive) 3 (Seed 3)): ok
+    link trun7_p2L_link (11 antecedents)
+      trun7_p2L_link     link checkpoint: held by seed, goal covered (garch pent_archive) 2 (Seed 2): ok
+      trun7_p2a1_19      part p2a1   j=1: hyps=0 is_antecedent=1 hash=606295536 end pops=196176140 hints=81555; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+      trun7_p2a2_37      part p2a2   j=2: hyps=0 is_antecedent=1 hash=401362547 end pops=322631315 hints=145719; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+      trun7_p2a3_75      part p2a3   j=3: hyps=0 is_antecedent=1 hash=6091357 end pops=449124419 hints=169080; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+      trun7_p2a4_33      part p2a4   j=4: hyps=0 is_antecedent=1 hash=986507141 end pops=566448225 hints=216981; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+      trun7_p2a5_86      part p2a5   j=5: hyps=0 is_antecedent=1 hash=355795974 end pops=693266602 hints=231845; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+      trun7_p2a6_41      part p2a6   j=6: hyps=0 is_antecedent=1 hash=512207889 end pops=805500229 hints=265987; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+      trun7_p2a7_18      part p2a7   j=7: hyps=0 is_antecedent=1 hash=611680824 end pops=876862677 hints=265987; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+      trun7_p2a8_16      part p2a8   j=8: hyps=0 is_antecedent=1 hash=347379669 end pops=943224265 hints=265987; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+      antecedent 9: cut again, see its own link
+      trun7_p2a10_20     part p2a10  j=10: hyps=0 is_antecedent=1 hash=887530424 end pops=1258676573 hints=288526; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+      trun7_p2a11_39     part p2a11  j=11: hyps=0 is_antecedent=1 hash=740127648 end pops=1349200701 hints=302410; holds the link (same 11 hashes, goal covered (garch pent_archive) 2 (Seed 2)): ok
+    link trun7_p2a9_link (4 antecedents)
+      trun7_p2a9_link    link checkpoint: held by p2a9, goal E<hash=458887971> (aconv to the session's own part): ok
+      trun7_p2b1_44      part p2b1   j=1: hyps=0 is_antecedent=1 hash=710345472 end pops=995526187 hints=272033; holds the link (same 4 hashes, goal E<hash=458887971>): ok
+      trun7_p2b2_29      part p2b2   j=2: hyps=0 is_antecedent=1 hash=296608858 end pops=1056301210 hints=279516; holds the link (same 4 hashes, goal E<hash=458887971>): ok
+      trun7_p2b3_19      part p2b3   j=3: hyps=0 is_antecedent=1 hash=779166098 end pops=1120893915 hints=286626; holds the link (same 4 hashes, goal E<hash=458887971>): ok
+      trun7_p2b4_31      part p2b4   j=4: hyps=0 is_antecedent=1 hash=824207622 end pops=1181078005 hints=288526; holds the link (same 4 hashes, goal E<hash=458887971>): ok
+    3 link checkpoints and 19 part checkpoints restored and checked; 0 not ok
+
+STATE OF THE FOUR CASES: p = 0 and p = 1 one kernel theorem each (checkpoints tproof4 / trun7_p1_final);
+p = 3 and p = 2 proved by parts (above and the section before).  The one-session theorems for p = 3 and p = 2
+come from the sequential runs, which keep going (last rows of their progress.tsv): p3 2026-12-20T21:27:25Z chunk 433 pops 248,448,325 of 563,760,178;
+p2 2026-12-20T21:32:58Z chunk 204 pops 338,905,787 of 1,349,200,701.
+- Sequential p = 3 run after the pause (all lines of runs/rn7/p3/supervise.log since the waiter removed the STOP file):
+    2026-12-20T18:25:43Z starting the driver (available 32G)
+    2026-12-20T19:08:37Z available 18G < 19: session TP3 and the driver stopped
+    2026-12-20T19:08:37Z driver exit 143 (shed=1)
+    2026-12-20T19:26:27Z starting the driver (available 31G)
+    2026-12-20T19:45:48Z available 18G < 19: session TP3 and the driver stopped
+    2026-12-20T19:45:48Z driver exit 143 (shed=1)
+    2026-12-20T19:48:08Z starting the driver (available 36G)
+  (3 starts, 2 stops by its own memory guard (18 GB available, guard 19), each while the parts still filled the
+  memory; every restart restores the last checkpoint, so the work since that checkpoint is repeated.)

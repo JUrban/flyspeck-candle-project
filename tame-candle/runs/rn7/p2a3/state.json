@@ -1,0 +1,18 @@
+{
+ "ckpts": [
+  "trun7_p2a3_6",
+  "trun7_p2a3_24",
+  "trun7_p2a3_36",
+  "trun7_p2a3_46",
+  "trun7_p2a3_53",
+  "trun7_p2a3_60",
+  "trun7_p2a3_71",
+  "trun7_p2a3_75"
+ ],
+ "started": true,
+ "part": "RN7PARTSTART name=p2a3 j=3 entries=41 hash=6091357",
+ "p": 2,
+ "finished": true,
+ "result": "RN7PART name=p2a3 j=3 of=11 proved=1 hyps=0 axioms=3 hpos=169080 pops=449124419 hash=6091357 |- cvall7 (\\e. covered (garch ARCH) 2 (FST e)) <part 3 of the link>",
+ "end_as_reference": true
+}
