@@ -584,3 +584,8 @@ Memory: every clone of an 8 GB session is 9.2 GB resident.  With nine parts and 
 36 GB were left available at 11:46 UTC; the sequential p = 3 session was stopped by its supervisor at 11:43:05
 (17 GB available while a link session was also up), 25 s after its checkpoint trun7_p3_391; it resumes by itself
 when 30 GB are available for two minutes.
+- The sequential p = 3 run is PAUSED (parts have priority for the memory): its supervisor tried to restart the
+  session beside nine parts, so I ended it with runs/rn7/p3/STOP (supervise.log: STOP file at 11:49:06Z).  Nothing is
+  lost: checkpoint trun7_p3_391 (213,202,165 pops).  To resume when the parts are done: remove the STOP file and run
+  the p3 supervisor command of the section "THE p = 3 AND p = 2 RUNS ARE STARTED" again.  The sequential p = 2 run
+  (session TP2) keeps running.
