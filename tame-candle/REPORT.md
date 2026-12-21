@@ -1,6 +1,6 @@
 # The tame-graph classification in Candle: what is proved and how
 
-Written by `bin/tame_report.py` at 2026-12-21 05:09 UTC from the text in `REPORT.in.md`. The measured figures, the times and
+Written by `bin/tame_report.py` at 2026-12-21 11:33 UTC from the text in `REPORT.in.md`. The measured figures, the times and
 the tables are filled in by that script from the run records, the reference outputs and the notes. The working
 notes in time order are in `NOTES.md`.
 
@@ -23,8 +23,8 @@ pentagon and a hexagon. For p >= 4 there is no tame graph, by a short lemma.
 |---|---|---|---|---|---|---|---|
 | 0 | triangle | 9 | 322,945 | 501 | proved | 1 | 67.7 s |
 | 1 | quadrilateral | 1,253 | 135,774,924 | 29,318 | proved | 1 | 9.0 h |
-| 2 | pentagon | 16,080 | 1,349,200,701 | 302,410 | proved by parts; one-session run at 36% | 16, in 16 sessions | 8.9 h + 9.5 h |
-| 3 | hexagon | 2,373 | 563,760,178 | 29,740 | proved by parts; one-session run at 75% | 6, in 6 sessions | 9.1 h + 5.8 h |
+| 2 | pentagon | 16,080 | 1,349,200,701 | 302,410 | proved by parts; one-session run at 45% | 16, in 16 sessions | 8.9 h + 9.5 h |
+| 3 | hexagon | 2,373 | 563,760,178 | 29,740 | proved | 1 (earlier also by parts: 6 in 6 sessions) | 34.3 h (by parts: 9.1 h + 5.8 h) |
 | all | | 19,715 | 2,049,058,748 | 361,969 | | | |
 
 How to read the table:
@@ -33,28 +33,32 @@ How to read the table:
   **Final graphs checked** are the final graphs the enumeration reached; each was matched to an archive graph by an
   isomorphism that the kernel checked. In every finished run both numbers are exactly the numbers a separate C
   program predicted.
-- **p = 0 and p = 1 are one kernel theorem each**, without hypotheses and with the three axioms of HOL Light. For
-  p = 1 the session printed
+- **p = 0, p = 1 and p = 3 are one kernel theorem each**, without hypotheses and with the three axioms of HOL
+  Light. For p = 1 and p = 3 the sessions printed
 
       RN7TAME hyps=0 axioms=3 |- !g. g IN planeGraphsP 1 /\ tame g ==> (?y. MEM y quad_archive /\ iso_fgraph (fgraph g) y)
+      RN7TAME hyps=0 axioms=3 |- forall g. g IN planeGraphsP 3 /\ tame g ==> (exists y. MEM y hex_archive /\ iso_fgraph (fgraph g) y)
 
-- **p = 2 and p = 3 are proved by parts.** The run was cut at one of its checkpoints and the pieces ran side by
-  side in copies of the session. The result is a set of kernel theorems in separate sessions: a "link"
-  `part_1 ==> ... ==> part_K ==> result` and one theorem per part. They give the result by modus ponens across
-  sessions, which is the kind of evidence the nonlinear part has (theorems in separate sessions).
-- **The same two cases also run in one session each**, to give one kernel theorem per case. When this report was
-  written they were at 75% (p = 3, expected end 21 Dec 11:23 UTC) and 36% (p = 2, expected
-  end 23 Dec 02:29 UTC).
-- **Time** is the one-session run for p = 0 and p = 1. For p = 2 and p = 3 it is the hours of the one-session run up
-  to the cut, plus the hours until the last part had finished.
+  (the two sessions print the quantifiers differently; `forall g` is `!g`).
+- **p = 2 is proved by parts, and so was p = 3 before its one-session run ended.** The run was cut at one of its
+  checkpoints and the pieces ran side by side in copies of the session. The result is a set of kernel theorems in
+  separate sessions: a "link" `part_1 ==> ... ==> part_K ==> result` and one theorem per part. They give the result
+  by modus ponens across sessions, which is the kind of evidence the nonlinear part has (theorems in separate
+  sessions).
+- **The one-session run for p = 3 ended on 21 Dec 11:16 UTC** with one kernel theorem. **The one for p = 2 still
+  runs**: when this report was written it was at 45% (expected end 23 Dec 02:25 UTC).
+- **Time** is the one-session run for p = 0, p = 1 and p = 3 (clock time from the first start, with all stops and
+  pauses). For p = 2, and for p = 3 by parts, it is the hours of the one-session run up to the cut, plus the hours
+  until the last part had finished.
 
 The two big cases were started on 20 Dec 00:57 UTC and both were proved by parts 20.2 hours later.
 The route that gave the results of the table (p = 1, the two big runs up to their cuts, and the parts) used about
 106 session-hours of kernel computation, one core per session.
 
-Three things are not done (section 10): the four results are not yet one theorem in one session, the definitions are
-copies of Flyspeck's in a small session and not the constants of a session that has Flyspeck loaded, and nobody
-except the author of this report has read the statements.
+Three things are not done (section 10): the four results are not yet one theorem in one session; the results are
+about copies of Flyspeck's definitions in a small session (the replay on Flyspeck's own constants, in a session that
+holds the whole Flyspeck build, has been rehearsed and is being prepared for the final session); and nobody except
+the author of this report has read the statements.
 
 ## 2. The statement and what existed before
 
@@ -344,13 +348,24 @@ The 14 parts ran from 20 Dec 11:37 UTC to 20 Dec 21:08 UTC: 9.5 hours on the clo
 
 ### The one-session runs for p = 3 and p = 2
 
-They continue from where they were and are not affected by the parts. State of their last rows when this report
-was written:
+They continued from where they were and were not affected by the parts.
+
+**p = 3 ended on 21 Dec 11:16 UTC**, 34.3 hours after its first start (5 driver starts;
+the progress table has 677 rows for 650 chunks, because chunks after a restore are repeated, and
+its chunk times add up to 26.1 hours):
+
+    RN7RESULT hyps=0 axioms=3 hpos=29740 pops=563760178 |- covered (garch hex_archive) 3 (Seed 3)
+    RN7TAME hyps=0 axioms=3 |- forall g. g IN planeGraphsP 3 /\ tame g ==> (exists y. MEM y hex_archive /\ iso_fgraph (fgraph g) y)
+
+It was closed like p = 1: the classification statement in the same session, checkpoint `trun7_p3_final`, and a
+fresh session restored from it printed both theorems again (`runs/rn7/p3/final_check.out`).
+
+State of the last rows of both runs when this report was written:
 
 | run | last row | steps done | share | ms per step | expected end | stops by the memory guard |
 |---|---|---|---|---|---|---|
-| p = 3 | 21 Dec 05:08 UTC | 422,367,111 of 563,760,178 | 75% | 0.159 | 21 Dec 11:23 UTC | 3 |
-| p = 2 | 21 Dec 05:02 UTC | 481,640,844 of 1,349,200,701 | 36% | 0.189 | 23 Dec 02:29 UTC | 3 |
+| p = 3 | 21 Dec 11:16 UTC | 563,760,178 of 563,760,178 | 100% | 0.156 | finished | 3 |
+| p = 2 | 21 Dec 11:24 UTC | 603,491,775 of 1,349,200,701 | 45% | 0.188 | 23 Dec 02:25 UTC | 4 |
 
 Each stop was followed by a restart from the last checkpoint; the work since that checkpoint is repeated. The
 p = 3 run was also paused on purpose for 6.6 hours while the parts needed the memory.
@@ -384,17 +399,29 @@ the definitions and the final statements.
 
 ## 10. What is not done
 
-1. **One kernel theorem for p = 3 and for p = 2.** Running; expected ends in section 8. Each finished run is closed
-   like p = 1: the classification theorem for that p, a final checkpoint, a restore check.
+1. **One kernel theorem for p = 2.** Running; expected end in section 8. It will be closed like p = 1 and p = 3:
+   the classification theorem for that p, a final checkpoint, a restore check.
 2. **One theorem for all p.** `CLASSIFICATION4` (`proof/rn7_arch.ml`) turns four `covered` theorems with their own
    archives into the classification for any archive that contains the four. It has not been applied, because the
    four theorems are in different sessions. Running all cases one after the other in a single session would take
    about 4.3 days at the measured rates.
-3. **Flyspeck's own constants.** The development lives in a small core session with `proof/defs.ml`. To obtain
-   `import_tame_classification` itself, the scripts have to be replayed in a session that has Flyspeck loaded, with
-   bridging lemmas for `map`/`filter`, `sumn`, `flatten`, the infix `EL`, and `archive = set_of_list
-   tame_archive_lists`. The generated files have been loaded once in such a session after renaming three variables
-   (`runs/big_load.log`); nothing else of this step is done.
+3. **Flyspeck's own constants: rehearsed, not yet done in the final session.** The results above are about copies
+   of Flyspeck's definitions in a small core session (`proof/defs.ml`). On 21 Dec 10:53 UTC the whole development was
+   replayed in a spare copy of the session that holds the complete Flyspeck build (directory `port/`, notes in
+   `NOTES.md`): `port/fsbridge.ml` binds the 87 definition names to theorems about Flyspeck's own
+   constants (all 87 are the same terms as in the small session, compared by a printer-independent
+   signature), the 60 proof files then load without error after three changes of names, and
+   Flyspeck's `tame_archive_lists` is proved equal to the four archives appended (12 s). A complete
+   p = 0 run there took the same 20 chunks as in the small session (118.0 s against 116.0 s),
+   and short starts of p = 1, 3, 2 in the same session repeated the first chunks of the original runs. With p = 0
+   proved there, the kernel of that session derived
+
+       the_nonlinear_inequalities, covered (garch quad_archive) 1 (Seed 1), covered (garch pent_archive) 2 (Seed 2),
+       covered (garch hex_archive) 3 (Seed 3) |- the_kepler_conjecture
+
+   What is left is to repeat the runs for p = 1, 3, 2 in the session that will also hold the nonlinear theorem (a
+   theorem cannot be moved between sessions). That session is being prepared; its notes are in the nonlinear
+   work's directory, `onesess/NOTES.md`.
 4. **`ITER` and `RTC`** are taken from the HOL Light library in Flyspeck and defined in `proof/defs.ml` here. The
    audit script does not compare them.
 5. **Checkpoints are not in the repository.** They are large DMTCP images on the machine where the runs were made.
@@ -439,6 +466,7 @@ The work started on 19 Dec 07:53 UTC as a side track while the nonlinear fleet w
 | 20 Dec 11:07 UTC | Parallel parts start, after the owner's question about using free memory. |
 | 20 Dec 16:54 UTC | p = 3 proved by parts. |
 | 20 Dec 21:10 UTC | p = 2 proved by parts; all part checkpoints restore-checked afterwards. |
+| 21 Dec 11:16 UTC | The one-session run for p = 3 ends: p = 3 is one kernel theorem. |
 
 Mistakes, listed because long kernel runs are expensive to repeat:
 
@@ -457,7 +485,7 @@ Mistakes, listed because long kernel runs are expensive to repeat:
   five drivers met one test session and stopped at once with an error. No result was affected; the records are kept in
   `runs/rn7/old_failed_1`.
 - **Memory pressure.** The two one-session runs have been stopped by their memory guards 3 times
-  (p = 3) and 3 times (p = 2) so far, and resumed from checkpoints each time. No part was ever stopped.
+  (p = 3) and 4 times (p = 2) so far, and resumed from checkpoints each time. No part was ever stopped.
 
 What made the long runs safe was that nothing was started blind. Every change of machine or protocol was first run
 on the complete p = 0 case (67.7 seconds of computation), and the C simulation told in advance how many chunks, steps and hints

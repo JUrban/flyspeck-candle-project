@@ -1,0 +1,6 @@
+2026-12-21T11:00:14Z run kp1 p=1 d=18 hints 29318 (proof/hints1.ml)
+2026-12-21T11:00:15Z session state {'p': 1, 'k': 0, 'hpos': 0, 'pops': 0, 'stack': 1, 'segs': 1}
+2026-12-21T11:01:45Z chunk 1 pops 262144 (+262144) hints 77 (+77) stack 303 segs 1 89.1 s
+2026-12-21T11:03:00Z chunk 2 pops 524288 (+262144) hints 195 (+118) stack 276 segs 1 75.7 s
+2026-12-21T11:04:25Z chunk 3 pops 786432 (+262144) hints 284 (+89) stack 358 segs 1 85.1 s
+2026-12-21T11:04:25Z max chunks reached

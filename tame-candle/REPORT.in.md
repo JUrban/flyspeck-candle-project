@@ -27,28 +27,32 @@ How to read the table:
   **Final graphs checked** are the final graphs the enumeration reached; each was matched to an archive graph by an
   isomorphism that the kernel checked. In every finished run both numbers are exactly the numbers a separate C
   program predicted.
-- **p = 0 and p = 1 are one kernel theorem each**, without hypotheses and with the three axioms of HOL Light. For
-  p = 1 the session printed
+- **p = 0, p = 1 and p = 3 are one kernel theorem each**, without hypotheses and with the three axioms of HOL
+  Light. For p = 1 and p = 3 the sessions printed
 
       {{p1_tame_line}}
+      {{p3_tame_line}}
 
-- **p = 2 and p = 3 are proved by parts.** The run was cut at one of its checkpoints and the pieces ran side by
-  side in copies of the session. The result is a set of kernel theorems in separate sessions: a "link"
-  `part_1 ==> ... ==> part_K ==> result` and one theorem per part. They give the result by modus ponens across
-  sessions, which is the kind of evidence the nonlinear part has (theorems in separate sessions).
-- **The same two cases also run in one session each**, to give one kernel theorem per case. When this report was
-  written they were at {{seq3_share}}% (p = 3, expected end {{seq3_eta}}) and {{seq2_share}}% (p = 2, expected
-  end {{seq2_eta}}).
-- **Time** is the one-session run for p = 0 and p = 1. For p = 2 and p = 3 it is the hours of the one-session run up
-  to the cut, plus the hours until the last part had finished.
+  (the two sessions print the quantifiers differently; `forall g` is `!g`).
+- **p = 2 is proved by parts, and so was p = 3 before its one-session run ended.** The run was cut at one of its
+  checkpoints and the pieces ran side by side in copies of the session. The result is a set of kernel theorems in
+  separate sessions: a "link" `part_1 ==> ... ==> part_K ==> result` and one theorem per part. They give the result
+  by modus ponens across sessions, which is the kind of evidence the nonlinear part has (theorems in separate
+  sessions).
+- **The one-session run for p = 3 ended on {{p3_result_time}}** with one kernel theorem. **The one for p = 2 still
+  runs**: when this report was written it was at {{seq2_share}}% (expected end {{seq2_eta}}).
+- **Time** is the one-session run for p = 0, p = 1 and p = 3 (clock time from the first start, with all stops and
+  pauses). For p = 2, and for p = 3 by parts, it is the hours of the one-session run up to the cut, plus the hours
+  until the last part had finished.
 
 The two big cases were started on {{p3_start}} and both were proved by parts {{wall_all_cases_h}} hours later.
 The route that gave the results of the table (p = 1, the two big runs up to their cuts, and the parts) used about
 {{total_parts_route_h}} session-hours of kernel computation, one core per session.
 
-Three things are not done (section 10): the four results are not yet one theorem in one session, the definitions are
-copies of Flyspeck's in a small session and not the constants of a session that has Flyspeck loaded, and nobody
-except the author of this report has read the statements.
+Three things are not done (section 10): the four results are not yet one theorem in one session; the results are
+about copies of Flyspeck's definitions in a small session (the replay on Flyspeck's own constants, in a session that
+holds the whole Flyspeck build, has been rehearsed and is being prepared for the final session); and nobody except
+the author of this report has read the statements.
 
 ## 2. The statement and what existed before
 
@@ -316,8 +320,19 @@ The {{p2_nparts}} parts ran from {{p2_parts_first}} to {{p2_parts_end}}: {{p2_pa
 
 ### The one-session runs for p = 3 and p = 2
 
-They continue from where they were and are not affected by the parts. State of their last rows when this report
-was written:
+They continued from where they were and were not affected by the parts.
+
+**p = 3 ended on {{p3_result_time}}**, {{p3_wall_h}} hours after its first start ({{p3_starts}} driver starts;
+the progress table has {{p3_rows}} rows for {{p3_chunks}} chunks, because chunks after a restore are repeated, and
+its chunk times add up to {{p3_chunk_h}} hours):
+
+    {{p3_line}}
+    {{p3_tame_line}}
+
+It was closed like p = 1: the classification statement in the same session, checkpoint `trun7_p3_final`, and a
+fresh session restored from it printed both theorems again (`runs/rn7/p3/final_check.out`).
+
+State of the last rows of both runs when this report was written:
 
 | run | last row | steps done | share | ms per step | expected end | stops by the memory guard |
 |---|---|---|---|---|---|---|
@@ -356,17 +371,29 @@ the definitions and the final statements.
 
 ## 10. What is not done
 
-1. **One kernel theorem for p = 3 and for p = 2.** Running; expected ends in section 8. Each finished run is closed
-   like p = 1: the classification theorem for that p, a final checkpoint, a restore check.
+1. **One kernel theorem for p = 2.** Running; expected end in section 8. It will be closed like p = 1 and p = 3:
+   the classification theorem for that p, a final checkpoint, a restore check.
 2. **One theorem for all p.** `CLASSIFICATION4` (`proof/rn7_arch.ml`) turns four `covered` theorems with their own
    archives into the classification for any archive that contains the four. It has not been applied, because the
    four theorems are in different sessions. Running all cases one after the other in a single session would take
    about {{one_session_days}} days at the measured rates.
-3. **Flyspeck's own constants.** The development lives in a small core session with `proof/defs.ml`. To obtain
-   `import_tame_classification` itself, the scripts have to be replayed in a session that has Flyspeck loaded, with
-   bridging lemmas for `map`/`filter`, `sumn`, `flatten`, the infix `EL`, and `archive = set_of_list
-   tame_archive_lists`. The generated files have been loaded once in such a session after renaming three variables
-   (`runs/big_load.log`); nothing else of this step is done.
+3. **Flyspeck's own constants: rehearsed, not yet done in the final session.** The results above are about copies
+   of Flyspeck's definitions in a small core session (`proof/defs.ml`). On {{port_day}} the whole development was
+   replayed in a spare copy of the session that holds the complete Flyspeck build (directory `port/`, notes in
+   `NOTES.md`): `port/fsbridge.ml` binds the {{port_names}} definition names to theorems about Flyspeck's own
+   constants (all {{port_names}} are the same terms as in the small session, compared by a printer-independent
+   signature), the {{port_files}} proof files then load without error after three changes of names, and
+   Flyspeck's `tame_archive_lists` is proved equal to the four archives appended ({{port_arch_s}} s). A complete
+   p = 0 run there took the same {{kp0_chunks}} chunks as in the small session ({{kp0_s}} s against {{p0test_s}} s),
+   and short starts of p = 1, 3, 2 in the same session repeated the first chunks of the original runs. With p = 0
+   proved there, the kernel of that session derived
+
+       the_nonlinear_inequalities, covered (garch quad_archive) 1 (Seed 1), covered (garch pent_archive) 2 (Seed 2),
+       covered (garch hex_archive) 3 (Seed 3) |- the_kepler_conjecture
+
+   What is left is to repeat the runs for p = 1, 3, 2 in the session that will also hold the nonlinear theorem (a
+   theorem cannot be moved between sessions). That session is being prepared; its notes are in the nonlinear
+   work's directory, `onesess/NOTES.md`.
 4. **`ITER` and `RTC`** are taken from the HOL Light library in Flyspeck and defined in `proof/defs.ml` here. The
    audit script does not compare them.
 5. **Checkpoints are not in the repository.** They are large DMTCP images on the machine where the runs were made.
@@ -411,6 +438,7 @@ The work started on {{start_note}} as a side track while the nonlinear fleet was
 | {{p3_parts_first}} | Parallel parts start, after the owner's question about using free memory. |
 | {{p3_parts_end}} | p = 3 proved by parts. |
 | {{pool_end}} | p = 2 proved by parts; all part checkpoints restore-checked afterwards. |
+| {{p3_result_time}} | The one-session run for p = 3 ends: p = 3 is one kernel theorem. |
 
 Mistakes, listed because long kernel runs are expensive to repeat:
 

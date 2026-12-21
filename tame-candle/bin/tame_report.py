@@ -286,6 +286,29 @@ for p, run, cut in ((3, 'p3', l3), (2, 'p2', l2)):
     F['seq%d_finished' % p] = 'yes' if st.get('finished') else 'no'
     F['seq%d_ckpts' % p] = str(len(st['ckpts']))
     F['one_session_h%d' % p] = '%.0f' % (pops[p] * rate / 3600)
+# ---------------------------------------------------------------- p = 3 as ONE theorem (its one-session run has ended)
+st3 = json.load(open(os.path.join(RUNS, 'p3', 'state.json')))
+r3 = kv(st3['result'])
+if not (st3.get('finished') and r3['hyps'] == '0' and r3['axioms'] == '3' and int(r3['pops']) == pops[3]
+        and int(r3['hpos']) == finals[3]):
+    sys.exit('tame_report: p3 result')
+F['p3_line'] = st3['result']
+p3res = grab(os.path.join(RUNS, 'p3', 'drive.log'), r'^(\S+) RN7RESULT hyps=0 axioms=3')
+rw3 = rows('p3')
+F['p3_result_time'] = day(ts(p3res))
+F['p3_wall_h'] = '%.1f' % ((ts(p3res) - ts(sup('p3', 'starting the driver')[0])).total_seconds() / 3600)
+F['p3_chunks'] = n(rw3[-1]['k'])
+F['p3_rows'] = n(len(rw3))
+F['p3_chunk_h'] = '%.1f' % (sum(float(r['seconds']) for r in rw3) / 3600)
+F['p3_starts'] = str(len(sup('p3', 'starting the driver')))
+cl3 = [re.sub(r'^\s*[0-9.]+\s+(#\s*)*', '', l.rstrip('\n')).strip() for l in open(os.path.join(RUNS, 'p3', 'classify.out'))]
+cl3 = [l for l in cl3 if l and not l.startswith('MARK')]
+if not cl3 or not cl3[0].startswith('RN7TAME hyps=0 axioms=3 |- '):
+    sys.exit('tame_report: p3 classify.out')
+F['p3_tame_line'] = ' '.join(cl3)
+fc3 = open(os.path.join(RUNS, 'p3', 'final_check.out')).read()
+if 'FINALCHECK result hyps=0 |- covered (garch hex_archive) 3 (Seed 3)' not in fc3 or 'FINALCHECK tame hyps=0 axioms=3' not in fc3:
+    sys.exit('tame_report: p3 final_check.out')
 stop3 = [l.split()[0] for l in open(os.path.join(RUNS, 'p3', 'supervise.log')) if 'STOP file' in l][0]
 resume3 = min(t for t in sup('p3', 'starting the driver') if t > stop3)
 F['p3_pause_h'] = '%.1f' % ((ts(resume3) - ts(stop3)).total_seconds() / 3600)
@@ -330,6 +353,30 @@ cfiles = sorted(f for f in os.listdir('ref') if f.endswith('.c'))
 F['lines_c'] = n(sum(wc('ref/' + f) for f in cfiles)); F['files_c'] = str(len(cfiles))
 F['lines_enum_py'] = n(wc('ref/tame_enum.py')); F['lines_enum_c'] = n(wc('ref/tame_enum.c'))
 
+# ---------------------------------------------------------------- the port to Flyspeck's own constants (rehearsal)
+sig = grab('port/port_all.log', r'definition signatures: (\d+ names, same \d+, different \d+)')
+ms = re.match(r'(\d+) names, same (\d+), different (\d+)', sig)
+if ms.group(1) != ms.group(2) or ms.group(3) != '0':
+    sys.exit('tame_report: port signatures')
+F['port_names'] = ms.group(1)
+port_order = [l.split('\t')[0] for l in open('port/ORDER') if l.strip()]
+port_ok = [l for l in open('port/load_port.log') if 'error lines 0' in l]
+if len(port_ok) != len(port_order) or 'all files loaded' not in open('port/load_port.log').read():
+    sys.exit('tame_report: port load')
+F['port_files'] = str(len(port_order))
+F['port_arch_s'] = grab('port/port_all.log', r'arch_bridge: (\d+) s, error lines 0')
+grab('port/port_all.log', r'(port complete)')
+F['port_day'] = day(ts(grab('port/port_all.log', r'^(\S+) \S+ port complete')))
+a0 = rows('p0test'); b0 = rows('kp0')
+key = lambda r: (r['k'], r['pops'], r['hpos'], r['stack'], r['segs'])
+if len(a0) != len(b0) or any(key(x) != key(y) for x, y in zip(a0, b0)):
+    sys.exit('tame_report: kp0 is not chunk-identical to p0test')
+F['kp0_chunks'] = str(len(b0))
+F['kp0_s'] = '%.1f' % sum(float(r['seconds']) for r in b0); F['p0test_s'] = '%.1f' % sum(float(r['seconds']) for r in a0)
+stk = json.load(open(os.path.join(RUNS, 'kp0', 'state.json')))
+if not stk.get('finished') or 'KSCOV p=0 kept=1 axioms=3 |- covered (garch tri_archive) 0 (Seed 0)' not in stk.get('kept', ''):
+    sys.exit('tame_report: kp0 result')
+
 # ---------------------------------------------------------------- the status table
 F['table_status'] = '\n'.join([
     '| p | seed face | archive graphs | machine steps | final graphs checked | status | kernel theorems | time |',
@@ -338,8 +385,8 @@ F['table_status'] = '\n'.join([
     '| 1 | %s | %s | %s | %s | proved | 1 | %s h |' % (CASE[1], F['arch1'], F['pops1'], F['finals1'], F['p1_wall_h']),
     '| 2 | %s | %s | %s | %s | proved by parts; one-session run at %s%% | %s, in %s sessions | %s h + %s h |' % (
         CASE[2], F['arch2'], F['pops2'], F['finals2'], F['seq2_share'], F['p2_nthm'], F['p2_nthm'], F['p2_prefix_h'], F['p2_parts_wall_h']),
-    '| 3 | %s | %s | %s | %s | proved by parts; one-session run at %s%% | %s, in %s sessions | %s h + %s h |' % (
-        CASE[3], F['arch3'], F['pops3'], F['finals3'], F['seq3_share'], F['p3_nthm'], F['p3_nthm'], F['p3_prefix_h'], F['p3_parts_wall_h']),
+    '| 3 | %s | %s | %s | %s | proved | 1 (earlier also by parts: %s in %s sessions) | %s h (by parts: %s h + %s h) |' % (
+        CASE[3], F['arch3'], F['pops3'], F['finals3'], F['p3_nthm'], F['p3_nthm'], F['p3_wall_h'], F['p3_prefix_h'], F['p3_parts_wall_h']),
     '| all | | %s | %s | %s | | | |' % (F['arch_total'], F['pops_total'], F['finals_total'])])
 F['now'] = now.strftime('%Y-%m-%d %H:%M UTC')
 

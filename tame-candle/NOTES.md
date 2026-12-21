@@ -819,3 +819,32 @@ runs there now; the tame runs come after it, in the same session).  Development 
   dead session, a liveness check after each checkpoint) and bin/rn7_supervise3.sh (= rn7_supervise2.sh for it;
   exit 6 after three deaths at one checkpoint).  rn7_run.py / rn7_supervise2.sh are untouched (TP2, TP3 use them).
   Test running: complete p = 0 in KP (runs/rn7/kp0, runs/rn7/kp0.out).
+
+## 2026-12-21 11:20 UTC  p = 3 IS ONE KERNEL THEOREM (small session TP3, run runs/rn7/p3)
+
+- 2026-12-21T11:16:38Z RN7RESULT hyps=0 axioms=3 hpos=29740 pops=563760178 |- covered (garch hex_archive) 3 (Seed 3)
+  hints consumed 29740 of 29740; chunks 677 lines in drive.log (with repeats after restores), last chunk number 650; driver starts 5, memory-guard stops 3 (runs/rn7/p3/supervise.log).
+- proof/rn7_final.ml + runs/rn7/classify.ml in the same session (runs/rn7/p3/classify.out):
+    RN7TAME hyps=0 axioms=3 |- forall g.
+    g IN planeGraphsP 3 /\ tame g
+    ==> (exists y.
+    MEM y hex_archive /\ iso_fgraph (fgraph g) y)
+- Checkpoints: trun7_p3_650 (the driver's, after rn7_finish) and trun7_p3_final (after the classification
+  statement; 1416965812 bytes).  Restore check: see the next line.
+- RESTORE CHECKED (2026-12-21 11:31 UTC): a spare session started from trun7_p3_final prints both theorems and the state
+  (runs/rn7/final_check.ml, output runs/rn7/p3/final_check.out):
+    FINALCHECK result hyps=0 |- covered (garch hex_archive) 3 (Seed 3)
+    FINALCHECK tame hyps=0 axioms=3
+    |- forall g.
+    g IN planeGraphsP 3 /\ tame g
+    MEM y hex_archive /\
+    RN7STATE p=3 k=650 hpos=29740 pops=563760178 stack=0 segs=0
+  Session TP3 is stopped.  The one-session p = 2 run (TP2) continues.
+- CONSECUTIVE RUNS IN ONE FULL-BUILD SESSION (KP, after the complete p = 0 run; runs/rn7/kp1, kp3, kp2; driver
+  bin/rn7_run2.py with --max-chunks; runs/rn7/kp_compare.out):
+    kp3 against p3: 4 chunks, same (k, pops, hints, stack, segs) in 4; seconds original 73.9, here 106.5 (ratio 1.44)
+    kp2 against p2: 2 chunks, same (k, pops, hints, stack, segs) in 2; seconds original 1246.7, here 1403.0 (ratio 1.13)
+    
+  So a new rn7_start after a finished run works, and the port reproduces the small-session runs chunk for chunk.
+  The times were measured while five sessions of mine were computing; p = 0 alone gave 118.0 s against 116.0 s.
+  KP is stopped; its checkpoint trun7_kp0_20 (ksnl_0 + port + the p = 0 result) is kept.

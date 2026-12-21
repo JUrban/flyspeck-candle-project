@@ -1,0 +1,5 @@
+55802.730 # RN7TAME hyps=0 axioms=3 |- forall g.
+55802.730     g IN planeGraphsP 3 /\ tame g
+55802.730     ==> (exists y.
+55802.730              MEM y hex_archive /\ iso_fgraph (fgraph g) y)
+55802.739 #   MARK sent-1797851891701467317

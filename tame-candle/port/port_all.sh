@@ -5,6 +5,7 @@
 #   2. port/defs_sigs.ml                         (87 signatures equal to port/defs_sigs.ref.out, else stop)
 #   3. port/load_port.sh SESSION                 (the 60 proof files in order, stop at the first error)
 #   4. port/arch_bridge.ml                       (the four archives are parts of tame_archive_lists)
+#   5. port/ks_cov.ml                            (keeping the run results; the final theorems)
 # Log: port/port_all.log (appended); outputs in port/out/.  Exit 0 only if every step passed.
 set -u
 N=/project/flyspeck-candle-nlwork; T=/project/flyspeck-candle-tame; S=$1; L=$T/port/port_all.log
@@ -14,6 +15,7 @@ alive() { timeout 20 dmtcp_command --port "$(cat $N/live/$S/coord.port 2>/dev/nu
 send() { alive || { say "session not running"; exit 3; }
          LINES_MAX=1000000 COLS=400 timeout $(( $2 + 120 )) $N/bin/live.sh send $S $1 $2 > $3 2>&1; }
 errs() { grep -a -c "ERROR\|EXCEPTION\|Exception\|STILL RUNNING\|Parsing failed" $1; }
+AX=${AXIOMS:-3}     # 3 in the main session; a spare session that rehearsed the last NL action with imports has 4
 say "begin"
 mkdir -p $T/port/out
 send $T/port/kssig.ml 120 $T/port/out/kssig.out; [ "$(errs $T/port/out/kssig.out)" = 0 ] || { say "STOP kssig"; exit 1; }
@@ -40,5 +42,8 @@ t0=$(date +%s)
 send $T/port/arch_bridge.ml 3000 $T/port/out/arch_bridge.out
 say "arch_bridge: $(( $(date +%s) - t0 )) s, error lines $(errs $T/port/out/arch_bridge.out); $(sed 's/\x1b\[[0-9;]*m//g' $T/port/out/arch_bridge.out | grep -a -o 'KSARCH[^|]*' | tr '\n' ';' | cut -c1-200)"
 [ "$(errs $T/port/out/arch_bridge.out)" = 0 ] || { say "STOP arch_bridge"; exit 1; }
-grep -a -q "KSARCH_LOADED axioms=3" $T/port/out/arch_bridge.out || { say "STOP arch_bridge: no KSARCH_LOADED axioms=3"; exit 1; }
-say "port complete"
+grep -a -q "KSARCH_LOADED axioms=$AX" $T/port/out/arch_bridge.out || { say "STOP arch_bridge: no KSARCH_LOADED axioms=$AX"; exit 1; }
+send $T/port/ks_cov.ml 300 $T/port/out/ks_cov.out
+grep -a -q "KS_COV_LOADED axioms=$AX" $T/port/out/ks_cov.out || { say "STOP ks_cov"; exit 1; }
+[ "$(errs $T/port/out/ks_cov.out)" = 0 ] || { say "STOP ks_cov: error lines"; exit 1; }
+say "port complete (axioms=$AX)"

@@ -1,0 +1,9 @@
+2026-12-21T11:04:26Z run kp3 p=3 d=15 hints 29740 (proof/rn_hints3.ml)
+2026-12-21T11:04:33Z RN7BOUNDED b=7 lim=2048 p=3 hyps=0 okany=1
+2026-12-21T11:04:34Z RN7TUNE limit=256 m=128 halving=1
+2026-12-21T11:04:34Z session state {'p': 3, 'k': 0, 'hpos': 0, 'pops': 0, 'stack': 1, 'segs': 1}
+2026-12-21T11:05:35Z chunk 1 pops 149888 (+149888) hints 21 (+21) stack 2662 segs 4 61.3 s
+2026-12-21T11:05:57Z chunk 2 pops 171136 (+21248) hints 21 (+0) stack 4799 segs 7 22.0 s
+2026-12-21T11:06:16Z chunk 3 pops 174080 (+2944) hints 21 (+0) stack 7053 segs 10 18.6 s
+2026-12-21T11:06:20Z chunk 4 pops 177407 (+3327) hints 23 (+2) stack 6797 segs 9 4.6 s
+2026-12-21T11:06:20Z max chunks reached

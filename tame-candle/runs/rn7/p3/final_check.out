@@ -1,0 +1,6 @@
+   56.479 # FINALCHECK result hyps=0 |- covered (garch hex_archive) 3 (Seed 3)
+   56.491 # FINALCHECK tame hyps=0 axioms=3
+   56.497 # |- forall g.
+   56.497        g IN planeGraphsP 3 /\ tame g
+   56.497                 MEM y hex_archive /\
+   56.499 # RN7STATE p=3 k=650 hpos=29740 pops=563760178 stack=0 segs=0

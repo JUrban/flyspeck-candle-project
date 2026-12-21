@@ -22,8 +22,19 @@
   "trun7_p3_516",
   "trun7_p3_525",
   "trun7_p3_554",
-  "trun7_p3_570"
+  "trun7_p3_570",
+  "trun7_p3_585",
+  "trun7_p3_602",
+  "trun7_p3_611",
+  "trun7_p3_618",
+  "trun7_p3_624",
+  "trun7_p3_631",
+  "trun7_p3_641",
+  "trun7_p3_648",
+  "trun7_p3_650"
  ],
  "started": true,
- "p": 3
+ "p": 3,
+ "finished": true,
+ "result": "RN7RESULT hyps=0 axioms=3 hpos=29740 pops=563760178 |- covered (garch hex_archive) 3 (Seed 3)"
 }
