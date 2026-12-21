@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# tame_phase.sh NAME GUARD_GB MIN_START_GB : THE TAME PART IN THE MAIN SESSION, after the last NL build action
+# (onesess/state.json: last_ckpt = ks_nl).  Stages, each recorded in onesess/tame_phase.state when done
+# (a stage that is recorded is skipped, so the same command continues after any interruption):
+#   port   the whole port (tame/port/port_all.sh NAME); checkpoint kst_port
+#   k0 k1 k3 k2   the four seed runs, in this order, each under tame/bin/rn7_supervise3.sh with
+#          --session NAME --root <full-build ROOT> --keep-result --base <the checkpoint before it>
+#          (run directories tame/runs/rn7/k0 .. k2; the driver's last checkpoint is the next base)
+#   final  tame/port/final_kepler.ml: must print "KSFINAL end hyps=0 axioms=3 deserialization_axiom=no";
+#          checkpoint kst_kepler
+# The memory rule: below GUARD_GB the session is stopped (by this script in the stages port and final, by the run
+# supervisor in the runs) and the stage starts again from its checkpoint when MIN_START_GB are available.
+# Exit 0: all stages done.  Exit 2: a stage failed for a real reason (see onesess/tame_phase.log).
+# For REHEARSALS in a spare session (never for the main session): KS_TAG=x gives separate names (stage file
+# onesess/tame_phase.x.state, log .x.log, runs xk0 .., checkpoints kstx_port, kstx_kepler); KS_BASE=<checkpoint> is
+# the starting checkpoint in place of ks_nl of onesess/state.json; KS_EXTRA_ARGS are added to the driver's
+# arguments (e.g. "--max-chunks 3"); AXIOMS=4 is passed to port_all.sh for a session that holds the import axiom.
+set -u
+N=/project/flyspeck-candle-nlwork; O=$N/onesess; T=/project/flyspeck-candle-tame; S=$1; guard=$2; minstart=$3
+RT=/project/flyspeck-candle-runs/nonpromotable-dev-link-cc36ecadd-1109fdf-attempt-001
+TAG=${KS_TAG:-}; [ "$S" = K ] && [ -n "$TAG$( [ -n "${KS_BASE:-}" ] && echo x )${KS_EXTRA_ARGS:-}" ] && { echo "no rehearsal options for K" >&2; exit 2; }
+L=$O/tame_phase${TAG:+.$TAG}.log; ST=$O/tame_phase${TAG:+.$TAG}.state
+export PATH=/project/bin:/usr/local/bin:/usr/bin:/bin
+say() { echo "$(date -u +%FT%TZ) $S $*" >> $L; }
+avail() { awk '/MemAvailable/ {print int($2/1048576)}' /proc/meminfo; }
+alive() { timeout 20 dmtcp_command --port "$(cat $N/live/$S/coord.port 2>/dev/null)" -s 2>/dev/null | grep -q "NUM_PEERS=1"; }
+done_stage() { grep -q "^$1 " $ST 2>/dev/null; }
+ckpt_of() { grep "^$1 " $ST | tail -n 1 | cut -d' ' -f2; }
+strip() { sed 's/\x1b\[[0-9;]*m//g'; }
+restore() {   # restore CKPT (waits for memory)
+  while [ "$(avail)" -lt "$minstart" ]; do sleep 30; done
+  [ -d $N/live/$S ] && { $N/bin/live.sh stop $S > /dev/null 2>&1; mv $N/live/$S $N/live/old/$S.$(date +%s); }
+  say "restoring $1 (available $(avail)G)"
+  ( cd $N && ROOT=$RT bin/live.sh start $S $1 >> $L 2>&1 )
+}
+guarded() {   # guarded COMMAND... : runs the command; below the guard the session is stopped and 99 is returned
+  "$@" &
+  local pid=$!
+  while kill -0 $pid 2>/dev/null; do
+    if [ "$(avail)" -lt "$guard" ]; then
+      kill $pid 2>/dev/null; $N/bin/live.sh stop $S > /dev/null 2>&1; sleep 3
+      [ -d $N/live/$S ] && mv $N/live/$S $N/live/old/$S.$(date +%s)
+      say "available $(avail)G < $guard: session stopped"; return 99
+    fi
+    sleep 10
+  done
+  wait $pid
+}
+checkpoint() {  # checkpoint NAME : the session must still run afterwards
+  ( cd $N && bin/live.sh ckpt $S $1 >> $L 2>&1 ); sleep 5
+  ls $N/ckpt/$1/checkpoint/*.dmtcp > /dev/null 2>&1 || { say "checkpoint $1 FAILED"; return 1; }
+  alive || say "the session did not survive checkpoint $1 (it will be restored from it)"
+  return 0
+}
+cd $N
+if [ -n "${KS_BASE:-}" ]; then base=$KS_BASE; say "REHEARSAL: base $base, tag '$TAG', extra driver arguments '${KS_EXTRA_ARGS:-}'"
+else
+  base=$(python3 -I -c "import json; print(json.load(open('$O/state.json'))['last_ckpt'])")
+  [ "$base" = ks_nl ] || { say "onesess/state.json: last_ckpt is $base, not ks_nl (step 3 first)"; exit 2; }
+fi
+
+# ---- port
+if ! done_stage port; then
+  while true; do
+    restore $base || { sleep 120; continue; }     # always from the checkpoint: a half-ported session is not continued
+    guarded $T/port/port_all.sh $S; rc=$?
+    [ $rc = 99 ] && { sleep 60; continue; }
+    [ $rc = 0 ] || { say "STOP: port_all.sh exit $rc (see $T/port/port_all.log)"; exit 2; }
+    checkpoint kst${TAG}_port || { sleep 60; continue; }
+    echo "port kst${TAG}_port $(date -u +%FT%TZ)" >> $ST; say "stage port done: checkpoint kst${TAG}_port"; break
+  done
+fi
+prev=$(ckpt_of port)
+
+# ---- the four runs
+run_args() {
+  case $1 in
+    k0) echo "--p 0 --hints proof/hints0.ml --arch-enc rn_arch_enc_p0 --d 14";;
+    k1) echo "--p 1 --hints proof/hints1.ml --arch-enc !rn_arch_enc_p1 --d 18 --limit 1024 --m 512 --give 384 --chunk-timeout 3600";;
+    k3) echo "--p 3 --hints proof/rn_hints3.ml --arch-enc !rn_arch_enc_p3 --blk 7 --d 15 --mlim 2048 --limit 256 --m 128 --halve --okany --give 512 --hint-strings --chunk-timeout 14400";;
+    k2) echo "--p 2 --hints proof/rn_hints2.ml --arch-enc !rn_arch_enc_p2 --blk 7 --d 15 --mlim 2048 --limit 1024 --m 512 --retune --okany --give 1024 --hint-strings --chunk-timeout 14400";;
+  esac
+}
+for r in k0 k1 k3 k2; do
+  run=$TAG$r
+  if ! done_stage $run; then
+    say "run $run: base $prev"
+    SESSION=$S MIN_START=$minstart GUARD=$guard $T/bin/rn7_supervise3.sh $run $(run_args $r) \
+        --session $S --base $prev --root $RT --keep-result --ckpt-seconds 5400 --min-avail $guard ${KS_EXTRA_ARGS:-} >> $L 2>&1
+    rc=$?
+    grep -q '"finished": true' $T/runs/rn7/$run/state.json 2>/dev/null || { say "STOP: run $run not finished (supervisor exit $rc)"; exit 2; }
+    grep -q '"kept": "KSCOV' $T/runs/rn7/$run/state.json || { say "STOP: run $run has no kept result"; exit 2; }
+    last=$(python3 -I -c "import json; print(json.load(open('$T/runs/rn7/$run/state.json'))['ckpts'][-1])")
+    echo "$run $last $(date -u +%FT%TZ)" >> $ST; say "stage $run done: checkpoint $last"
+  fi
+  prev=$(ckpt_of $run)
+done
+
+# ---- the final theorems
+if ! done_stage final; then
+  while true; do
+    alive || restore $prev || { sleep 120; continue; }
+    out=$O/final_kepler.out
+    guarded env LINES_MAX=1000000 COLS=2000 $N/bin/live.sh send $S $T/port/final_kepler.ml 1800 > $out 2>&1; rc=$?
+    [ $rc = 99 ] && { sleep 60; continue; }
+    strip < $out | grep -a "KSFINAL" >> $L
+    strip < $out | grep -a -q "KSFINAL kepler hyps=0 axioms=3 |- the_kepler_conjecture" || { say "STOP: no final theorem line"; exit 2; }
+    strip < $out | grep -a -q "KSFINAL end hyps=0 axioms=3 deserialization_axiom=no" || { say "STOP: the final check line is not the expected one"; exit 2; }
+    checkpoint kst${TAG}_kepler || { sleep 60; continue; }
+    echo "final kst${TAG}_kepler $(date -u +%FT%TZ)" >> $ST; say "ALL DONE: |- the_kepler_conjecture in session $S, checkpoint kst${TAG}_kepler"; break
+  done
+fi
+exit 0
