@@ -3,6 +3,9 @@
 # live.sh send NAME FILE [TMO] : feed FILE, wait for completion marker, print the new log part (ANSI stripped)
 # live.sh stop NAME            : kill the session
 # live.sh ckpt NAME NEWCKPT    : checkpoint the live session into $N/ckpt/NEWCKPT (session keeps running)
+# DMTCP_CHECKPOINT_DIR: after a checkpoint the coordinator writes dmtcp_restart_script*.sh into this directory;
+#   without it the script goes to the coordinator's working directory (ROOT), and when ROOT is not writable the
+#   coordinator fails an assertion and the session dies with it (session K, 21 Dec 2026, see onesess/NOTES.md).
 set -euo pipefail
 N=/project/flyspeck-candle-nlwork
 export PATH=/project/bin:/usr/local/bin:/usr/bin:/bin
@@ -15,7 +18,7 @@ start)
   mkfifo $d/in.fifo
   ( cd ${ROOT:-$N/root0}
     setsid nohup bash -c "tail -f /dev/null > $d/in.fifo & echo \$! > $d/keeper.pid
-      env -i PATH=$PATH LC_ALL=C DMTCP_TMPDIR=$d/dmtcp-tmp dmtcp_restart --new-coordinator --coord-port 0 \
+      env -i PATH=$PATH LC_ALL=C DMTCP_TMPDIR=$d/dmtcp-tmp DMTCP_CHECKPOINT_DIR=$d/checkpoint dmtcp_restart --new-coordinator --coord-port 0 \
         --port-file $d/coord.port --ckptdir $d/checkpoint $ck < $d/in.fifo 2>&1 | python3 -I $N/bin/ts.py > $d/log" > /dev/null 2>&1 & )
   for i in $(seq 1 900); do
     grep -a -q "MARK live-ready-$name" $d/log 2>/dev/null && break

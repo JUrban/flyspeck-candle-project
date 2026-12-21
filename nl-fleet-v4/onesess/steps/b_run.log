@@ -1,0 +1,17 @@
+2026-12-21T06:30:53Z v422 begin (3192 lines, marker CANDLE_CV_V422_DIRECT_TAYLOR_MISSING_PREREQUISITES_READY)
+2026-12-21T06:31:28Z v422 end: marker_seen=1 errors=0 (previous worker's log: 0) still_running=0
+2026-12-21T06:31:28Z v423 begin (3778 lines, marker CANDLE_CV_V423_DIRECT_TAYLOR_INTERVAL_READY)
+2026-12-21T06:49:33Z v423 end: marker_seen=1 errors=0 (previous worker's log: 0) still_running=0
+2026-12-21T06:49:33Z v424 begin (3589 lines, marker CANDLE_CV_V424_DIRECT_MULTIVARIATE_TAYLOR_READY)
+2026-12-21T07:20:00Z v424 end: marker_seen=1 errors=0 (previous worker's log: 0) still_running=0
+2026-12-21T07:20:00Z v425 begin (313 lines, marker CANDLE_CV_V425_DIRECT_ATN_READY)
+2026-12-21T07:20:04Z v425 end: marker_seen=1 errors=0 (previous worker's log: 0) still_running=0
+2026-12-21T07:20:04Z v431 begin (522 lines, marker CANDLE_CV_V431_DIRECT_REFLECTED_COMPUTE_CORE_READY)
+2026-12-21T07:20:56Z v431 end: marker_seen=1 errors=0 (previous worker's log: 0) still_running=0
+2026-12-21T07:20:56Z v444 begin (9814 lines, marker CANDLE_CV_V444_DIRECT_VERIFIER_ARITH_FLOAT_READY)
+2026-12-21T07:22:20Z v444 end: marker_seen=1 errors=0 (previous worker's log: 0) still_running=0
+2026-12-21T07:22:20Z v449 begin (8474 lines, marker CANDLE_CV_V449_DIRECT_VERIFIER_INFORMAL_SEARCH_READY)
+2026-12-21T07:30:18Z v449 end: marker_seen=1 errors=3 (previous worker's log: 3) still_running=0
+2026-12-21T07:30:18Z v482 begin (9148 lines, marker CANDLE_CV_V482_DIRECT_VERIFIER_READY)
+2026-12-21T07:31:45Z v482 end: marker_seen=1 errors=2 (previous worker's log: 2) still_running=0
+2026-12-21T07:31:45Z step B complete

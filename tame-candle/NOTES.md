@@ -757,3 +757,28 @@ The user asked on 21 Dec for a report about the tame work that can be pushed now
   proof/rn_hints2.ml.xz, proof/rn_hints3.ml.xz, proof/rn_arch2s.ml.xz, runs/rebuild/rn_arch2f.ml.xz.
 - Records of the one-session runs p3 and p2 (drive.log, nohup.out, progress.tsv, state.json, supervise.log) are in
   the git copy from now on, as snapshots of runs that are still going.
+
+## 2026-12-21 10:07 UTC  PORT TO FLYSPECK'S OWN CONSTANTS (for the one-session Kepler proof), directory port/
+
+Context: /project/flyspeck-candle-nlwork/onesess/NOTES.md (main session K = the full Flyspeck build; the NL replay
+runs there now; the tame runs come after it, in the same session).  Development in a SPARE session KP
+(onesess/spare.sh KP 16, restored from ckpt/ksnl_0), never in K.
+- port/kssig.ml: signature of a theorem = MD5 of a prefix encoding (constants and free variables with types, bound
+  variables as de Bruijn indices), independent of printer, parser and bound names.
+- port/fsbridge.ml TAKES THE PLACE OF proof/defs.ml: every ML name that defs.ml binds (port/defs_names.txt, 87)
+  is bound to a theorem about Flyspeck's own constant: 81 are Module.NAME rewritten with map = MAP, filter = FILTER
+  (proved there), C_EL and not_equal; ITER, sumn, flatten are proved in the forms of defs.ml (Flyspeck: sumn =
+  foldr (+) 0, flatten = foldr cat []); RTC_RULES and RTC_INDUCT are the library's (alpha-equivalent); RTC_CASES is
+  proved in defs.ml's form (the library's is another statement; no proof file uses it).  No definition, no axiom.
+- CHECK: port/defs_sigs.ml prints the signature of each of the names; small tame session (trun7_base8,
+  port/defs_sigs.ref.out) against KP (port/defs_sigs.KP.out): 87 names, 87 with the same signature, 0 different.
+  So the proofs start from the same premises in both sessions.
+- Session facts (port/q_port*.ml): the default type of x + 1 is num there too; Flyspeck's tame_archive_lists
+  (Good_list_archive.archive_const_def) is a literal list of 19715 graphs whose numbers are Arith_num digits
+  (D14 _0, printed '14; Arith_num.NUM_TO_NUMERAL_CONV gives |- NUM200 '14 = 14); archive = set_of_list
+  tame_archive_lists; import_tame_classification <=> !g. PlaneGraphs g /\ tame g ==> ?y. y IN archive /\ iso_fgraph
+  (fgraph g) y.  formal_graph/archive/archive_all.ml is Tri ++ Quad ++ Pent ++ Hex in this order (checked by script).
+- port/mkfiles.py writes port/files/<name>.ml for the 60 files of port/ORDER (source and md5 in that file): the
+  proof files, with the pattern variables tgt/tgh/tgk of nine generated files renamed (tgt is a Flyspeck constant).
+  port/load_port.sh SESSION [START_AT] sends them in order and stops at the first error (log port/load_port.log,
+  outputs port/out/).

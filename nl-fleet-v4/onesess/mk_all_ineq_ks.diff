@@ -1,0 +1,41 @@
+--- loaded: /project/worktrees/flyspeck-direct-action296-643bfd12/text_formalization/nonlinear/mk_all_ineq.hl
++++ variant: onesess/mk_all_ineq_ks.hl
+@@ -370,11 +370,16 @@
+ 
+ 
+ (* slow, forced use of serialization. *)
++(* ONE-SESSION VARIANT (onesess/mk_all_ineq_ks.hl): ks_prove_prep (onesess/ks_step3.ml) in place of
++   Break_case_exec.prove_prep: the same reconstruction, every leaf a theorem proved and kept in this session.
++   Serialization is not forced on (the original needs it for the import only). *)
++let ks_visits_before = !Break_case_exec.candle_nonlinear_iarg_leaf_visits;;
++let ks_imports_before = !Serialization.nonlinear_legacy_import_attempts;;
++let ks_axioms_before = length (axioms ());;
++let ks_reset_leaf_counters = (ks_leaves_kept := 0; ks_leaves_imported := 0);;
++
+ let prep_nonlinear_thml  =
+-    let backup_serialization = !Serialization.use_serialization in
+-    let _ = Serialization.use_serialization:= true in
+-    let v = map Break_case_exec.prove_prep Break_case_exec.all_idv in
+-    let _ = Serialization.use_serialization := backup_serialization in
++    let v = map ks_prove_prep Break_case_exec.all_idv in
+        v;;
+ 
+ let _ = 
+@@ -403,14 +408,12 @@
+ 
+ let _ =
+   candle_mk_all_expected_iarg_leaf_visits > 0 &&
+-  !Break_case_exec.candle_nonlinear_iarg_leaf_visits =
++  !Break_case_exec.candle_nonlinear_iarg_leaf_visits - ks_visits_before =
+     candle_mk_all_expected_iarg_leaf_visits ||
+   failwith "nonlinear serialized leaf coverage mismatch";;
+ 
+-let _ =
+-  !Serialization.nonlinear_legacy_import_attempts = 23242 &&
+-  !Serialization.nonlinear_legacy_import_successes = 23242 ||
+-  failwith "nonlinear legacy import coverage mismatch";;
++(* ONE-SESSION VARIANT: in place of "23242 legacy imports": 23242 kept leaves, no import, no new axiom *)
++let _ = ks_step3_check ks_visits_before ks_imports_before ks_axioms_before;;
+ 
+ let prep_thms = map (fun s -> assoc s prep_nonlinear_thml) 
+   (map (fun t -> t.idv) !Prep.prep_ineqs);;

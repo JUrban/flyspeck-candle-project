@@ -1,0 +1,75 @@
+2026-12-21T07:35:58Z C begin
+2026-12-21T09:16:42Z C begin (cd_run2.sh)
+2026-12-21T09:17:35Z nl_stock_projection_hminus_setup.ml: marker_seen=1 errors=0 still_running=0
+2026-12-21T09:17:35Z nl_stock_projection_hminus_setup_marker.ml: marker_seen=1 errors=0 still_running=0
+2026-12-21T09:17:35Z D begin
+2026-12-21T09:17:36Z plans/compat.ml errors=0
+2026-12-21T09:17:37Z src/nlsrc.ml errors=0
+2026-12-21T09:17:38Z src/nlreify.ml errors=0
+2026-12-21T09:17:38Z src/dbgtools.ml errors=0
+2026-12-21T09:17:43Z src/nl0.ml errors=0
+2026-12-21T09:17:53Z src/nl1.ml errors=0
+2026-12-21T09:18:07Z src/nl1b.ml errors=0
+2026-12-21T09:18:17Z src/nl2.ml errors=0
+2026-12-21T09:18:26Z src/nl3.ml errors=0
+2026-12-21T09:18:27Z src/nl3b.ml errors=0
+2026-12-21T09:18:28Z src/nl3c.ml errors=0
+2026-12-21T09:18:35Z src/nl3d.ml errors=0
+2026-12-21T09:18:39Z src/nl3e.ml errors=0
+2026-12-21T09:18:43Z src/nl4t.ml errors=0
+2026-12-21T09:18:52Z src/nl4.ml errors=0
+2026-12-21T09:19:01Z src/nl4b.ml errors=0
+2026-12-21T09:19:02Z src/nl5a.ml errors=0
+2026-12-21T09:19:04Z src/nl5b.ml errors=0
+2026-12-21T09:19:06Z src/nl5c.ml errors=0
+2026-12-21T09:19:14Z src/nl5d.ml errors=0
+2026-12-21T09:19:15Z src/nl5e.ml errors=0
+2026-12-21T09:19:18Z src/nl5f.ml errors=0
+2026-12-21T09:19:21Z src/nl5g.ml errors=0
+2026-12-21T09:19:24Z src/nl5h.ml errors=0
+2026-12-21T09:19:26Z src/nl5i.ml errors=0
+2026-12-21T09:19:28Z src/nl5j.ml errors=0
+2026-12-21T09:19:30Z src/nl5k.ml errors=0
+2026-12-21T09:19:44Z src/nl6.ml errors=0
+2026-12-21T09:20:26Z src/nl7.ml errors=0
+2026-12-21T09:20:27Z src/nl_eqs.ml errors=0
+2026-12-21T09:20:40Z src/nl8.ml errors=0
+2026-12-21T09:20:41Z src/nlrec1.ml errors=0
+2026-12-21T09:20:42Z src/nlrec2.ml errors=0
+2026-12-21T09:20:45Z src/nlrec3.ml errors=0
+2026-12-21T09:20:46Z src/nlrec4.ml errors=0
+2026-12-21T09:20:48Z src/nljob.ml errors=0
+2026-12-21T09:20:59Z src/v2a.ml errors=0
+2026-12-21T09:21:21Z src/v2b.ml errors=0
+2026-12-21T09:22:03Z src/v2c.ml errors=0
+2026-12-21T09:22:13Z src/v2d.ml errors=0
+2026-12-21T09:22:15Z src/v2e.ml errors=0
+2026-12-21T09:22:16Z src/v2f.ml errors=0
+2026-12-21T09:22:17Z src/v2g.ml errors=0
+2026-12-21T09:22:18Z src/nllegacy.ml errors=0
+2026-12-21T09:22:18Z src/nlnorm.ml errors=0
+2026-12-21T09:22:19Z src/v2h.ml errors=0
+2026-12-21T09:22:21Z src/v3a.ml errors=0
+2026-12-21T09:22:33Z src/v3b.ml errors=0
+2026-12-21T09:23:20Z src/v3c.ml errors=0
+2026-12-21T09:23:30Z src/v3d.ml errors=0
+2026-12-21T09:23:33Z src/v3e.ml errors=0
+2026-12-21T09:23:34Z src/v3f.ml errors=0
+2026-12-21T09:23:35Z src/v3g.ml errors=0
+2026-12-21T09:23:43Z src/v4a.ml errors=0
+2026-12-21T09:23:46Z src/v4c.ml errors=0
+2026-12-21T09:23:49Z src/v4d.ml errors=0
+2026-12-21T09:23:50Z src/v4f.ml errors=0
+2026-12-21T09:23:50Z src/nlspec.ml errors=0
+2026-12-21T09:23:52Z src/nlarc.ml errors=0
+2026-12-21T09:23:52Z src/nllegacy2.ml errors=0
+2026-12-21T09:23:59Z src/nlsharp1.ml errors=0
+2026-12-21T09:24:00Z src/nlsharp2.ml errors=0
+2026-12-21T09:24:31Z src/nlsharp3.ml errors=0
+2026-12-21T09:24:35Z src/nlsharp4.ml errors=0
+2026-12-21T09:24:37Z nlsharp1.ml: marker_seen=1 errors=0 still_running=0
+2026-12-21T09:24:39Z nlsharp2.ml: marker_seen=1 errors=0 still_running=0
+2026-12-21T09:24:44Z nlsharp3.ml: marker_seen=1 errors=0 still_running=0
+2026-12-21T09:24:46Z nlsharp4.ml: marker_seen=1 errors=0 still_running=0
+2026-12-21T09:24:47Z ks_keep.ml: marker_seen=1 errors=0 still_running=0
+2026-12-21T09:24:47Z steps C and D complete

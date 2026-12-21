@@ -278,3 +278,45 @@ Fallbacks: (a) equational patches of stock; (b) legacy Solovyev verifier in Cand
   All NL sessions are stopped (live/old/*.done.*).  NOT DONE (see the last section of REPORT.md): one session holding
   all theorems / the direct run's last action still imports the legacy archive; clean rebuild of the base; second
   run of the whole corpus and of the special routes.
+
+## 2026-12-21 05:57 UTC  ONE SESSION FOR ALL OF FLYSPECK: what exists (asked by the user on 21 Dec)
+
+Checked directly in restored sessions (queries src/onesess_query.ml, src/onesess_load_compute.ml, benchmark
+src/onesess_bench.ml = 2.25 million products a*b DIV 2^40 through Kernel.compute, no NL definitions needed):
+- THE FULL-BUILD SESSION EXISTS: /project/flyspeck-candle-runs/v415-action295-corrected-ledger-continuation-dev-001
+  (previous worker, state after build action 295 of 297 actions numbered 0..296; linked as ckpt/direct295; restore:
+  ROOT=/project/flyspeck-candle-runs/nonpromotable-dev-link-cc36ecadd-1109fdf-attempt-001 bin/live.sh start QD direct295,
+  ready after 88 s by the session log).  Its answers (log live/old/QD.1797832283/log):
+    QAX axioms=3
+    QCONST the_kepler_conjecture yes
+    QCONST the_nonlinear_inequalities yes
+    QCONST import_tame_classification yes
+    QCONST tame yes
+    QCONST PlaneGraphs yes
+    QCONST iso_fgraph yes
+    QCONST tame_archive_lists yes
+    QCONST archive yes
+    QCONST deserialization yes
+    QCONST Cexp_mul no
+    QCONST cval_sum no
+    QACTIONS events=296
+    QLOADED files=336
+    QDESER no deserialization axiom
+    QMAIN hyps=0 |- import_tame_classification /\ the_nonlinear_inequalities
+  So: 3 axioms, no deserialization axiom, every constant of the final statement, and the theorem
+  The_kepler_conjecture.tame_nonlinear_imp_kepler_conjecture.  The last action (nonlinear/mk_all_ineq.hl) is what the
+  previous worker ran with the legacy import (axiom `deserialization`, 4 axioms; post-296 checkpoint
+  v421-action296-validation-recovery-dev-001; v419's time.txt: 3:11:28 elapsed, max RSS 18 GB).
+- Kernel.compute is NOT loaded there, but `loads "/project/flyspeck-candle-nlwork/root1/candle/compute.ml"` works
+  (45 s after the session was ready, axioms still 3; `loadt` does not exist in that session, and a
+  relative path fails: the session's directory has no candle/).
+- Arithmetic speed of Kernel.compute, same benchmark: full-build session 0.94 s, NL base nlbase5 0.73 s.
+  So the full-build session has the fast arithmetic of the NL lineage (a cold core of the dev runtime needed 79-93 s
+  for the NL benchmark that takes 4.5 s in the NL base, section of 19 Dec).
+- MY NL BASE nlbase5 IS NOT A FULL BUILD: QACTIONS events=170, no constant import_tame_classification, no
+  tame_archive_lists (log live/old/Q1.1797832560/log is the benchmark session; the query output is in the session before it).
+  A replay of the certificates in the nlbase5 lineage would therefore NOT lead to the Kepler theorem in one session:
+  the single-session work must be done in the full-build session.
+NOT TRIED: loading Solovyev's theory, the previous worker's stock-base support files and my checker sources
+(nl0 .. v4f) into the full-build session; running mk_all_ineq.hl with proved theorems in place of the import;
+the tame scripts on Flyspeck's own constants there.

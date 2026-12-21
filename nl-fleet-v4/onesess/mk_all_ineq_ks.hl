@@ -1,0 +1,468 @@
+(* ========================================================================== *)
+(* FLYSPECK - BOOK FORMALIZATION                                              *)
+(*                                                                            *)
+(* Chapter: nonlinear inequalities                                            *)
+(* Author:  Thomas Hales     *)
+(* Date: 2013-01-28                                                           *)
+(* ========================================================================== *)
+
+(*
+Needs genera/serialization.hl for the reconstruction of nonlinear
+ inequalities.  Before it loads, serialization needs to be turned on:
+
+Unix.putenv "FLYSPECK_SERIALIZATION" "1";;
+
+The main result is the_nonlinear_inequalities
+ |- the_nonlinear_inequalities
+
+*)
+
+(* generate all theorems of terms in !Ineq.ineqs from a single assumption `prepared_nonlinear:bool`,
+   defined as the conjunction of all inequalities in prep.hl
+
+   nonlinear_imp_the_nonlinear_inequalities:
+   nonlinear ==> the_nonlinear_inequalities
+
+   prepared_nonlinear_imp_nonlinear:
+   We also show |- prepared_nonlinear |- nonlinear
+
+   prepared_nonlinear:
+   We also show |- prepared_nonlinear.
+
+ *)
+
+#flyspeck_needs "general/serialization.hl";;
+#flyspeck_needs "nonlinear/prep.hl";;
+#flyspeck_needs "nonlinear/break_case_type.hl";;
+#flyspeck_needs "nonlinear/break_case_log.hl";;
+#flyspeck_needs "nonlinear/break_case_exec.hl";;
+
+module Mk_all_ineq = struct
+
+  open Optimize;;
+  open Hales_tactic;;
+
+  (* Keep the intended Lib.report semantics even when a transitive open
+     exposes the pre-repair Hales_tactic binding from a focused checkpoint. *)
+  let candle_mk_all_report s =
+    let candle_mk_all_report_string = Format.print_string s in
+    let candle_mk_all_report_newline = Format.print_newline () in
+      ();;
+
+let assume_the_nonlinear_inequalities = 
+    Serialization.canonize_thm 
+    (MESON[] `the_nonlinear_inequalities ==> the_nonlinear_inequalities`);;
+
+let check_nonlinear_md5 = 
+  Serialization.simple_digest_thm assume_the_nonlinear_inequalities = 
+  "1f054717131cf915bd8cc95ab7b645c3" ||
+  failwith "the_nonlinear_inequalities surface digest mismatch";;
+
+(* ********************************************************************** *)
+(* relate `nonlinear` to `the_nonlinear_inequalities` *)
+(* ********************************************************************** *)
+
+(* from break_case_exec.hl *)
+
+let rec get_const_names tm = 
+    match tm with       
+        Var(s,t) -> []
+      | Const(s,t) ->  [s] 
+      | Comb (t1,t2) -> get_const_names t1 @ get_const_names t2 
+      | Abs (t1,t2) -> get_const_names t1 @ get_const_names t2 ;;
+
+let rec all_const_name P = 
+    function
+      | Abs(_,t) -> all_const_name P t
+      | Comb(u,v) -> all_const_name P u && all_const_name P v
+      | Var _ -> true
+      | Const(s,_) -> P s;;
+
+let some_const_name P t = not (all_const_name (not o P) t);;
+
+let has_quad t = some_const_name (fun s -> mem s ["enclosed";"tauq"]) t;;
+
+let quad_enclosed = 
+  let has_quad_idq = filter (fun idq -> has_quad idq.ineq) !Ineq.ineqs in
+    setify (fun x y -> String.compare x y <= 0)
+      (map (fun idq -> idq.idv) has_quad_idq);;
+    
+let disregard = quad_enclosed;;
+
+let get_ineq s = (find (fun t -> t.idv = s) !Ineq.ineqs).ineq;;
+
+let deprecated_quad_inequalities = 
+  let ineql = map get_ineq quad_enclosed in
+  let ineq_conj = end_itlist (curry mk_conj) ineql in
+    new_definition (mk_eq (`deprecated_quad_inequalities:bool`,ineq_conj));;
+
+let the_nonlinear_inequalities = new_definition'
+  `the_nonlinear_inequalities <=>
+  (pack_nonlinear_non_ox3q1h /\ ox3q1h /\ 
+     main_nonlinear_terminal_v11 /\ lp_ineqs /\ pack_ineq_def_a /\
+    kcblrqc_ineq_def)`;;
+
+let mk_nonlinear() = 
+  let ineqs = filter (fun t -> not (mem t.idv (disregard))) !Ineq.ineqs in
+  let ineql = map (fun idv -> idv.ineq) ineqs in
+  let ineq_conj = end_itlist (curry mk_conj) ineql in
+  let d = new_definition (mk_eq (`nonlinear:bool`,ineq_conj)) in
+    d;;
+
+let get_nonlinear = 
+  let th = mk_nonlinear() in
+  let ineqs = filter (fun t -> not (mem t.idv disregard)) !Ineq.ineqs in
+(*
+  let ineql = map (fun idv -> idv.ineq) ineqs in
+  let ineq_conj = end_itlist (curry mk_conj) ineql in
+  let th = new_definition (mk_eq (`nonlinear:bool`,ineq_conj)) in
+*)
+  let sl = map (fun ind -> ind.idv) ineqs in
+  let th1 = UNDISCH (MATCH_MP (TAUT `(a <=> b) ==> (a ==> b)`) th) in
+  let co1 thm = if (is_conj (concl thm)) then CONJUNCT1 thm else thm in
+    fun s ->
+      let i = index s sl in
+      let th2 = funpow i CONJUNCT2 th1 in
+	co1 th2;;
+
+let kcblrqc_ineq_s = 
+  ["6184614449"; "6988401556"; "4667071578"; "8519146937"; "3296257235";
+   "5490182221"; "5735387903"; "3862621143 side"; "8293089898"; "2513405547";
+   "6404645741"; "1968758929"; "6723997360"; "3253650737"; "8425800388";
+   "2608321088x"; "1611600345x"; "2327525027"; "3508342905"; "5429228381";
+   "9893763499"; "8384429938"; "6078657299"; "3287695934"; "2570626711";
+   "4652969746 2"; "4652969746 1"; "JNTEFVP 1"];;
+
+let pack_ineq_s = 
+  let has_packid = (fun t -> not(intersect ["UKBRPFE";"WAZLDCD";"BIEFJHU"] (Ineq.flypaper_ids t) = [])) in
+  let idl = (filter has_packid !Ineq.ineqs) in
+  let tml = map (fun t -> t.idv) idl in
+    tml;;
+
+let get_main_nonlinear_s = 
+  let is_main = function 
+    | Main_estimate -> true
+    | _ -> false in
+  let has_main ind = 
+    exists (is_main) ind.tags in
+  let main_ineq_data1 = 
+    filter has_main (!Ineq.ineqs) in
+  let id = map (fun t-> t.idv) main_ineq_data1 in
+    id;;
+
+let main_nonlinear = 
+  let is_main = function 
+    | Main_estimate -> true
+    | _ -> false in
+  let has_main ind = 
+    exists (is_main) ind.tags in
+  let main_ineq_data1 = 
+    filter has_main (!Ineq.ineqs) in
+  let id = map (fun t-> t.idv) main_ineq_data1 in
+  let main_ineq_data = map (fun t -> hd(Ineq.getexact t)) id in
+  let ineql = map (fun ind -> ind.ineq) main_ineq_data in
+  let sl = map (fun ind -> ind.idv) main_ineq_data in
+  let main_ineq_conj = end_itlist (curry mk_conj) ineql in
+  let th = new_definition (mk_eq (`main_nonlinear_terminal_v11:bool`,main_ineq_conj)) in
+    th;;
+
+let lp_ineqs_s =
+  let check_lp_tags =
+    let rec check tags =
+      match tags with
+	| Lp :: _ -> true
+	| Tablelp :: _ -> true
+	| Lp_aux _ :: _ -> true
+	| h :: t -> check t
+	| [] -> false in
+      fun ineq -> check ineq.tags in
+  let ineq_ids = ["6170936724"] in
+  let lp_ineqs = filter (fun ineq -> check_lp_tags ineq || mem ineq.idv ineq_ids) !Ineq.ineqs in
+    map (fun t -> t.idv) lp_ineqs;;
+
+(*
+mem "9563139965D" lp_ineqs_s;;
+st 5 [`lp_ineqs`];;
+*)
+
+let ox3q1h_s = 
+  let idvs = map (fun t -> t.idv) (!Ineq.ineqs) in
+  let getprefix idv = filter (fun t -> (String.length idv <= String.length t) &&
+			     (String.sub t 0 (String.length idv) = idv)) idvs in
+    getprefix "OXLZLEZ 6346351218";;
+
+let packing_ineq_data = Merge_ineq.packing_ineq_data;;
+
+let packing_ineq_data_s = map (fun t -> t.idv) packing_ineq_data;;
+
+let mk_pack_nonlinear = 
+  let ineql = map (fun idv -> idv.ineq) packing_ineq_data in
+  let packing_ineq_conj = end_itlist (curry mk_conj) ineql in
+  let th = new_definition (mk_eq (`pack_nonlinear_non_ox3q1h:bool`,packing_ineq_conj)) in
+    th;;
+
+let dequad xs = filter (fun s -> not (mem s quad_enclosed)) xs;;
+
+(* Combine all nonlinear inequalities related to linear programs into one definition *)
+let lp_ineqs_def =
+  let check_lp_tags =
+    let rec check tags =
+      match tags with
+	| Lp :: _ -> true
+	| Tablelp :: _ -> true
+	| Lp_aux _ :: _ -> true
+	| h :: t -> check t
+	| [] -> false in
+      fun ineq -> check ineq.tags in
+  let ineq_ids = ["6170936724"] in
+  let lp_ineqs = filter (fun ineq -> 
+	not (mem ineq.idv Tame_lemmas.deprecated_quads) &&
+	(check_lp_tags ineq || mem ineq.idv ineq_ids)) !Ineq.ineqs in
+  let lp_tms = setify Term.(<) (map (fun t -> t.ineq) lp_ineqs) in
+  let lp_tm = end_itlist (curry mk_conj) lp_tms in
+    new_definition (mk_eq (`lp_ineqs:bool`, lp_tm));;
+
+let nonlinear_imp_the_nonlinear_inequalities = Prove_by_refinement.prove_by_refinement(
+  `nonlinear ==> the_nonlinear_inequalities`,
+  (* {{{ proof *)
+  [
+  REWRITE_TAC[the_nonlinear_inequalities];
+  REPEAT WEAKER_STRIP_TAC;
+  nCONJ_TAC 5;
+    ASM_REWRITE_TAC[Tame_lemmas.kcblrqc_ineq_def];
+    BY(ASM_SIMP_TAC (map get_nonlinear (dequad kcblrqc_ineq_s)));
+  nCONJ_TAC 4;
+    BY(REWRITE_TAC (Ysskqoy.pack_ineq_def_a :: map get_nonlinear pack_ineq_s));
+  nCONJ_TAC 3;
+    ASM_REWRITE_TAC[];
+    BY(ASM_SIMP_TAC ((* Lp_ineqs. *) lp_ineqs_def :: map get_nonlinear (dequad lp_ineqs_s)));
+  nCONJ_TAC 2;
+    BY(REWRITE_TAC (main_nonlinear :: map get_nonlinear get_main_nonlinear_s));
+  nCONJ_TAC 1;
+    BY(REWRITE_TAC (Merge_ineq.ox3q1h() :: map get_nonlinear ox3q1h_s));
+  ASM_REWRITE_TAC[];
+  BY(REWRITE_TAC (mk_pack_nonlinear :: map get_nonlinear packing_ineq_data_s))
+  ]);;
+  (* }}} *)
+
+(* ********************************************************************** *)
+(* relate prep.hl to `nonlinear` *)
+(* ********************************************************************** *)
+
+let prep_ineqs = !Prep.prep_ineqs;;
+
+let mk_prepared_nonlinear = 
+  let ineql = map (fun idv -> idv.ineq) (prep_ineqs) in
+  let ineq_conj = end_itlist (curry mk_conj) ineql in
+  let _ = new_definition (mk_eq (`prepared_nonlinear:bool`,ineq_conj)) in
+    ();;
+
+let get_prep_nonlinear = 
+  let sl = map (fun ind -> ind.idv) prep_ineqs in
+  let ineql = map (fun ind -> ind.ineq) (prep_ineqs) in
+  let ineq_conj = end_itlist (curry mk_conj) ineql in
+  let th = new_definition (mk_eq (`prepared_nonlinear:bool`,ineq_conj)) in
+  let th1 = UNDISCH (MATCH_MP (TAUT `(a <=> b) ==> (a ==> b)`) th) in
+  let co1 thm = if (is_conj (concl thm)) then CONJUNCT1 thm else thm in
+    fun s ->
+      let i = index s sl in
+      let th2 = funpow i CONJUNCT2 th1 in
+	co1 th2;;
+
+let hasprefix s sl = filter (fun t -> (String.length s <= String.length t) &&
+			     (String.sub t 0 (String.length s) = s)) (sl);;
+
+let get_all_prep_nonlinear = 
+  let sl = map (fun ind -> ind.idv) prep_ineqs in
+  let ineql = map (fun ind -> ind.ineq) (prep_ineqs) in
+  let ineq_conj = end_itlist (curry mk_conj) ineql in
+  let th = new_definition (mk_eq (`prepared_nonlinear:bool`,ineq_conj)) in
+  let th1 = UNDISCH (MATCH_MP (TAUT `(a <=> b) ==> (a ==> b)`) th) in
+  let co1 thm = if (is_conj (concl thm)) then CONJUNCT1 thm else thm in
+  let c i thm = co1 (funpow i CONJUNCT2 thm) in
+  let get s = c (index s sl) th1 in
+    fun s ->
+      let ps = "prep-"^s in
+      try [get ps] with
+	  Failure _ -> 
+	    (let s' = ps^" split(" in
+	     let ssl = hasprefix s' sl in
+	       map get ssl);;
+	    
+let example1 = get_all_prep_nonlinear  "GLFVCVK4a 8328676778";;
+
+(* This follows the same sequence in the module Optimize that is used to generate the inequalities
+   in prep.hl, finishing off the last step of the proof with a rewrite. *)
+
+let prove_ineq s = 
+  let DSPLIT_TAC i = DISCH_TAC THEN (Optimize.SPLIT_H0_TAC i) in
+  let LET_ELIM_TAC = CONV_TAC (REDEPTH_CONV let_CONV) in
+  let is_xconvert tags = mem Xconvert tags in
+  let is_branch tags = mem Branching tags in
+  let PNONL = `prepared_nonlinear:bool` in
+  let idq = hd(Ineq.getexact s) in
+  let (s',tags,inq) = idq_fields idq in
+  let candle_mk_all_reported = candle_mk_all_report s' in
+  let _ = (s = s') || failwith "prove_ineq: wrong ineq" in 
+  let thml = get_all_prep_nonlinear s in
+    try (s,Hol_pervasives.prove(mk_imp(PNONL,inq),
+	  LET_ELIM_TAC THEN
+	    EVERY (map DSPLIT_TAC (get_split_tags idq)) THEN 
+	    EVERY
+	    [LET_ELIM_TAC;
+	     PRELIM_REWRITE_TAC;
+	     if (is_branch tags) then BRANCH_TAC else ALL_TAC;
+	     if (is_xconvert tags) then X_OF_Y_TAC else ALL_TAC;
+	     if (is_branch tags && not(is_xconvert tags)) then SERIES3Q1H_5D_TAC else ALL_TAC;
+	     STYLIZE_TAC;
+	     WRAPUP_TAC;
+	     REWRITE_TAC (thml);
+            ]))
+    with Failure m ->
+      let m' = ("NOT FOUND:"^s^" "^m) in
+      let candle_mk_all_reported_failure = candle_mk_all_report m' in
+        (m',TRUTH);;
+
+
+let process s = 
+    let idq = hd(Ineq.getexact s) in
+      Optimize.preprocess_split_idq idq;;
+
+
+(*
+let example2 = map prove_ineq  ["GLFVCVK4a 8328676778";"4750199435";"GLFVCVK4 2477216213 y4supercrit"];;
+prove_ineq "5550839403 delta";;
+prove_ineq;;
+let v = process "5550839403 delta";;
+map (fun (_,_,t) -> t) v;;
+get_all_prep_nonlinear "5550839403 delta";;
+*)
+
+
+let exec() = 
+  let ineqs = filter (fun t -> not (mem t.idv disregard)) !Ineq.ineqs in
+  let sl = map (fun t -> t.idv) ineqs in
+    map prove_ineq sl;;
+
+let exec_results = exec();;
+
+let _ =
+  filter (fun (_,t) -> t = TRUTH) exec_results = [] ||
+  failwith "failed nonlinear implication reconstruction";;
+
+let prepared_nonlinear_imp_nonlinear = 
+  let inn = map (fun (_,x) -> UNDISCH x) exec_results in
+  let ineq_nn = end_itlist (CONJ) inn in
+  let def = mk_nonlinear() in
+    EQ_MP (SYM def) ineq_nn;;
+
+(* (* tests for quads: *)
+has_quad (concl main_nonlinear);;
+has_quad (concl Lp_ineqs.lp_ineqs_def);;
+has_quad (concl (Merge_ineq.ox3q1h()));;
+has_quad (concl mk_pack_nonlinear);;
+*)
+
+(* ********************************************************************** *)
+(* code to prove |- prepared_nonlinear *)
+(* ********************************************************************** *)
+
+
+
+(* slow, forced use of serialization. *)
+(* ONE-SESSION VARIANT (onesess/mk_all_ineq_ks.hl): ks_prove_prep (onesess/ks_step3.ml) in place of
+   Break_case_exec.prove_prep: the same reconstruction, every leaf a theorem proved and kept in this session.
+   Serialization is not forced on (the original needs it for the import only). *)
+let ks_visits_before = !Break_case_exec.candle_nonlinear_iarg_leaf_visits;;
+let ks_imports_before = !Serialization.nonlinear_legacy_import_attempts;;
+let ks_axioms_before = length (axioms ());;
+let ks_reset_leaf_counters = (ks_leaves_kept := 0; ks_leaves_imported := 0);;
+
+let prep_nonlinear_thml  =
+    let v = map ks_prove_prep Break_case_exec.all_idv in
+       v;;
+
+let _ = 
+  filter  (fun (_,t) -> t = TRUTH) prep_nonlinear_thml = [] ||
+   failwith "failed prep cases";;
+
+(* The 7,479 Iarg_leaf tokens in break_case_log.hl are a source inventory,
+   not the number traversed here: all_idv also contains cases that deliberately
+   use get_iarg's default leaf, and the log contains a duplicate label.  Derive
+   the traversal contract from the exact authenticated selected iargs instead
+   of conflating those two counts. *)
+let rec candle_mk_all_iarg_leaf_count = function
+    Iarg_bisect (_,left,right) ->
+      candle_mk_all_iarg_leaf_count left +
+      candle_mk_all_iarg_leaf_count right
+  | Iarg_leaf _ -> 1
+  | Iarg_facet (_,_,_,residual) ->
+      candle_mk_all_iarg_leaf_count residual;;
+
+let candle_mk_all_expected_iarg_leaf_visits =
+  List.fold_left
+    (fun total idv ->
+       total +
+       candle_mk_all_iarg_leaf_count (Break_case_exec.get_iarg idv))
+    0 Break_case_exec.all_idv;;
+
+let _ =
+  candle_mk_all_expected_iarg_leaf_visits > 0 &&
+  !Break_case_exec.candle_nonlinear_iarg_leaf_visits - ks_visits_before =
+    candle_mk_all_expected_iarg_leaf_visits ||
+  failwith "nonlinear serialized leaf coverage mismatch";;
+
+(* ONE-SESSION VARIANT: in place of "23242 legacy imports": 23242 kept leaves, no import, no new axiom *)
+let _ = ks_step3_check ks_visits_before ks_imports_before ks_axioms_before;;
+
+let prep_thms = map (fun s -> assoc s prep_nonlinear_thml) 
+  (map (fun t -> t.idv) !Prep.prep_ineqs);;
+
+let get_prep_thm s = assoc s prep_nonlinear_thml;;
+
+(* let delta_ineq = Break_case_exec.delta_ineq;; *)
+
+let delta_ineq_thm = prove_by_refinement(
+  `delta_ineq_v6`,
+  (* {{{ proof *)
+  [
+  REWRITE_TAC[Break_case_exec.delta_ineq];
+  REWRITE_TAC[get_prep_thm "prep-2327525027";get_prep_thm "prep-4092227918"];
+  INTRO_TAC (get_prep_thm "prep-7823243247") [];
+  INTRO_TAC (get_prep_thm "prep-5744538693") [];
+  BY(SIMP_TAC[arith `d * -- &1 < &0 <=> &0 < d`])
+  ]);;
+  (* }}} *)
+
+let prepared_nonlinear = 
+  let ineql = map (fun idv -> idv.ineq) (prep_ineqs) in
+  let ineq_conj = end_itlist (curry mk_conj) ineql in
+  let pn = new_definition (mk_eq (`prepared_nonlinear:bool`,ineq_conj)) in
+  let prep_conj =  
+    PROVE_HYP delta_ineq_thm (end_itlist (CONJ) (map UNDISCH_ALL prep_thms)) in
+     EQ_MP (SYM pn) prep_conj;;
+
+let the_nonlinear_inequalities = prove_by_refinement(
+  `the_nonlinear_inequalities`,
+  (* {{{ proof *)
+  [
+  MATCH_MP_TAC nonlinear_imp_the_nonlinear_inequalities;
+  ASSUME_TAC prepared_nonlinear;
+  BY(REWRITE_TAC[prepared_nonlinear_imp_nonlinear])
+  ]);;
+  (* }}} *)
+
+(*
+
+ the_nonlinear_inequalities
+val the_nonlinear_inequalities : thm = |- the_nonlinear_inequalities
+
+*)
+
+let check_the_nonlinear_inequalities_md5 = 
+  Serialization.simple_digest_thm 
+    (Serialization.canonize_thm the_nonlinear_inequalities) = 
+  "e607b9e5e7f4c495236c6546d6889963" ||
+  failwith "the_nonlinear_inequalities theorem digest mismatch";;
+
+ end;;
