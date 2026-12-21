@@ -1,0 +1,1 @@
+print_endline ("KS_REHEARSAL_END axioms=" ^ string_of_int (length (axioms ())) ^ " hyps=" ^ string_of_int (length (hyp Mk_all_ineq.the_nonlinear_inequalities)) ^ " concl=" ^ string_of_term (concl Mk_all_ineq.the_nonlinear_inequalities));;

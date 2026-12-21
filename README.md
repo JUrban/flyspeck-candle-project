@@ -97,6 +97,18 @@ execution.
 - `scripts/test-producer-resume.sh`: destructive-process restart smoke test.
 - `scripts/run-restartable-flyspeck-export.sh`: resumable real-build exporter
   and compiled replay supervisor.
+- `nl-fleet-v4/` (branch `claude/nl-v4-fleet-and-tame`, December 2026): the
+  nonlinear inequalities proved natively in Candle with a reflected checker.
+  Start at `nl-fleet-v4/reports/REPORT.md`; working notes in
+  `nl-fleet-v4/NOTES.md`.  `nl-fleet-v4/onesess/NOTES.md` covers the effort to
+  have the whole proof, up to `the_kepler_conjecture`, in one full-build
+  session.
+- `tame-candle/` (same branch): the tame-graph classification natively in
+  Candle.  Start at `tame-candle/REPORT.md`; the port to Flyspeck's own
+  constants is in `tame-candle/port/`.
+  These two directories are copies of work areas outside this repository; what
+  they claim and what they do not is stated in their own reports, and they are
+  not part of the v1.3 gate evidence described above.
 
 New supervised runs default to uncompressed DMTCP images because the producer
 retains only its latest image and the installed DMTCP documents substantially
