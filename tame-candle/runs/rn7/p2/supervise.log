@@ -1,0 +1,10 @@
+2026-12-20T01:01:03Z starting the driver (available 111G)
+2026-12-20T13:06:59Z available 15G < 17: session TP2 and the driver stopped
+2026-12-20T13:07:00Z driver exit 143 (shed=1)
+2026-12-20T13:10:20Z starting the driver (available 35G)
+2026-12-20T13:15:38Z available 16G < 17: session TP2 and the driver stopped
+2026-12-20T13:15:38Z driver exit 143 (shed=1)
+2026-12-20T13:20:29Z starting the driver (available 35G)
+2026-12-20T19:16:24Z available 16G < 17: session TP2 and the driver stopped
+2026-12-20T19:16:24Z driver exit 143 (shed=1)
+2026-12-20T19:26:14Z starting the driver (available 34G)

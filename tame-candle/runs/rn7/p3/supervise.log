@@ -1,0 +1,13 @@
+2026-12-20T00:57:04Z starting the driver (available 126G)
+2026-12-20T11:43:05Z available 17G < 19: session TP3 and the driver stopped
+2026-12-20T11:43:05Z driver exit 143 (shed=1)
+2026-12-20T11:47:55Z starting the driver (available 34G)
+2026-12-20T11:48:46Z driver exit 143 (shed=0)
+2026-12-20T11:49:06Z STOP file
+2026-12-20T18:25:43Z starting the driver (available 32G)
+2026-12-20T19:08:37Z available 18G < 19: session TP3 and the driver stopped
+2026-12-20T19:08:37Z driver exit 143 (shed=1)
+2026-12-20T19:26:27Z starting the driver (available 31G)
+2026-12-20T19:45:48Z available 18G < 19: session TP3 and the driver stopped
+2026-12-20T19:45:48Z driver exit 143 (shed=1)
+2026-12-20T19:48:08Z starting the driver (available 36G)

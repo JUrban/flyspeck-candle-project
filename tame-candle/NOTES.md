@@ -739,3 +739,21 @@ p2 2026-12-20T21:32:58Z chunk 204 pops 338,905,787 of 1,349,200,701.
     2026-12-20T19:16:24Z available 16G < 17: session TP2 and the driver stopped
     2026-12-20T19:16:24Z driver exit 143 (shed=1)
     2026-12-20T19:26:14Z starting the driver (available 34G)
+
+## 2026-12-21 05:08 UTC  REPORT.md: how the tame part was done (written to be pushed)
+
+The user asked on 21 Dec for a report about the tame work that can be pushed now.
+- REPORT.md is GENERATED: the text is REPORT.in.md, with {{key}} places; bin/tame_report.py fills them from the
+  run records (runs/rn7/*), the reference outputs (ref/*.out), the audit outputs and, for single measurements of
+  19-20 Dec, from the lines of this file and SPEED.md that recorded them.  It runs bin/rn7_parts_verify.py for
+  p = 3 and p = 2 and stops unless both end with exit 0.  Again:  python3 -I bin/tame_report.py
+- TO DO when a one-session run ends: do the closing steps, then change the wording about that run in
+  REPORT.in.md (sections 1, 8 and 10; the table of the summary is made in the script: F['table_status']) and
+  run the script again.
+- audit/cmparch.out and audit/cmpdefs.out: outputs of the two audit scripts, run again for the report.  Their last
+  lines:  "identical after normalisation: 92   different: 0   without a source definition: 2"  and  "ML files total 19715 ; same multiset of face lists as archive_all: True".
+  (audit/cmparch.py takes several minutes: it rebuilds a set inside a loop.)
+- In the git copy only (xz -9 of files of this directory that were left out of git for their size):
+  proof/rn_hints2.ml.xz, proof/rn_hints3.ml.xz, proof/rn_arch2s.ml.xz, runs/rebuild/rn_arch2f.ml.xz.
+- Records of the one-session runs p3 and p2 (drive.log, nohup.out, progress.tsv, state.json, supervise.log) are in
+  the git copy from now on, as snapshots of runs that are still going.

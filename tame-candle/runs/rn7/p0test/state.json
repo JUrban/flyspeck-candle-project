@@ -1,0 +1,9 @@
+{
+ "ckpts": [
+  "trun7_p0test_20"
+ ],
+ "started": true,
+ "p": 0,
+ "finished": true,
+ "result": "RN7RESULT hyps=0 axioms=3 hpos=501 pops=322945 |- covered (garch tri_archive) 0 (Seed 0)"
+}

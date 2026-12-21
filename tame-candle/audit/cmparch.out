@@ -1,0 +1,7 @@
+archive_all.ml entries 19715 distinct 19715
+Tri       9 graphs; found literally in archive_all:      9; index range (0, 8)
+Quad   1253 graphs; found literally in archive_all:   1253; index range (9, 1261)
+Pent  16080 graphs; found literally in archive_all:  16080; index range (1262, 17341)
+Hex    2373 graphs; found literally in archive_all:   2373; index range (17342, 19714)
+ML files total 19715 ; same multiset of face lists as archive_all: True
+archive_all by largest face size: {3: 9, 4: 1253, 5: 16080, 6: 2373}
