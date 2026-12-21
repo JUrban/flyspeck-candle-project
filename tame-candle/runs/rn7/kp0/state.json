@@ -1,0 +1,10 @@
+{
+ "ckpts": [
+  "trun7_kp0_20"
+ ],
+ "started": true,
+ "p": 0,
+ "kept": "KSCOV p=0 kept=1 axioms=3 |- covered (garch tri_archive) 0 (Seed 0)",
+ "finished": true,
+ "result": "RN7RESULT hyps=0 axioms=3 hpos=501 pops=322945 |- covered (garch tri_archive) 0 (Seed 0)"
+}

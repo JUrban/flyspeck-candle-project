@@ -1,0 +1,5 @@
+(* port: omap is already a constant of Flyspeck (Ssrfun.omap: omap f = obind (\x. SOME (f x))); the equations of
+   the definition in proof/layb8.ml are proved for it *)
+let omap = prove
+ (`(!f:A->B. omap f NONE = NONE) /\ (!(f:A->B) x. omap f (SOME x) = SOME (f x))`,
+  REWRITE_TAC[Ssrfun.omap; Ssrfun.obind; Ssrfun.oapp]);;

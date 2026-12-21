@@ -782,3 +782,40 @@ runs there now; the tame runs come after it, in the same session).  Development 
   proof files, with the pattern variables tgt/tgh/tgk of nine generated files renamed (tgt is a Flyspeck constant).
   port/load_port.sh SESSION [START_AT] sends them in order and stops at the first error (log port/load_port.log,
   outputs port/out/).
+- 2026-12-21 10:40 UTC  FIRST PASS IN KP (port/load_port.first.log): all 60 files went through; the only problems were names:
+  (1) omap (layb8.ml) is already a constant of Flyspeck (Ssrfun.omap, same meaning): the definition is replaced by
+      a proof of its two equations (port/patches/layb8.1.old/.new, applied by mkfiles.py);
+  (2) the variable lim in quotations of sp_layb22.ml / sp_layb23.ml is Flyspeck's constant lim: renamed to tgxlim
+      inside quotations only (lim is also an ML parameter and part of the driver's marker "lim=");
+  (3) rn7_opt.ml needs RUN7W_INVS of sp_layb23.ml: it now comes after sp_layb23 and rn7_lemmas_s in port/ORDER.
+  port/scan_clashes.py (constants of KP minus constants of the small session, against the identifiers of all
+  quotations) finds no other clash ("graph" is a type abbreviation in the quotations).
+- ARCHIVES (port/arch_bridge.ml): Flyspeck's literal is converted number by number (LIST_CONV three deep with a
+  table |- D_k _0 = k from Arith_num.NUM_THM and NUM_TO_NUMERAL_CONV): about 2 s for the 19715 graphs.
+  LESSON AGAIN: in Candle a TRANS, and REWR_CONV's check of its instance, cost time proportional to the terms
+  (no shortcut for identical subterms).  My first split proof (REWR_CONV of APPEND along the spine) did not end
+  in 9 minutes; the second builds |- APPEND [e1;..;en] l = e1 :: .. :: en :: l with free l by halving
+  (ks_app_lit, the method of rn7_list_enc in proof/rn7_opt.ml).
+- port/ks_cov.ml: ks_cov_add () keeps the result of a finished run by p; ks_tame_thm () gives
+  |- import_tame_classification from the four results, CLASSIFICATION4 and KS_ARCH_MEM; ks_kepler_thm nl gives
+  |- the_kepler_conjecture.  With ks_cov_assume := true (tests) missing results are assumptions.
+- port/port_all.sh SESSION = the whole port into a fresh full-build session (bridge, 87 signatures, 60 files,
+  archives); CLEAN REHEARSAL running in a new KP (log port/port_all.log).
+- 2026-12-21 10:54 UTC  CLEAN REHEARSAL PASSED (port/port_all.log, a fresh KP restored from ksnl_0):
+    2026-12-21T10:40:04Z KP begin
+    2026-12-21T10:40:06Z KP definition signatures: 87 names, same 87, different 0
+    2026-12-21T10:53:35Z KP 60 proof files loaded
+    2026-12-21T10:53:47Z KP arch_bridge: 12 s, error lines 0; KSARCH std: graphs=19715 hyps=0;KSARCH split: hyps=0 ;KSARCH_LOADED axioms=3;
+    2026-12-21T10:53:47Z KP port complete
+  60 of 60 proof files with "error lines 0" (port/load_port.log); the first pass is port/load_port.first.log.
+  KS_ARCH_SPLIT holds: Flyspeck's tame_archive_lists is literally tri ++ quad ++ pent ++ hex of the proof files
+  (same graphs, same order), so the runs can use their own archives and hints unchanged.
+- SHAPE OF THE END, checked in KP with the five missing facts as assumptions (port/final_shape_test.ml):
+    the_nonlinear_inequalities, covered (garch hex_archive) 3 (Seed 3), covered (garch pent_archive) 2 (Seed 2),
+    covered (garch quad_archive) 1 (Seed 1), covered (garch tri_archive) 0 (Seed 0)  |-  the_kepler_conjecture
+  (ks_kepler_thm; 3 axioms).  So in the full-build session the Kepler conjecture is reduced by a kernel theorem
+  to the NL theorem of the last build action and the four seed runs.
+- For the runs in the one session: bin/rn7_run2.py (= rn7_run.py + --root, --keep-result, a send that notices a
+  dead session, a liveness check after each checkpoint) and bin/rn7_supervise3.sh (= rn7_supervise2.sh for it;
+  exit 6 after three deaths at one checkpoint).  rn7_run.py / rn7_supervise2.sh are untouched (TP2, TP3 use them).
+  Test running: complete p = 0 in KP (runs/rn7/kp0, runs/rn7/kp0.out).

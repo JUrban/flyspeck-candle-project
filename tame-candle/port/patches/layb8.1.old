@@ -1,0 +1,2 @@
+let omap = new_recursive_definition option_RECURSION
+ `omap (f:A->B) NONE = NONE /\ omap f (SOME x) = SOME (f x)`;;

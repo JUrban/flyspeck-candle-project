@@ -118,3 +118,34 @@ have to be proved IN THAT SESSION (theorems cannot move between sessions; no par
 - Still to do for step 3: a full rehearsal in a spare session restored from ksnl_0 (ks_rehearsal := true: missing
   leaves from the legacy import, there only), to see that mk_all_ineq_ks.hl runs to the end in this environment
   (Solovyev's library and my NL sources loaded, which the previous worker's action-296 run did not have).
+
+## 2026-12-21 11:00 UTC  Where the whole plan stands, and what is still to be done in K (in this order)
+
+DONE / RUNNING
+- Step 1 (NL checker into the full build): done, checkpoint ksnl_0.
+- Step 2 (replay of the 23,242 certificates in K): RUNNING under onesess/ks_supervise.sh (see above);
+  estimate by onesess/progress.py: estimate for the rest (wall per fleet second 1.00): 67.4 h -> about 2026-12-24 06:26 UTC.
+  756 of the 5,196 old-version records still needed a version 4 certificate at 10:38 UTC (side worker:
+  onesess/recert_worker.sh RC1 20 38; it waits while memory is short).
+- Step 3 (last build action with proved leaves): functions tested in K on 11 sources; FULL REHEARSAL RUNNING in
+  spare session KT (onesess/rehearse_step3.sh KT 14: leaves from the legacy import there; log onesess/rehearsal.log,
+  output onesess/rehearsal.out).
+- Step 4 (tame on Flyspeck's own constants): DONE AS A REHEARSAL in spare session KP, see
+  /project/flyspeck-candle-tame/NOTES.md (section "PORT TO FLYSPECK'S OWN CONSTANTS") and port/: the bridge of the
+  87 definition names (all signatures equal), the 60 proof files without error, the archive bridge, the final
+  steps.  A complete p = 0 run there gave the same 20 chunks as the small-session run at the same speed
+  (118.0 s against 116.0 s).  KERNEL THEOREM IN KP (port/final_shape_test.ml):
+      the_nonlinear_inequalities, covered (garch quad_archive) 1 (Seed 1), covered (garch pent_archive) 2 (Seed 2),
+      covered (garch hex_archive) 3 (Seed 3)  |-  the_kepler_conjecture          (3 axioms, p = 0 already proved)
+
+TO DO IN K, when the replay has ended (driver exit 0, log line "ALL DONE", final checkpoint ksnl_all):
+ a. Step 3: send onesess/ks_step3.ml (again: K holds an older copy), then onesess/mk_all_ineq_ks.hl with a long
+    time limit (the previous worker's run of the original file took 3 h 11 min); expect the line
+    "KSSTEP3 leaves_kept=23242 leaves_imported=0 legacy_import_attempts=0 ... axioms=3 ... rehearsal=no" and
+    Mk_all_ineq.the_nonlinear_inequalities : |- the_nonlinear_inequalities with no hypotheses; checkpoint (e.g. ks_nl).
+ b. Tame port: /project/flyspeck-candle-tame/port/port_all.sh K, then port/ks_cov.ml; checkpoint (e.g. kst_port).
+ c. The four runs, one after the other, each with --session K --root <the full-build ROOT> --keep-result and
+    --base = the last checkpoint before it (bin/rn7_supervise3.sh with SESSION=K; parameters of the runs that
+    worked: tame NOTES.md).  Order p = 0, 1, 3, 2.  After each: the driver's final checkpoint is the next --base.
+ d. ks_show "KEPLER" (ks_kepler_thm Mk_all_ineq.the_nonlinear_inequalities): must print hyps=0 axioms=3
+    |- the_kepler_conjecture.  Final checkpoint, restore check, report.

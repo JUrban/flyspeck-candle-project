@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""rn7_run2.py (rn7_run.py + PART runs, proof/rn7_slice.ml): chunked, resumable kernel run of the machine c_run7 (SPEED.md) with the chunk rules of
+"""rn7_run2.py = rn7_run.py for a run in the ONE SESSION of the Kepler proof (the full-build session), 21 Dec 2026.
+Differences from rn7_run.py (which the small-session runs TP2 / TP3 still use):
+  --root DIR         working directory of a restored session (the full-build session needs its own; default root1)
+  --keep-result      after rn7_finish: ks_cov_add () (port/ks_cov.ml) before the final checkpoint, so that the
+                     result survives the next run's rn7_start
+  send               written directly to the session's fifo (non-blocking open: a dead session is an error at once,
+                     not a blocked open), and the coordinator is asked every 30 s while waiting for the answer
+  checkpoint         the session must still run afterwards (exit 3 otherwise: the caller restores the checkpoint)
+Text of rn7_run.py:
+
+rn7_run.py: chunked, resumable kernel run of the machine c_run7 (SPEED.md) with the chunk rules of
 proof/rn7_lemmas.ml / rn7_driver.ml (RUNS.md's protocol without a reference table).
 
   rn7_run.py RUN --p P --hints FILE --arch-enc ML_EXPR [--session TC] [--base CKPT] [--d 17] [--limit 256] [--m 128]
@@ -13,7 +23,7 @@ with ok = 0 and no hint left is repeated with four times as many.  Checkpoints: 
 --ckpt-seconds and at the end.  When the stack is empty: rn7_finish () and the RN7RESULT line.
 The memory rule: no chunk is started below --min-avail GB available (the driver stops the session and exits 4;
 run the same command again later, it restores the last checkpoint)."""
-import argparse, json, os, re, subprocess, sys, time
+import argparse, fcntl, json, os, re, subprocess, sys, time
 
 N = '/project/flyspeck-candle-nlwork'
 T = '/project/flyspeck-candle-tame'
@@ -71,12 +81,47 @@ class Run:
         return r.returncode == 0 and 'NUM_PEERS=1' in r.stdout.replace(' ', '')
 
     def send(self, text, timeout, tag):
+        """the text and a marker line go to the fifo; returns the new part of the session log up to the marker
+        (ANSI colours removed, last 400 lines), or what there is after the time limit.  A dead session: exit 3."""
+        d = '%s/live/%s' % (N, self.a.session)
         f = '%s/send_%s.ml' % (self.dir, tag)
         open(f, 'w').write(text + '\n')
-        env = dict(os.environ, LINES_MAX='400', COLS='4000')
-        r = subprocess.run([N + '/bin/live.sh', 'send', self.a.session, f, str(timeout)], capture_output=True,
-                           text=True, env=env)
-        return r.stdout
+        mark = 'MARK sent-%d' % time.time_ns()
+        off = os.path.getsize(d + '/log')
+        try:
+            fd = os.open(d + '/in.fifo', os.O_WRONLY | os.O_NONBLOCK)
+        except OSError as e:
+            self.log('the fifo of %s has no reader (%s): the session is gone' % (self.a.session, e)); sys.exit(3)
+        try:
+            fcntl.fcntl(fd, fcntl.F_SETFL, fcntl.fcntl(fd, fcntl.F_GETFL) & ~os.O_NONBLOCK)
+            data = (text + '\nprint_endline "%s";;\n' % mark).encode()
+            while data:
+                data = data[os.write(fd, data):]
+        except BrokenPipeError as e:
+            self.log('the fifo of %s broke (%s)' % (self.a.session, e)); sys.exit(3)
+        finally:
+            os.close(fd)
+        t0 = time.time(); last_alive = t0; out = b''
+        with open(d + '/log', 'rb') as lf:
+            lf.seek(off)
+            while True:
+                chunk = lf.read()
+                if chunk:
+                    out += chunk
+                    if (mark + '\n').encode() in out or out.endswith(mark.encode()):
+                        break
+                else:
+                    time.sleep(0.2)
+                now = time.time()
+                if now - last_alive >= 30:
+                    last_alive = now
+                    if not self.alive():
+                        self.log('the session died while it was working on %s' % tag); sys.exit(3)
+                if now - t0 >= timeout:
+                    break
+        txt = re.sub(r'\x1b\[[0-9;]*m', '', out.decode('utf-8', 'replace'))
+        lines = [l[:4000] for l in txt.split('\n') if mark not in l]
+        return '\n'.join(lines[-400:])
 
     def restore(self):
         ck = self.state['ckpts'][-1] if self.state.get('ckpts') else self.a.base
@@ -85,7 +130,7 @@ class Run:
             os.makedirs(N + '/live/old', exist_ok=True)
             os.rename(d, '%s/live/old/%s.%d' % (N, self.a.session, int(time.time())))
         self.log('restoring %s into session %s' % (ck, self.a.session))
-        env = dict(os.environ, ROOT=N + '/root1')
+        env = dict(os.environ, ROOT=self.a.root)
         r = subprocess.run([N + '/bin/live.sh', 'start', self.a.session, ck], capture_output=True, text=True, env=env,
                            cwd=N)
         if 'ready' not in r.stdout:
@@ -105,7 +150,7 @@ class Run:
         if os.path.exists('%s/ckpt/%s' % (N, name)):
             return
         t0 = time.time()
-        env = dict(os.environ, ROOT=N + '/root1')
+        env = dict(os.environ, ROOT=self.a.root)
         r = subprocess.run([N + '/bin/live.sh', 'ckpt', self.a.session, name], capture_output=True, text=True, env=env,
                            cwd=N)
         ok = os.path.isdir('%s/ckpt/%s/checkpoint' % (N, name)) and 'dmtcp' in r.stdout
@@ -114,6 +159,9 @@ class Run:
         if ok:
             self.state.setdefault('ckpts', []).append(name)
             self.save()
+        time.sleep(3)
+        if not self.alive():
+            self.log('the session did not survive checkpoint %s' % name); sys.exit(3)
 
 
 def main():
@@ -121,6 +169,8 @@ def main():
     ap.add_argument('run'); ap.add_argument('--p', type=int, required=True)
     ap.add_argument('--hints', required=True); ap.add_argument('--arch-enc', required=True)
     ap.add_argument('--session', default='TC'); ap.add_argument('--base', default='trun7_base')
+    ap.add_argument('--root', default=N + '/root1', help='working directory for a restored session')
+    ap.add_argument('--keep-result', action='store_true', help='ks_cov_add () after rn7_finish (port/ks_cov.ml)')
     ap.add_argument('--d', type=int, default=17); ap.add_argument('--limit', type=int, default=256)
     ap.add_argument('--m', type=int, default=128); ap.add_argument('--give', type=int, default=128)
     ap.add_argument('--ckpt-seconds', type=float, default=1800.0)
@@ -141,13 +191,6 @@ def main():
                     'the base checkpoint trun7_baseb): a block is 2^BLK steps and --d counts BLOCKS')
     ap.add_argument('--mlim', type=int, default=0, help='with --blk: a chunk returns after the first block that '
                     'leaves more than MLIM entries in its stack segment (or none, or ok = 0)')
-    ap.add_argument('--part', default='', help='PART run (proof/rn7_slice.ml): the name of the part; --base must be '
-                    'the link checkpoint.  The session is made to hold part --part-j with rn7_part_start (unless it '
-                    'already holds it, as a restored checkpoint of this run does) and is finished with rn7_part_finish')
-    ap.add_argument('--part-j', type=int, default=0); ap.add_argument('--part-pops', type=int, default=0)
-    ap.add_argument('--part-hpos', type=int, default=0)
-    ap.add_argument('--part-end-pops', type=int, default=-1, help='the reference\'s pop counter at the end of the part')
-    ap.add_argument('--part-end-hpos', type=int, default=-1)
     a = ap.parse_args()
     R = Run(a)
     hints = read_hints(a.hints)
@@ -164,26 +207,7 @@ def main():
         R.log('loaded %s: %s' % (f, tail[:300]))
     st = R.session_state()
     started = R.state.get('started')
-    if a.part:
-        out = R.send('rn7_part_state ();;', 300, 'partstate')
-        m = re.search(r'RN7PARTSTATE name=(\S+) j=(\d+) parts=(\d+)', out)
-        if not m:
-            R.log('no RN7PARTSTATE line: %r' % out[-400:]); sys.exit(2)
-        if m.group(1) != a.part:
-            if R.state.get('ckpts'):
-                R.log('the restored checkpoint %s holds part %s, not %s' % (R.state['ckpts'][-1], m.group(1), a.part))
-                sys.exit(2)
-            out = R.send('rn7_part_start "%s" %d %d %d;;' % (a.part, a.part_j, a.part_pops, a.part_hpos), 900, 'partstart')
-            m = re.search(r'RN7PARTSTART name=%s j=%d entries=\d+ hash=\d+' % (re.escape(a.part), a.part_j), out)
-            if not m:
-                R.log('rn7_part_start failed: %r' % out[-500:]); sys.exit(2)
-            R.log(m.group(0))
-            R.state['part'] = m.group(0); R.save()
-        elif int(m.group(2)) != a.part_j:
-            R.log('the session holds part %s with j=%s' % (m.group(1), m.group(2))); sys.exit(2)
-        R.state['started'] = True; R.state['p'] = a.p; R.save()
-        st = R.session_state()
-    elif not started:
+    if not started:
         out = R.send('rn7_start %d (%s) %d %d;;' % (a.p, a.arch_enc, a.limit, a.m), 600, 'start')
         if 'RNINIT' not in out:
             R.log('rn7_start failed: %r' % out[-500:]); sys.exit(2)
@@ -251,22 +275,18 @@ def main():
         st = new; done += 1
         if time.time() - last_ck >= a.ckpt_seconds and st['segs'] > 0:
             R.checkpoint(st['k']); last_ck = time.time()
-    if st['segs'] == 0 and a.part:
-        out = R.send('rn7_part_finish ();;', 900, 'finish')
-        m = re.search(r'RN7PART name=%s j=%d of=\d+ proved=1 hyps=0 .*' % (re.escape(a.part), a.part_j), out)
-        R.log(m.group(0)[:600] if m else 'rn7_part_finish failed: %r' % out[-600:])
-        same = (st['pops'] == a.part_end_pops and st['hpos'] == a.part_end_hpos)
-        R.log('part end: pops %d hints %d; reference %d %d: %s' % (st['pops'], st['hpos'], a.part_end_pops,
-              a.part_end_hpos, 'THE SAME' if same else 'DIFFERENT'))
-        if m:
-            R.state['finished'] = True; R.state['result'] = m.group(0)[:2000]; R.state['end_as_reference'] = same
-            R.save()
-            R.checkpoint(st['k'])
-    elif st['segs'] == 0:
+    if st['segs'] == 0:
         out = R.send('rn7_finish ();;', 600, 'finish')
         m = re.search(r'RN7RESULT.*', out)
         R.log(m.group(0)[:600] if m else 'rn7_finish failed: %r' % out[-600:])
         R.log('hints consumed %d of %d' % (st['hpos'], len(hints)))
+        if m and a.keep_result:
+            out = R.send('ks_cov_add ();;', 600, 'keep')
+            k = re.search(r'KSCOV p=%d kept=\d+ axioms=3 .*' % a.p, out)
+            R.log(k.group(0)[:600] if k else 'ks_cov_add failed: %r' % out[-600:])
+            if not k:
+                sys.exit(2)
+            R.state['kept'] = k.group(0)[:600]
         if m:
             R.state['finished'] = True; R.state['result'] = m.group(0)[:2000]; R.save()
             R.checkpoint(st['k'])
