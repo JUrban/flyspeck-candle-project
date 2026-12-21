@@ -3,3 +3,8 @@
 2026-12-21T10:53:35Z KP 60 proof files loaded
 2026-12-21T10:53:47Z KP arch_bridge: 12 s, error lines 0; KSARCH std: graphs=19715 hyps=0;KSARCH split: hyps=0 ;KSARCH_LOADED axioms=3;
 2026-12-21T10:53:47Z KP port complete
+2026-12-21T13:35:25Z KT begin
+2026-12-21T13:35:28Z KT definition signatures: 87 names, same 87, different 0
+2026-12-21T13:52:15Z KT 60 proof files loaded
+2026-12-21T13:52:33Z KT arch_bridge: 18 s, error lines 0; KSARCH std: graphs=19715 hyps=0;KSARCH split: hyps=0 ;KSARCH_LOADED axioms=4;
+2026-12-21T13:52:34Z KT port complete (axioms=4)

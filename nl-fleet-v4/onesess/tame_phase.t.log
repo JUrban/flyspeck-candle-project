@@ -1,0 +1,25 @@
+2026-12-21T13:33:33Z KT REHEARSAL: base kt_nl, tag 't', extra driver arguments ''
+2026-12-21T13:33:33Z KT restoring kt_nl (available 62G)
+live KT ready
+total 3228596
+drwxrwxr-x 1 mptp mptp         90 Dec 21 13:55 .
+drwxrwxr-x 1 mptp mptp         20 Dec 21 13:55 ..
+-rw------- 1 mptp mptp 3306078265 Dec 21 13:55 ckpt_cake_d26a4556-40000-154c281508f8bb.dmtcp
+2026-12-21T13:55:57Z KT stage port done: checkpoint kstt_port
+2026-12-21T13:55:57Z KT run tk0: base kstt_port, results the session must keep already: ''
+RN7SUP finished
+2026-12-21T14:02:28Z KT stage tk0 done: checkpoint trun7_tk0_20
+ 1734.289 # KSFINAL tame hyps=3 axioms=4 |- import_tame_classification
+ 1734.309 # KSFINAL kepler hyps=3 axioms=4 |- the_kepler_conjecture
+ 1734.330 # KSFINAL axiom: deserialization
+ 1734.330 KSFINAL axiom: ?f. ONE_ONE f /\ ~ONTO f
+ 1734.330 KSFINAL axiom: !P x. P x ==> P ((@) P)
+ 1734.330 KSFINAL axiom: !t. (\x. t x) = t
+ 1734.342 # KSFINAL definition: |- the_kepler_conjecture <=>
+ 1734.378 #     KSFINAL end hyps=3 axioms=4 deserialization_axiom=YES
+total 3179960
+drwxrwxr-x 1 mptp mptp         90 Dec 21 14:05 .
+drwxrwxr-x 1 mptp mptp         20 Dec 21 14:05 ..
+-rw------- 1 mptp mptp 3256275042 Dec 21 14:05 ckpt_cake_d26a4556-40000-154c281508f8bb.dmtcp
+2026-12-21T14:05:53Z KT ALL DONE: |- the_kepler_conjecture in session KT, checkpoint kstt_kepler
+2026-12-21T14:07:33Z (note added by hand: the line 'ALL DONE' above is the end of REHEARSAL t: 3 hypotheses, 4 axioms, not the theorem)

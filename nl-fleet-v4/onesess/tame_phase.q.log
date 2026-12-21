@@ -1,0 +1,7 @@
+2026-12-21T13:00:16Z KQ REHEARSAL: base trun7_kp0_20, tag 'q', extra driver arguments '--ckpt-seconds 420'
+2026-12-21T13:00:16Z KQ run qk0: base trun7_kp0_20, results the session must keep already: ''
+RN7SUP finished
+2026-12-21T13:08:32Z KQ stage qk0 done: checkpoint trun7_qk0_20
+2026-12-21T13:08:32Z KQ run qk1: base trun7_qk0_20, results the session must keep already: '0'
+RN7SUP stop file
+2026-12-21T13:29:27Z KQ STOP: run qk1 not finished (supervisor exit 0)

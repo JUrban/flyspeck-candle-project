@@ -119,7 +119,10 @@ if ! done_stage final; then
     strip < $out | grep -a -q "KSFINAL kepler hyps=$FHYPS axioms=$AX |- the_kepler_conjecture" || { say "STOP: no final theorem line"; exit 2; }
     strip < $out | grep -a -q "KSFINAL end hyps=$FHYPS axioms=$AX deserialization_axiom=$DES" || { say "STOP: the final check line is not the expected one"; exit 2; }
     checkpoint kst${TAG}_kepler || { sleep 60; continue; }
-    echo "final kst${TAG}_kepler $(date -u +%FT%TZ)" >> $ST; say "ALL DONE: |- the_kepler_conjecture in session $S, checkpoint kst${TAG}_kepler"; break
+    echo "final kst${TAG}_kepler $(date -u +%FT%TZ)" >> $ST
+    if [ "$FHYPS" = 0 ] && [ "$AX" = 3 ]; then say "ALL DONE: |- the_kepler_conjecture in session $S, checkpoint kst${TAG}_kepler"
+    else say "REHEARSAL DONE (NOT the theorem: $FHYPS hypotheses, $AX axioms): checkpoint kst${TAG}_kepler"; fi
+    break
   done
 fi
 exit 0

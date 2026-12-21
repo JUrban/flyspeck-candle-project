@@ -201,3 +201,32 @@ TO DO IN K, when the replay has ended (driver exit 0, log line "ALL DONE", final
     2026-12-21T13:27:31Z chunk 7 pops 1835008 (+262144) hints 1588 (+407) stack 393 segs 1 100.4 s
   (stopped afterwards with the STOP file).  So: run after run, the check of kept results, and the recovery of a
   dead session from the run's own checkpoint all work in a full-build session.
+
+## 2026-12-21 14:08 UTC  The whole chain after step 3 rehearsed; the chain script waits for the replay
+- REHEARSAL t PASSED (spare session KT restored from kt_nl = the session with the rehearsed NL theorem, 4 axioms):
+    KS_TAG=t KS_BASE=kt_nl AXIOMS=4 KS_RUNS="k0" KS_FINAL_HYPS=3 onesess/tame_phase.sh KT 14 25
+  port after step 3: begin 2026-12-21T13:35:25Z,
+    2026-12-21T13:52:34Z KT port complete (axioms=4)
+  run tk0:  2026-12-21T13:58:43Z KSCOV p=0 kept=1 axioms=4 |- covered (garch tri_archive) 0 (Seed 0)
+  final step (the results for p = 1, 2, 3 ASSUMED, so 3 hypotheses; 4 axioms because of the rehearsed import):
+    KSFINAL kepler hyps=3 axioms=4 |- the_kepler_conjecture
+    KSFINAL end hyps=3 axioms=4 deserialization_axiom=YES
+  Stage file onesess/tame_phase.t.state, log onesess/tame_phase.t.log, output onesess/final_kepler.t.out.
+  So "Mk_all_ineq.the_nonlinear_inequalities" made by the variant file is accepted by the final step, and the port
+  loads on top of the last NL action.  Checkpoints kt_nl, kstt_port, trun7_tk0_20, kstt_kepler: REHEARSALS (4 axioms).
+- Free heap in KT after all of that (onesess/heapprobe.KT.out):
+    free space (median gap): 5.99 GB ; median pause 2.63 s
+  (6.53 GB before): step 3, the port and a run take about half a GB; the tame runs in K start with 5-6 GB free.
+- THE CHAIN SCRIPT RUNS: onesess/kepler_all.sh --wait-pid 199133 (background task of the Claude session; log
+  onesess/kepler_all.log):
+    2026-12-21T14:07:36Z start (pid 770370): last checkpoint ksnl_2592, waiting for the supervisor pid 199133
+  When the replay supervisor ends with state.json naming ksnl_all it runs onesess/step3_run.sh K 8 25 and then
+  onesess/tame_phase.sh K 8 25, without waiting for anybody.
+  AFTER A DEATH OF THE CLAUDE SESSION: one command, "cd /project/flyspeck-candle-nlwork; onesess/kepler_all.sh"
+  (no option): it starts the replay supervisor itself if the replay is not complete, then goes on.  Not together
+  with a separate ks_supervise.sh.
+- REHEARSAL u started in spare session KU (guard 20 GB so that it is shed before the small p = 2 run and long before K):
+    KS_TAG=u KS_BASE=kt_nl AXIOMS=4 KS_RUNS="k0 k1" KS_FINAL_HYPS=2 onesess/tame_phase.sh KU 20 30
+  with a stage file written by hand (port and p = 0 of rehearsal t): a COMPLETE p = 1 run in a full-build session
+  (about 10 hours), then the final step with 2 hypotheses.  Purpose: a whole long run with its checkpoints, and the
+  time ratio to the small session over a whole run.  Not on the critical path; stop it if memory is needed.

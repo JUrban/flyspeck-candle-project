@@ -60,3 +60,65 @@
 2026-12-21T10:53:04Z KP rn7_opt: 4 s, error lines 0, last marker: RN7_OPT_LOADED axioms=3
 2026-12-21T10:53:35Z KP rn_arch2f: 31 s, error lines 0, last marker: RN_ARCH_LOADED pent_archive 16080
 2026-12-21T10:53:35Z KP all files loaded
+2026-12-21T13:35:28Z KT begin (start at: first)
+2026-12-21T13:35:34Z KT mono1: 6 s, error lines 0, last marker: MONO1_LOADED
+2026-12-21T13:35:36Z KT mono2: 2 s, error lines 0, last marker: MONO2_LOADED
+2026-12-21T13:35:42Z KT mono3: 6 s, error lines 0, last marker: MONO3_LOADED
+2026-12-21T13:35:48Z KT mono4: 6 s, error lines 0, last marker: MONO4_LOADED
+2026-12-21T13:35:53Z KT enc: 5 s, error lines 0, last marker: ENC_LOADED
+2026-12-21T13:38:56Z KT tame2a_gen: 183 s, error lines 0, last marker: TAME2A_LOADED
+2026-12-21T13:41:51Z KT tame2b_gen: 175 s, error lines 0, last marker: TAME2B_LOADED
+2026-12-21T13:42:11Z KT hints0: 20 s, error lines 0, last marker: 
+2026-12-21T13:42:11Z KT drv: 0 s, error lines 0, last marker: DRV_LOADED
+2026-12-21T13:42:12Z KT layb1: 1 s, error lines 0, last marker: LAYB1_LOADED
+2026-12-21T13:42:14Z KT layb2: 1 s, error lines 0, last marker: LAYB2_LOADED
+2026-12-21T13:42:19Z KT layb3: 5 s, error lines 0, last marker: LAYB3_LOADED
+2026-12-21T13:42:19Z KT layb3b: 0 s, error lines 0, last marker: LAYB3B_LOADED
+2026-12-21T13:42:21Z KT layb4: 2 s, error lines 0, last marker: LAYB4_LOADED
+2026-12-21T13:42:28Z KT layb5: 7 s, error lines 0, last marker: LAYB5_LOADED
+2026-12-21T13:42:31Z KT layb6: 3 s, error lines 0, last marker: LAYB6_LOADED
+2026-12-21T13:42:36Z KT final0: 5 s, error lines 0, last marker: 
+2026-12-21T13:42:37Z KT layb7: 1 s, error lines 0, last marker: LAYB7_LOADED
+2026-12-21T13:42:39Z KT layb8: 2 s, error lines 0, last marker: LAYB8_LOADED
+2026-12-21T13:42:42Z KT layb9: 3 s, error lines 0, last marker: LAYB9_LOADED
+2026-12-21T13:43:22Z KT tame2c_gen: 40 s, error lines 0, last marker: TAME2C_LOADED
+2026-12-21T13:43:24Z KT layb10: 2 s, error lines 0, last marker: LAYB10_LOADED
+2026-12-21T13:43:42Z KT tab2: 18 s, error lines 0, last marker: 
+2026-12-21T13:43:44Z KT layb11: 2 s, error lines 0, last marker: LAYB11_LOADED
+2026-12-21T13:43:46Z KT layb12: 2 s, error lines 0, last marker: LAYB12_LOADED
+2026-12-21T13:43:47Z KT final2: 1 s, error lines 0, last marker: 
+2026-12-21T13:43:50Z KT rn_lemmas: 3 s, error lines 0, last marker: RN_LEMMAS_LOADED axioms=4
+2026-12-21T13:43:54Z KT rn_driver: 4 s, error lines 0, last marker: RN_DRIVER_LOADED
+2026-12-21T13:43:55Z KT rn_frontier: 1 s, error lines 0, last marker: RN_FRONTIER_LOADED
+2026-12-21T13:44:01Z KT rn_sub: 6 s, error lines 0, last marker: RN_SUB_LOADED axioms=4
+2026-12-21T13:44:02Z KT rn_setup_p0: 1 s, error lines 0, last marker: RN_SETUP_P0_LOADED
+2026-12-21T13:44:38Z KT rn_arch1s: 36 s, error lines 0, last marker: RN_ARCH_LOADED quad_archive 1253
+2026-12-21T13:46:10Z KT rn_arch3s: 92 s, error lines 0, last marker: RN_ARCH_LOADED hex_archive 2373
+2026-12-21T13:46:20Z KT tame2d_gen: 10 s, error lines 0, last marker: TAME2D_LOADED
+2026-12-21T13:46:21Z KT layb13: 1 s, error lines 0, last marker: LAYB13_LOADED
+2026-12-21T13:46:21Z KT sp_drv: 0 s, error lines 0, last marker: SP_DRV_LOADED
+2026-12-21T13:48:18Z KT sp_tame4_gen: 117 s, error lines 0, last marker: SP_TAME4_LOADED
+2026-12-21T13:48:21Z KT sp_layb14: 3 s, error lines 0, last marker: SP_LAYB14_LOADED
+2026-12-21T13:48:22Z KT sp_layb15: 1 s, error lines 0, last marker: SP_LAYB15_LOADED axioms=4
+2026-12-21T13:48:25Z KT sp_final: 3 s, error lines 0, last marker: SP_FINAL_LOADED
+2026-12-21T13:48:56Z KT sp_tame5_gen: 31 s, error lines 0, last marker: SP_TAME5_LOADED
+2026-12-21T13:48:58Z KT sp_layb16: 1 s, error lines 0, last marker: SP_LAYB16_LOADED axioms=4
+2026-12-21T13:49:57Z KT sp_tame6_gen: 59 s, error lines 0, last marker: SP_TAME6_LOADED
+2026-12-21T13:50:00Z KT sp_layb17: 2 s, error lines 0, last marker: SP_LAYB17_LOADED axioms=4
+2026-12-21T13:50:01Z KT sp_final6: 0 s, error lines 0, last marker: SP_FINAL6_LOADED
+2026-12-21T13:50:52Z KT sp_tame7_gen: 51 s, error lines 0, last marker: SP_TAME7_LOADED
+2026-12-21T13:50:57Z KT sp_layb18: 5 s, error lines 0, last marker: SP_LAYB18_LOADED axioms=4
+2026-12-21T13:50:58Z KT sp_final7: 1 s, error lines 0, last marker: SP_FINAL7_LOADED
+2026-12-21T13:51:01Z KT rn7_lemmas: 3 s, error lines 0, last marker: RN7_LEMMAS_LOADED axioms=4
+2026-12-21T13:51:06Z KT rn7_driver: 5 s, error lines 0, last marker: RN7_DRIVER_LOADED
+2026-12-21T13:51:08Z KT rn7_fast: 2 s, error lines 0, last marker: RN7_FAST_LOADED axioms=4
+2026-12-21T13:51:27Z KT sp_tame11_gen: 19 s, error lines 0, last marker: SP_TAME11_LOADED
+2026-12-21T13:51:27Z KT sp_layb22: 0 s, error lines 0, last marker: SP_LAYB22_LOADED axioms=4
+2026-12-21T13:51:28Z KT rn7_bounded: 1 s, error lines 0, last marker: RN7_BOUNDED_LOADED axioms=4
+2026-12-21T13:51:28Z KT rn7_hstr: 0 s, error lines 0, last marker: RN7_HSTR_LOADED
+2026-12-21T13:51:29Z KT rn7_arch: 1 s, error lines 0, last marker: RN7_ARCH_LOADED axioms=4
+2026-12-21T13:51:31Z KT sp_layb23: 2 s, error lines 0, last marker: SP_LAYB23_LOADED axioms=4
+2026-12-21T13:51:32Z KT rn7_lemmas_s: 1 s, error lines 0, last marker: RN7_LEMMAS_S_LOADED axioms=4
+2026-12-21T13:51:35Z KT rn7_opt: 3 s, error lines 0, last marker: RN7_OPT_LOADED axioms=4
+2026-12-21T13:52:15Z KT rn_arch2f: 40 s, error lines 0, last marker: RN_ARCH_LOADED pent_archive 16080
+2026-12-21T13:52:15Z KT all files loaded
