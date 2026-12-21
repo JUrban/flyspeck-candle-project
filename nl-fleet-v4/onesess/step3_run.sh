@@ -67,9 +67,12 @@ EOF
   fin=$(send $O/step3_q2.ml 300 | strip | grep -a -o "KSNL .*" | tail -n 1)
   say "$fin"
   [ "$fin" = "KSNL hyps=0 axioms=3 deserialization_axiom=no |- the_nonlinear_inequalities" ] || { say "STOP: not the expected theorem"; exit 2; }
+  [ -e ckpt/ks_nl ] && { mkdir -p ckpt/old; mv ckpt/ks_nl ckpt/old/ks_nl.$(date +%s); say "an older directory ckpt/ks_nl was set aside"; }
   bin/live.sh ckpt $S ks_nl >> $L 2>&1
   sleep 5
-  alive || { say "the session did not survive the checkpoint ks_nl (restore it)"; }
+  [ -n "$(find ckpt/ks_nl/checkpoint -maxdepth 1 -name 'ckpt_*.dmtcp' -size +0 2>/dev/null | head -n 1)" ] || {
+    say "STOP: the checkpoint ks_nl has no image (the session is left running; nothing recorded)"; exit 2; }
+  alive || { say "the session did not survive the checkpoint ks_nl (the image is complete: the next stage restores it)"; }
   python3 -I - <<PY
 import json, os
 p = '$O/state.json'; st = json.load(open(p)); st['ckpts'].append('ks_nl'); st['last_ckpt'] = 'ks_nl'

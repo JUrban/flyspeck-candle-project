@@ -1,0 +1,8 @@
+live KT ready
+2026-12-21T09:56:59Z KT started from ksnl_0 (available 27G)
+   98.357 #   KS_STEP3_LOADED axioms=3
+   98.465 # # KS_REHEARSAL_ON axioms=3
+2026-12-21T09:57:00Z KT sending mk_all_ineq_ks.hl
+2026-12-21T13:28:22Z KT send ended: KSSTEP3 lines 1, errors 0, still running 0
+12780.981 # KS_REHEARSAL_END axioms=4 hyps=0 concl=the_nonlinear_inequalities
+2026-12-21T13:28:23Z KT done (session left running)

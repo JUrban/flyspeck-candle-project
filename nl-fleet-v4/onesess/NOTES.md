@@ -165,3 +165,39 @@ TO DO IN K, when the replay has ended (driver exit 0, log line "ALL DONE", final
   the missing results and must show that number of hypotheses).  Planned rehearsal in KT when its step 3 has ended:
     checkpoint kt_nl; KS_TAG=t KS_BASE=kt_nl AXIOMS=4 KS_RUNS="k0 k1" KS_FINAL_HYPS=2 onesess/tame_phase.sh KT 14 25
   (port, p = 0 and p = 1 complete, about 10 hours, then the final step with p = 2, 3 assumed).
+
+## 2026-12-21 13:33 UTC  Step 3 rehearsed end to end; the later stages hardened and tested; heap of K does not grow
+- REHEARSAL OF STEP 3 PASSED (spare session KT = ksnl_0 + onesess/ks_step3.ml with ks_rehearsal on + the variant
+  file onesess/mk_all_ineq_ks.hl; leaves from the legacy import there).  From onesess/rehearsal.log / .out:
+    KSSTEP3 leaves_kept=0 leaves_imported=23242 legacy_import_attempts=23242 leaf_visits=7814 axioms=4 axioms_before=3 deserialization_axiom=YES rehearsal=YES
+    KS_REHEARSAL_END axioms=4 hyps=0 concl=the_nonlinear_inequalities
+  KSPREP lines 812, "KSPREP FAIL" 0, "NOT FOUND" 0; the digest check at the end of the file passed (no error line).
+  Duration of the file: 12682 s (2026-12-21T09:57:00Z to 2026-12-21T13:28:22Z); the first part (reconstruction of every inequality from
+  prepared_nonlinear) ran from second 98.465 to second 11375.056 of the session log, the rest is the second part
+  (the 812 prepared inequalities from their leaves, the definition, the final theorem).  In K the leaves are kept
+  theorems instead of imports, so the line must read leaves_kept=23242 leaves_imported=0 ... axioms=3 ... rehearsal=no
+  (that is what onesess/step3_run.sh requires).  Checkpoint of KT after it: ckpt/kt_nl (4 axioms: REHEARSALS ONLY).
+- HEAP OF K: a copy of ckpt/ksnl_2592 in a spare session (ks_list: KSLIST_END 2592 axioms=3) gives
+    free space (median gap): 6.53 GB ; median pause 2.08 s
+  the same 6.53 GB of free space as at ksnl_0: the kept theorems and the checker's tables do not eat the heap
+  (one step of the probe is 0.09 GB).  This was also the first restore of a checkpoint made during the replay.
+- HARDENING after reading the scripts for what happens around the last checkpoint of a stage:
+  tame/bin/rn7_run2.py (old: .before-harden): a run is marked finished only after a checkpoint with its result exists
+  (state.json: final_ckpt); a checkpoint directory left by an attempt that did not complete is set aside
+  (ckpt/old/) instead of being taken for a checkpoint; new option --have "01": at every driver start the session
+  must keep exactly the results of the earlier runs (a run started from a wrong checkpoint would otherwise fail
+  only at the very end).  onesess/tame_phase.sh (old: .before-harden): the next run starts from final_ckpt; a
+  checkpoint is restored (and the live session stopped) only when its image exists; --have is passed.
+  onesess/step3_run.sh (old: .before-harden): ks_nl is recorded only when its image exists.
+  KNOWN, NOT CHANGED (the driver runs): onesess/ksreplay.py does not check that the last checkpoint ksnl_all was
+  written; step3_run.sh refuses to start when state.json does not name ksnl_all, the session is then still running
+  and the checkpoint can be made by hand (bin/live.sh ckpt K ksnl_all, then state.json).
+- TEST q of these scripts in spare session KQ (from trun7_kp0_20; stage file written by hand; log
+  onesess/tame_phase.q.log, runs tame/runs/rn7/qk0, qk1):
+    2026-12-21T13:08:07Z finished: final checkpoint trun7_qk0_20
+    2026-12-21T13:09:02Z kept results in the session: 0--- (expected 0[1-]--)
+  then the session was KILLED on purpose after the first checkpoint of qk1; the supervisor's next driver start:
+    2026-12-21T13:22:30Z restoring trun7_qk1_6 into session KQ
+    2026-12-21T13:27:31Z chunk 7 pops 1835008 (+262144) hints 1588 (+407) stack 393 segs 1 100.4 s
+  (stopped afterwards with the STOP file).  So: run after run, the check of kept results, and the recovery of a
+  dead session from the run's own checkpoint all work in a full-build session.

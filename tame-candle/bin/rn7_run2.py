@@ -146,22 +146,48 @@ class Run:
         return dict(zip(('p', 'k', 'hpos', 'pops', 'stack', 'segs'), map(int, m.groups())))
 
     def checkpoint(self, k):
+        """checkpoint trun7_<run>_<k>.  True when its image exists and is recorded in the state file.  A directory
+        of that name that is not recorded (an attempt that did not complete) is set aside first."""
         name = 'trun7_%s_%d' % (self.a.run, k)
-        if os.path.exists('%s/ckpt/%s' % (N, name)):
-            return
+        path = '%s/ckpt/%s' % (N, name)
+        def image():
+            fs = [f for f in os.listdir(path + '/checkpoint')] if os.path.isdir(path + '/checkpoint') else []
+            return any(f.endswith('.dmtcp') and os.path.getsize('%s/checkpoint/%s' % (path, f)) > 0 for f in fs)
+        if name in self.state.get('ckpts', []) and image():
+            return True
+        if os.path.exists(path):
+            os.makedirs(N + '/ckpt/old', exist_ok=True)
+            os.rename(path, '%s/ckpt/old/%s.%d' % (N, name, int(time.time())))
+            self.log('checkpoint directory %s of an attempt that did not complete: set aside' % name)
         t0 = time.time()
         env = dict(os.environ, ROOT=self.a.root)
         r = subprocess.run([N + '/bin/live.sh', 'ckpt', self.a.session, name], capture_output=True, text=True, env=env,
                            cwd=N)
-        ok = os.path.isdir('%s/ckpt/%s/checkpoint' % (N, name)) and 'dmtcp' in r.stdout
+        ok = r.returncode == 0 and image()
         self.log('checkpoint %s %s (%.0f s)' % (name, 'ok' if ok else 'FAILED ' + r.stdout[-200:] + r.stderr[-200:],
                                               time.time() - t0))
         if ok:
             self.state.setdefault('ckpts', []).append(name)
             self.save()
+        return ok
+
+    def after_checkpoint(self):
         time.sleep(3)
         if not self.alive():
-            self.log('the session did not survive checkpoint %s' % name); sys.exit(3)
+            self.log('the session did not survive the checkpoint'); sys.exit(3)
+
+    def check_have(self):
+        """--have: the results of the earlier runs that the session must keep (port/ks_cov.ml), checked at every
+        driver start: a run that starts from a checkpoint without them would only fail at the very end"""
+        out = self.send('print_endline ("KSCOVHAVE " ^ itlist (fun p s -> (if can (assoc p) !ks_cov then '
+                        'string_of_int p else "-") ^ s) [0;1;2;3] "");;', 300, 'have')
+        pat = ''.join('[%d-]' % q if q == self.a.p else (str(q) if str(q) in self.a.have else '-') for q in range(4))
+        m = re.search(r'KSCOVHAVE ([0-3-]{4})\s', out + '\n')
+        if not m or not re.fullmatch(pat, m.group(1)):
+            self.log('KEPT RESULTS ARE NOT THE EXPECTED ONES: session %r, expected %s' % (
+                m.group(1) if m else out[-300:], pat))
+            sys.exit(2)
+        self.log('kept results in the session: %s (expected %s)' % (m.group(1), pat))
 
 
 def main():
@@ -171,6 +197,8 @@ def main():
     ap.add_argument('--session', default='TC'); ap.add_argument('--base', default='trun7_base')
     ap.add_argument('--root', default=N + '/root1', help='working directory for a restored session')
     ap.add_argument('--keep-result', action='store_true', help='ks_cov_add () after rn7_finish (port/ks_cov.ml)')
+    ap.add_argument('--have', default=None, help='with --keep-result: the p of the earlier runs whose results the '
+                    'session must keep at every driver start, as a string of digits ("" for the first run)')
     ap.add_argument('--axioms', type=int, default=3, help='with --keep-result: the number of axioms the session '
                     'must have (3; 4 only in a rehearsal session that holds the import axiom)')
     ap.add_argument('--d', type=int, default=17); ap.add_argument('--limit', type=int, default=256)
@@ -207,6 +235,8 @@ def main():
         out = R.send(open(T + '/' + f if not f.startswith('/') else f).read(), 600, 'load')
         tail = ' | '.join(l.strip() for l in out.splitlines() if re.search(r'LOADED|RN7FAST|xception|rror', l))
         R.log('loaded %s: %s' % (f, tail[:300]))
+    if a.have is not None:
+        R.check_have()
     st = R.session_state()
     started = R.state.get('started')
     if not started:
@@ -276,7 +306,7 @@ def main():
         give = a.give + 2 * max(recent)
         st = new; done += 1
         if time.time() - last_ck >= a.ckpt_seconds and st['segs'] > 0:
-            R.checkpoint(st['k']); last_ck = time.time()
+            R.checkpoint(st['k']); R.after_checkpoint(); last_ck = time.time()
     if st['segs'] == 0:
         out = R.send('rn7_finish ();;', 600, 'finish')
         m = re.search(r'RN7RESULT.*', out)
@@ -290,8 +320,13 @@ def main():
                 sys.exit(2)
             R.state['kept'] = k.group(0)[:600]
         if m:
-            R.state['finished'] = True; R.state['result'] = m.group(0)[:2000]; R.save()
-            R.checkpoint(st['k'])
+            # the run counts as finished only when a checkpoint holds its result: the next run starts from it
+            R.state['result'] = m.group(0)[:2000]; R.save()
+            if not R.checkpoint(st['k']):
+                R.log('NO FINAL CHECKPOINT: the run is not marked finished'); sys.exit(3)
+            R.state['finished'] = True; R.state['final_ckpt'] = 'trun7_%s_%d' % (a.run, st['k']); R.save()
+            R.log('finished: final checkpoint %s' % R.state['final_ckpt'])
+            R.after_checkpoint()
 
 
 if __name__ == '__main__':

@@ -31,7 +31,9 @@ alive() { timeout 20 dmtcp_command --port "$(cat $N/live/$S/coord.port 2>/dev/nu
 done_stage() { grep -q "^$1 " $ST 2>/dev/null; }
 ckpt_of() { grep "^$1 " $ST | tail -n 1 | cut -d' ' -f2; }
 strip() { sed 's/\x1b\[[0-9;]*m//g'; }
-restore() {   # restore CKPT (waits for memory)
+has_image() { [ -n "$(find $N/ckpt/$1/checkpoint -maxdepth 1 -name 'ckpt_*.dmtcp' -size +0 2>/dev/null | head -n 1)" ]; }
+restore() {   # restore CKPT (waits for memory); a live session is stopped only when the image is there
+  has_image $1 || { say "STOP: checkpoint $1 has no image; the live session (if any) is left alone"; exit 2; }
   while [ "$(avail)" -lt "$minstart" ]; do sleep 30; done
   [ -d $N/live/$S ] && { $N/bin/live.sh stop $S > /dev/null 2>&1; mv $N/live/$S $N/live/old/$S.$(date +%s); }
   say "restoring $1 (available $(avail)G)"
@@ -51,8 +53,9 @@ guarded() {   # guarded COMMAND... : runs the command; below the guard the sessi
   wait $pid
 }
 checkpoint() {  # checkpoint NAME : the session must still run afterwards
+  [ -e $N/ckpt/$1 ] && { mkdir -p $N/ckpt/old; mv $N/ckpt/$1 $N/ckpt/old/$1.$(date +%s); say "an older directory ckpt/$1 was set aside"; }
   ( cd $N && bin/live.sh ckpt $S $1 >> $L 2>&1 ); sleep 5
-  ls $N/ckpt/$1/checkpoint/*.dmtcp > /dev/null 2>&1 || { say "checkpoint $1 FAILED"; return 1; }
+  has_image $1 || { say "checkpoint $1 FAILED"; return 1; }
   alive || say "the session did not survive checkpoint $1 (it will be restored from it)"
   return 0
 }
@@ -85,19 +88,21 @@ run_args() {
     k2) echo "--p 2 --hints proof/rn_hints2.ml --arch-enc !rn_arch_enc_p2 --blk 7 --d 15 --mlim 2048 --limit 1024 --m 512 --retune --okany --give 1024 --hint-strings --chunk-timeout 14400";;
   esac
 }
+have=""
 for r in $RUNS; do
   run=$TAG$r
   if ! done_stage $run; then
-    say "run $run: base $prev"
+    say "run $run: base $prev, results the session must keep already: '$have'"
     SESSION=$S MIN_START=$minstart GUARD=$guard $T/bin/rn7_supervise3.sh $run $(run_args $r) \
-        --session $S --base $prev --root $RT --keep-result --axioms $AX --ckpt-seconds 5400 --min-avail $guard ${KS_EXTRA_ARGS:-} >> $L 2>&1
+        --session $S --base $prev --root $RT --keep-result --have "$have" --axioms $AX --ckpt-seconds 5400 --min-avail $guard ${KS_EXTRA_ARGS:-} >> $L 2>&1
     rc=$?
     grep -q '"finished": true' $T/runs/rn7/$run/state.json 2>/dev/null || { say "STOP: run $run not finished (supervisor exit $rc)"; exit 2; }
     grep -q '"kept": "KSCOV' $T/runs/rn7/$run/state.json || { say "STOP: run $run has no kept result"; exit 2; }
-    last=$(python3 -I -c "import json; print(json.load(open('$T/runs/rn7/$run/state.json'))['ckpts'][-1])")
+    last=$(python3 -I -c "import json; print(json.load(open('$T/runs/rn7/$run/state.json'))['final_ckpt'])")
+    has_image "$last" || { say "STOP: run $run: no image of its final checkpoint '$last'"; exit 2; }
     echo "$run $last $(date -u +%FT%TZ)" >> $ST; say "stage $run done: checkpoint $last"
   fi
-  prev=$(ckpt_of $run)
+  prev=$(ckpt_of $run); have=$have${r#k}
 done
 
 # ---- the final theorems
