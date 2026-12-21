@@ -14,11 +14,15 @@
 # For REHEARSALS in a spare session (never for the main session): KS_TAG=x gives separate names (stage file
 # onesess/tame_phase.x.state, log .x.log, runs xk0 .., checkpoints kstx_port, kstx_kepler); KS_BASE=<checkpoint> is
 # the starting checkpoint in place of ks_nl of onesess/state.json; KS_EXTRA_ARGS are added to the driver's
-# arguments (e.g. "--max-chunks 3"); AXIOMS=4 is passed to port_all.sh for a session that holds the import axiom.
+# arguments (e.g. "--max-chunks 3"); AXIOMS=4 for a session that holds the import axiom (port_all.sh, the kept results
+# and the final lines then expect 4 axioms and deserialization_axiom=YES); KS_RUNS="k0 k1" runs only these seeds;
+# KS_FINAL_HYPS=2 makes the final step ASSUME the results that are missing and expect that number of hypotheses.
 set -u
 N=/project/flyspeck-candle-nlwork; O=$N/onesess; T=/project/flyspeck-candle-tame; S=$1; guard=$2; minstart=$3
 RT=/project/flyspeck-candle-runs/nonpromotable-dev-link-cc36ecadd-1109fdf-attempt-001
-TAG=${KS_TAG:-}; [ "$S" = K ] && [ -n "$TAG$( [ -n "${KS_BASE:-}" ] && echo x )${KS_EXTRA_ARGS:-}" ] && { echo "no rehearsal options for K" >&2; exit 2; }
+TAG=${KS_TAG:-}; AX=${AXIOMS:-3}; RUNS=${KS_RUNS:-k0 k1 k3 k2}; FHYPS=${KS_FINAL_HYPS:-0}
+[ "$S" = K ] && [ -n "$TAG${KS_BASE:-}${KS_EXTRA_ARGS:-}${KS_RUNS:-}${KS_FINAL_HYPS:-}${AXIOMS:-}" ] && { echo "no rehearsal options for K" >&2; exit 2; }
+if [ "$AX" = 3 ]; then DES=no; else DES=YES; fi
 L=$O/tame_phase${TAG:+.$TAG}.log; ST=$O/tame_phase${TAG:+.$TAG}.state
 export PATH=/project/bin:/usr/local/bin:/usr/bin:/bin
 say() { echo "$(date -u +%FT%TZ) $S $*" >> $L; }
@@ -63,7 +67,7 @@ fi
 if ! done_stage port; then
   while true; do
     restore $base || { sleep 120; continue; }     # always from the checkpoint: a half-ported session is not continued
-    guarded $T/port/port_all.sh $S; rc=$?
+    AXIOMS=$AX guarded $T/port/port_all.sh $S; rc=$?
     [ $rc = 99 ] && { sleep 60; continue; }
     [ $rc = 0 ] || { say "STOP: port_all.sh exit $rc (see $T/port/port_all.log)"; exit 2; }
     checkpoint kst${TAG}_port || { sleep 60; continue; }
@@ -81,12 +85,12 @@ run_args() {
     k2) echo "--p 2 --hints proof/rn_hints2.ml --arch-enc !rn_arch_enc_p2 --blk 7 --d 15 --mlim 2048 --limit 1024 --m 512 --retune --okany --give 1024 --hint-strings --chunk-timeout 14400";;
   esac
 }
-for r in k0 k1 k3 k2; do
+for r in $RUNS; do
   run=$TAG$r
   if ! done_stage $run; then
     say "run $run: base $prev"
     SESSION=$S MIN_START=$minstart GUARD=$guard $T/bin/rn7_supervise3.sh $run $(run_args $r) \
-        --session $S --base $prev --root $RT --keep-result --ckpt-seconds 5400 --min-avail $guard ${KS_EXTRA_ARGS:-} >> $L 2>&1
+        --session $S --base $prev --root $RT --keep-result --axioms $AX --ckpt-seconds 5400 --min-avail $guard ${KS_EXTRA_ARGS:-} >> $L 2>&1
     rc=$?
     grep -q '"finished": true' $T/runs/rn7/$run/state.json 2>/dev/null || { say "STOP: run $run not finished (supervisor exit $rc)"; exit 2; }
     grep -q '"kept": "KSCOV' $T/runs/rn7/$run/state.json || { say "STOP: run $run has no kept result"; exit 2; }
@@ -100,12 +104,15 @@ done
 if ! done_stage final; then
   while true; do
     alive || restore $prev || { sleep 120; continue; }
-    out=$O/final_kepler.out
-    guarded env LINES_MAX=1000000 COLS=2000 $N/bin/live.sh send $S $T/port/final_kepler.ml 1800 > $out 2>&1; rc=$?
+    out=$O/final_kepler${TAG:+.$TAG}.out; ff=$T/port/final_kepler.ml
+    if [ "$FHYPS" != 0 ]; then   # rehearsal: the results of the runs that were left out are assumptions
+      ff=$O/final_kepler.$TAG.ml; sed 's/^ks_cov_assume := false;;$/ks_cov_assume := true;;/' $T/port/final_kepler.ml > $ff
+    fi
+    guarded env LINES_MAX=1000000 COLS=2000 $N/bin/live.sh send $S $ff 1800 > $out 2>&1; rc=$?
     [ $rc = 99 ] && { sleep 60; continue; }
     strip < $out | grep -a "KSFINAL" >> $L
-    strip < $out | grep -a -q "KSFINAL kepler hyps=0 axioms=3 |- the_kepler_conjecture" || { say "STOP: no final theorem line"; exit 2; }
-    strip < $out | grep -a -q "KSFINAL end hyps=0 axioms=3 deserialization_axiom=no" || { say "STOP: the final check line is not the expected one"; exit 2; }
+    strip < $out | grep -a -q "KSFINAL kepler hyps=$FHYPS axioms=$AX |- the_kepler_conjecture" || { say "STOP: no final theorem line"; exit 2; }
+    strip < $out | grep -a -q "KSFINAL end hyps=$FHYPS axioms=$AX deserialization_axiom=$DES" || { say "STOP: the final check line is not the expected one"; exit 2; }
     checkpoint kst${TAG}_kepler || { sleep 60; continue; }
     echo "final kst${TAG}_kepler $(date -u +%FT%TZ)" >> $ST; say "ALL DONE: |- the_kepler_conjecture in session $S, checkpoint kst${TAG}_kepler"; break
   done

@@ -149,3 +149,19 @@ TO DO IN K, when the replay has ended (driver exit 0, log line "ALL DONE", final
     worked: tame NOTES.md).  Order p = 0, 1, 3, 2.  After each: the driver's final checkpoint is the next --base.
  d. ks_show "KEPLER" (ks_kepler_thm Mk_all_ineq.the_nonlinear_inequalities): must print hyps=0 axioms=3
     |- the_kepler_conjecture.  Final checkpoint, restore check, report.
+
+## 2026-12-21 12:56 UTC  New certificates complete; the tame phase script can be rehearsed with 4 axioms
+- ALL RECORDS OF THE QUEUE data/queue_recert.jsonl HAVE A VERSION 4 CERTIFICATE: the last side worker ended at
+  2026-12-21T12:53:36Z with exit 0; results-recert/ holds 5196 results (all with status "proved", counted from the files),
+  certs-results-recert/ 5196 non-empty token files.  No side worker runs any more; the replay does not have to wait.
+- Rehearsal of step 3 in KT at the time of this note: still in the FIRST part of the file (the reconstruction
+  "prepared_nonlinear ==> inequality" for every id of Ineq.ineqs, independent of the leaves); last line of live/KT/log:
+  "10840.152 ZTGIJCF4 1 1 1 0 1821661595" (first column = seconds since the restore).  This part alone takes more than 3 hours:
+  step 3 in K will take that long before the first leaf is used.
+- tame/bin/rn7_run2.py: new option --axioms N (default 3) for the check of the line "KSCOV p=.. kept=.. axioms=N"
+  (old file: bin/rn7_run2.py.before-axioms).
+- onesess/tame_phase.sh: rehearsal options (refused for K): AXIOMS=4 (port, kept results and final lines expect 4
+  axioms and deserialization_axiom=YES), KS_RUNS="k0 k1" (only these seeds), KS_FINAL_HYPS=2 (the final step ASSUMEs
+  the missing results and must show that number of hypotheses).  Planned rehearsal in KT when its step 3 has ended:
+    checkpoint kt_nl; KS_TAG=t KS_BASE=kt_nl AXIOMS=4 KS_RUNS="k0 k1" KS_FINAL_HYPS=2 onesess/tame_phase.sh KT 14 25
+  (port, p = 0 and p = 1 complete, about 10 hours, then the final step with p = 2, 3 assumed).

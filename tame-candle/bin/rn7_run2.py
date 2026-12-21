@@ -171,6 +171,8 @@ def main():
     ap.add_argument('--session', default='TC'); ap.add_argument('--base', default='trun7_base')
     ap.add_argument('--root', default=N + '/root1', help='working directory for a restored session')
     ap.add_argument('--keep-result', action='store_true', help='ks_cov_add () after rn7_finish (port/ks_cov.ml)')
+    ap.add_argument('--axioms', type=int, default=3, help='with --keep-result: the number of axioms the session '
+                    'must have (3; 4 only in a rehearsal session that holds the import axiom)')
     ap.add_argument('--d', type=int, default=17); ap.add_argument('--limit', type=int, default=256)
     ap.add_argument('--m', type=int, default=128); ap.add_argument('--give', type=int, default=128)
     ap.add_argument('--ckpt-seconds', type=float, default=1800.0)
@@ -282,7 +284,7 @@ def main():
         R.log('hints consumed %d of %d' % (st['hpos'], len(hints)))
         if m and a.keep_result:
             out = R.send('ks_cov_add ();;', 600, 'keep')
-            k = re.search(r'KSCOV p=%d kept=\d+ axioms=3 .*' % a.p, out)
+            k = re.search(r'KSCOV p=%d kept=\d+ axioms=%d .*' % (a.p, a.axioms), out)
             R.log(k.group(0)[:600] if k else 'ks_cov_add failed: %r' % out[-600:])
             if not k:
                 sys.exit(2)
