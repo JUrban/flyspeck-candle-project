@@ -1,0 +1,17 @@
+2026-12-21T14:07:48Z KU REHEARSAL: base kt_nl, tag 'u', extra driver arguments ''
+2026-12-21T14:07:48Z KU run uk1: base trun7_tk0_20, results the session must keep already: '0'
+RN7SUP finished
+2026-12-22T01:03:59Z KU stage uk1 done: checkpoint trun7_uk1_518
+39340.620 # KSFINAL tame hyps=2 axioms=4 |- import_tame_classification
+39340.636 # KSFINAL kepler hyps=2 axioms=4 |- the_kepler_conjecture
+39340.656 # KSFINAL axiom: deserialization
+39340.656 KSFINAL axiom: ?f. ONE_ONE f /\ ~ONTO f
+39340.656 KSFINAL axiom: !P x. P x ==> P ((@) P)
+39340.656 KSFINAL axiom: !t. (\x. t x) = t
+39340.668 # KSFINAL definition: |- the_kepler_conjecture <=>
+39340.702 #     KSFINAL end hyps=2 axioms=4 deserialization_axiom=YES
+total 3150644
+drwxrwxr-x 1 mptp mptp         90 Dec 22 01:07 .
+drwxrwxr-x 1 mptp mptp         20 Dec 22 01:07 ..
+-rw------- 1 mptp mptp 3226257827 Dec 22 01:07 ckpt_cake_d26a4556-40000-154c281508f8bb.dmtcp
+2026-12-22T01:07:28Z KU REHEARSAL DONE (NOT the theorem: 2 hypotheses, 4 axioms): checkpoint kstu_kepler

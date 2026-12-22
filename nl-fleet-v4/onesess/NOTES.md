@@ -230,3 +230,32 @@ TO DO IN K, when the replay has ended (driver exit 0, log line "ALL DONE", final
   with a stage file written by hand (port and p = 0 of rehearsal t): a COMPLETE p = 1 run in a full-build session
   (about 10 hours), then the final step with 2 hypotheses.  Purpose: a whole long run with its checkpoints, and the
   time ratio to the small session over a whole run.  Not on the critical path; stop it if memory is needed.
+
+## 2026-12-22 01:08 UTC Rehearsal u: a complete p = 1 run in a full-build session, then the final step
+
+Spare session KU (restored from the rehearsal checkpoint trun7_tk0_20; it holds the rehearsed NL theorem with the
+old import axiom, so NOTHING here is evidence).  Command: `KS_TAG=u KS_BASE=kt_nl AXIOMS=4 KS_RUNS="k0 k1"
+KS_FINAL_HYPS=2 onesess/tame_phase.sh KU 20 30`.  Logs: onesess/tame_phase.u.log,
+/project/flyspeck-candle-tame/runs/rn7/uk1/drive.log, onesess/final_kepler.u.out.
+
+- Start of the run: `kept results in the session: 0--- (expected 0[1-]--)` (the check of results kept before the run).
+- Result: `RN7RESULT hyps=0 axioms=4 hpos=29318 pops=135774924 |- covered (garch quad_archive) 1 (Seed 1)`
+- Kept: `KSCOV p=1 kept=2 axioms=4 |- covered (garch quad_archive) 1 (Seed 1)`
+- `finished: final checkpoint trun7_uk1_518`; driver starts 1, checkpoints 7 (1334 s in all), no death of the session.
+- The same number of pops as the small-session run p1 (135,774,924 there, 135,774,924 here).
+- Time: 518 chunks, 37686 s of chunks, 39020 s from the first chunk to the result
+  (10.84 h).  Small session p1: 31720 s of chunks.  **Ratio full-build / small session:
+  1.188.**
+- Final step (with the results for p = 2, 3 assumed, as asked by KS_FINAL_HYPS=2):
+  - `KSFINAL tame hyps=2 axioms=4 |- import_tame_classification`
+  - `KSFINAL kepler hyps=2 axioms=4 |- the_kepler_conjecture`
+  - `KSFINAL end hyps=2 axioms=4 deserialization_axiom=YES`
+  - log: `KU REHEARSAL DONE (NOT the theorem: 2 hypotheses, 4 axioms): checkpoint kstu_kepler`
+- KU stopped after the run (live/KU moved to live/old).  Checkpoints trun7_uk1_*, kstu_kepler: rehearsal only.
+
+Estimate for the tame runs in K from this ratio (chunk seconds of the small-session runs times 1.188, plus
+3.5 % for the checkpoints as measured here):
+p = 1 10.5 h; p = 3 31.1 h (small session: 26.15 h of chunks);
+p = 2 82.3 h (small session: 46.13 h of chunks so far at 867,378,493 of 1,349,200,701
+pops, rest estimated at the rate of its last 40 chunks: 23.2 h).  **Sum with checkpoints: about
+128 h** after the port, if the session is never stopped by the memory guard.

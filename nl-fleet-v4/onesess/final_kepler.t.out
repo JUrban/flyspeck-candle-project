@@ -1,0 +1,24 @@
+ 1734.285 #   # val ks_final_tame = covered (garch hex_archive) 3 (Seed 3),
+ 1734.285 covered (garch pent_archive) 2 (Seed 2),
+ 1734.285 covered (garch quad_archive) 1 (Seed 1)
+ 1734.285 |- import_tame_classification: thm
+ 1734.289 # KSFINAL tame hyps=3 axioms=4 |- import_tame_classification
+ 1734.305 # val ks_final_kepler = covered (garch hex_archive) 3 (Seed 3),
+ 1734.305 covered (garch pent_archive) 2 (Seed 2),
+ 1734.305 covered (garch quad_archive) 1 (Seed 1)
+ 1734.305 |- the_kepler_conjecture: thm
+ 1734.309 # KSFINAL kepler hyps=3 axioms=4 |- the_kepler_conjecture
+ 1734.330 # KSFINAL axiom: deserialization
+ 1734.330 KSFINAL axiom: ?f. ONE_ONE f /\ ~ONTO f
+ 1734.330 KSFINAL axiom: !P x. P x ==> P ((@) P)
+ 1734.330 KSFINAL axiom: !t. (\x. t x) = t
+ 1734.342 # KSFINAL definition: |- the_kepler_conjecture <=>
+ 1734.342    (!V.
+ 1734.342         packing V
+ 1734.342         ==> (?c.
+ 1734.342                  !r.
+ 1734.342                      &1 <= r
+ 1734.342                      ==> &(CARD (V INTER ball (vec 0,r))) <=
+ 1734.342                          pi * r pow 3 / sqrt (&18) +
+ 1734.342                          c * r pow 2))
+ 1734.378 #     KSFINAL end hyps=3 axioms=4 deserialization_axiom=YES

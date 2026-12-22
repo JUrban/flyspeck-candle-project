@@ -1,0 +1,17 @@
+{
+ "ckpts": [
+  "trun7_uk1_63",
+  "trun7_uk1_132",
+  "trun7_uk1_206",
+  "trun7_uk1_281",
+  "trun7_uk1_360",
+  "trun7_uk1_436",
+  "trun7_uk1_518"
+ ],
+ "started": true,
+ "p": 1,
+ "kept": "KSCOV p=1 kept=2 axioms=4 |- covered (garch quad_archive) 1 (Seed 1)",
+ "result": "RN7RESULT hyps=0 axioms=4 hpos=29318 pops=135774924 |- covered (garch quad_archive) 1 (Seed 1)",
+ "finished": true,
+ "final_ckpt": "trun7_uk1_518"
+}
