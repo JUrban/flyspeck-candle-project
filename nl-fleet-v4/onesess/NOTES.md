@@ -259,3 +259,19 @@ p = 1 10.5 h; p = 3 31.1 h (small session: 26.15 h of chunks);
 p = 2 82.3 h (small session: 46.13 h of chunks so far at 867,378,493 of 1,349,200,701
 pops, rest estimated at the rate of its last 40 chunks: 23.2 h).  **Sum with checkpoints: about
 128 h** after the port, if the session is never stopped by the memory guard.
+
+## 2026-12-22 01:16 UTC Leaf test: the second part of step 3 on every source complete so far
+
+Why: in K the leaves are first used after more than 3 hours of the last action, and only 11 of the 812 sources had
+been put together from kept theorems (provider_test2).  onesess/leaf_test.sh NAME CKPT GUARD restores a replay
+checkpoint into a spare session, sends onesess/ks_step3.ml (ks_rehearsal false) and onesess/leaf_test.ml, which
+calls ks_prove_serialized_idv for every source of Break_case_exec.all_idv; a source not yet complete must fail
+with "ks_leaf: no theorem for ...", any other failure would be a real problem of step 3.
+
+Run on ksnl_8832 in spare session KL (output onesess/leaf_test.ksnl_8832.out):
+    KSLT begin sources=812 kept=8832 axioms=3
+    KSLT end ok=293 fail=519 leaves_kept=8692 imports=0 axioms=3 deserialization_axiom=no
+- 293 sources put together from kept theorems (8692 leaves; results with hypotheses: 0);
+  519 failures, of them "no theorem for" (not yet complete): 519; OTHER FAILURES: 0.
+- 209 s for all 812 calls: the lookup of a leaf in the list of kept theorems costs nothing that matters.
+- To repeat on a late checkpoint of the replay (nearly all sources complete): onesess/leaf_test_wait.sh.
